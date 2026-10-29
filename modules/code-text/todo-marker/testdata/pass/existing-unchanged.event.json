@@ -1,0 +1,1 @@
+{"action": "file.edit", "path": "/srv/example/projects/demo/legacy.go", "previous_content": "package demo\n\n// TODO: dopisać walidację\nfunc X() int { return 1 }\n"}

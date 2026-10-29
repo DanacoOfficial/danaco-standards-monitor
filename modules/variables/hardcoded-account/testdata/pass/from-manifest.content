@@ -1,0 +1,5 @@
+package demo
+
+import "os"
+
+var account = os.Getenv("APP_ACCOUNT")

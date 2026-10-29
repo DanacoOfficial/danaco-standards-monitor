@@ -1,0 +1,4 @@
+package demo
+
+// Opis.
+var x = 1

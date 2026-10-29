@@ -1,0 +1,3 @@
+package demo
+
+func actor() string { return "example-agent" }

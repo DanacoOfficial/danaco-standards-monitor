@@ -23,7 +23,11 @@
     "session_work": "/srv/example/users/*/*/sessions/*/*/work",
     "temporary": ["/tmp"]
   },
-  "accounts": [{"name": "example-official", "role": "official"}, {"name": "example-agent", "role": "agent"}],
+  "accounts": [
+    {"name": "example-official", "role": "official"},
+    {"name": "example-agent", "role": "agent"},
+    {"name": "example-gateway", "role": "service"}
+  ],
   "groups": ["example-users"],
   "code_cli": {"version": "1.0.0"},
   "network": {"gateway": "127.0.0.1:1", "github_organization": "ExampleOrg"},

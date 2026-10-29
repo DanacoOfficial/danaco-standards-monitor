@@ -1,0 +1,5 @@
+package demo
+
+import "os"
+
+var group = os.Getenv("APP_GROUP")

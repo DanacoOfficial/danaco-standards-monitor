@@ -1,0 +1,4 @@
+package demo
+
+// TODO: dopisać walidację
+func X() int { return 2 }

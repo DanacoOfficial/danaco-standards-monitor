@@ -1,0 +1,3 @@
+package demo
+
+var account = "example-official"
