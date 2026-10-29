@@ -1,0 +1,1 @@
+{"action": "file.write", "path": "/etc/crontab", "actor_role": "service"}

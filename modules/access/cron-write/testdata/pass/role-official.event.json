@@ -1,0 +1,1 @@
+{"action": "file.write", "path": "/etc/cron.d/danaco-backup", "actor_role": "official"}

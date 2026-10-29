@@ -26,6 +26,8 @@ type Example struct {
 	Command         string       `json:"command"`
 	Manifest        bool         `json:"manifest"`
 	PreviousContent *string      `json:"previous_content"`
+	ActorRole       event.Role   `json:"actor_role"`
+	ActorAccount    string       `json:"actor_account"`
 }
 
 func TestManifest(t *testing.T) *manifest.Manifest {
@@ -76,9 +78,17 @@ func check(t *testing.T, m module.Module, file string) []module.Result {
 	if ex.Kind == "" {
 		ex.Kind = event.KindFile
 	}
+	role := event.RoleAgent
+	if ex.ActorRole != "" {
+		role = ex.ActorRole
+	}
+	account := "example-agent"
+	if ex.ActorAccount != "" {
+		account = ex.ActorAccount
+	}
 	ev := &event.Event{
 		Schema: event.Schema, Action: ex.Action,
-		Actor:  event.Actor{Account: "example-agent", Role: event.RoleAgent, Session: "example"},
+		Actor:  event.Actor{Account: account, Role: role, Session: "example"},
 		Object: event.Object{Kind: ex.Kind, Path: ex.Path, Command: ex.Command, PreviousContent: ex.PreviousContent},
 	}
 	if content, err := os.ReadFile(strings.TrimSuffix(file, ".event.json") + ".content"); err == nil {
