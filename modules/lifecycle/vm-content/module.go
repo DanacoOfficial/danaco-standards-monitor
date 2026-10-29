@@ -29,9 +29,9 @@ func (rule) Check(ctx *module.Context) []module.Result {
 	if root == "" {
 		return nil
 	}
-	prefix := root + "/danaco-vm/"
 	path := ctx.Event.Object.Path
-	if path == "" || !strings.HasPrefix(path, prefix) {
+	base := root + "/danaco-vm"
+	if path == "" || !(path == base || strings.HasPrefix(path, base+"/")) {
 		return nil
 	}
 	role := ctx.Event.Actor.Role

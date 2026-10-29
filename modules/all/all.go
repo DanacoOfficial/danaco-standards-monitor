@@ -2,6 +2,7 @@
 package all
 
 import (
+	_ "github.com/DanacoGroup/danaco-standards-monitor/modules/access/cron-write"
 	_ "github.com/DanacoGroup/danaco-standards-monitor/modules/access/direct-provider-url"
 	_ "github.com/DanacoGroup/danaco-standards-monitor/modules/access/docker-socket"
 	_ "github.com/DanacoGroup/danaco-standards-monitor/modules/access/environment-write"
@@ -20,6 +21,7 @@ import (
 	_ "github.com/DanacoGroup/danaco-standards-monitor/modules/code-text/shell-shebang"
 	_ "github.com/DanacoGroup/danaco-standards-monitor/modules/code-text/shell-strict-mode"
 	_ "github.com/DanacoGroup/danaco-standards-monitor/modules/code-text/todo-marker"
+	_ "github.com/DanacoGroup/danaco-standards-monitor/modules/code-text/trailing-whitespace"
 	_ "github.com/DanacoGroup/danaco-standards-monitor/modules/config/gitignore-exceptions"
 	_ "github.com/DanacoGroup/danaco-standards-monitor/modules/config/json-form"
 	_ "github.com/DanacoGroup/danaco-standards-monitor/modules/config/json-schema-id"
@@ -50,6 +52,7 @@ import (
 	_ "github.com/DanacoGroup/danaco-standards-monitor/modules/lifecycle/trash-write"
 	_ "github.com/DanacoGroup/danaco-standards-monitor/modules/lifecycle/vm-content"
 	_ "github.com/DanacoGroup/danaco-standards-monitor/modules/naming/config-key-form"
+	_ "github.com/DanacoGroup/danaco-standards-monitor/modules/naming/css-class-prefix"
 	_ "github.com/DanacoGroup/danaco-standards-monitor/modules/naming/danaco-prefix"
 	_ "github.com/DanacoGroup/danaco-standards-monitor/modules/naming/environment-variable-prefix"
 	_ "github.com/DanacoGroup/danaco-standards-monitor/modules/naming/filename-ascii"
@@ -63,6 +66,7 @@ import (
 	_ "github.com/DanacoGroup/danaco-standards-monitor/modules/naming/polish-member-identifier"
 	_ "github.com/DanacoGroup/danaco-standards-monitor/modules/naming/technical-name-form"
 	_ "github.com/DanacoGroup/danaco-standards-monitor/modules/naming/unit-template-form"
+	_ "github.com/DanacoGroup/danaco-standards-monitor/modules/project/contract-generated-files"
 	_ "github.com/DanacoGroup/danaco-standards-monitor/modules/project/environments-structure"
 	_ "github.com/DanacoGroup/danaco-standards-monitor/modules/project/release-directory-form"
 	_ "github.com/DanacoGroup/danaco-standards-monitor/modules/runtime/unit-exec-form"
@@ -78,6 +82,7 @@ import (
 	_ "github.com/DanacoGroup/danaco-standards-monitor/modules/vcs/commit-attribution"
 	_ "github.com/DanacoGroup/danaco-standards-monitor/modules/vcs/commit-body-blank-line"
 	_ "github.com/DanacoGroup/danaco-standards-monitor/modules/vcs/commit-message-form"
+	_ "github.com/DanacoGroup/danaco-standards-monitor/modules/vcs/commit-no-wip"
 	_ "github.com/DanacoGroup/danaco-standards-monitor/modules/vcs/commit-reference-footer"
 	_ "github.com/DanacoGroup/danaco-standards-monitor/modules/vcs/commit-signoff"
 	_ "github.com/DanacoGroup/danaco-standards-monitor/modules/vcs/push-force"

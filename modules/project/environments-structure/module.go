@@ -10,7 +10,7 @@ import (
 	"github.com/DanacoGroup/danaco-standards-monitor/internal/verdict"
 )
 
-var environmentPath = regexp.MustCompile(`/environments/([^/]+)/`)
+var environmentPath = regexp.MustCompile(`/environments/([^/]+)(/|$)`)
 
 var allowedStages = map[string]bool{
 	"staging": true, "production": true, "rollback": true, "previews": true,
@@ -30,14 +30,24 @@ func (rule) Meta() module.Meta {
 }
 
 func (rule) Check(ctx *module.Context) []module.Result {
-	match := environmentPath.FindStringSubmatch(ctx.Event.Object.Path)
-	if match == nil || allowedStages[match[1]] {
+	path := ctx.Event.Object.Path
+	if path == "" {
 		return nil
 	}
-	return []module.Result{{
-		Message: "Katalog etapu środowiska " + match[1] + " nie należy do listy staging, production, rollback, previews.",
-		Fix:     "Użyj nazwy staging (próba), production (produkcja), rollback (rejestr cofnięć) albo previews (podgląd).",
-	}}
+	seen := map[string]bool{}
+	var results []module.Result
+	for _, match := range environmentPath.FindAllStringSubmatch(path, -1) {
+		stage := match[1]
+		if allowedStages[stage] || seen[stage] {
+			continue
+		}
+		seen[stage] = true
+		results = append(results, module.Result{
+			Message: "Katalog etapu środowiska " + stage + " nie należy do listy staging, production, rollback, previews.",
+			Fix:     "Użyj nazwy staging (próba), production (produkcja), rollback (rejestr cofnięć) albo previews (podgląd).",
+		})
+	}
+	return results
 }
 
 func init() { registry.Register(rule{}) }

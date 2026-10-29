@@ -1,0 +1,10 @@
+.panel-log {
+  display: grid;
+  gap: 1rem;
+}
+.panel-log .btn-primary {
+  background-color: var(--color-primary);
+}
+.danaco-shell {
+  position: relative;
+}

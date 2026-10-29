@@ -2,20 +2,22 @@
 package configkeyform
 
 import (
+	"bytes"
+	"encoding/json"
 	"fmt"
 	"regexp"
+	"strings"
 
 	"github.com/DanacoGroup/danaco-standards-monitor/internal/classify"
 	"github.com/DanacoGroup/danaco-standards-monitor/internal/event"
 	"github.com/DanacoGroup/danaco-standards-monitor/internal/module"
 	"github.com/DanacoGroup/danaco-standards-monitor/internal/registry"
-	"github.com/DanacoGroup/danaco-standards-monitor/internal/textutil"
 	"github.com/DanacoGroup/danaco-standards-monitor/internal/verdict"
 )
 
-var jsonKey = regexp.MustCompile(`"([^"\n]{2,})"\s*:`)
-
 const maxFindings = 5
+
+var validKey = regexp.MustCompile(`^\$?[A-Za-z0-9._-]+$`)
 
 type rule struct{}
 
@@ -33,28 +35,83 @@ func (rule) Meta() module.Meta {
 	}
 }
 
-var validKey = regexp.MustCompile(`^\$?[A-Za-z0-9._-]+$`)
-
 func (rule) Check(ctx *module.Context) []module.Result {
 	text, _ := ctx.Content()
-	var results []module.Result
+	if strings.TrimSpace(text) == "" {
+		return nil
+	}
+	keys := collectKeys(text)
+	if len(keys) == 0 {
+		return nil
+	}
 	seen := map[string]bool{}
-	for _, match := range jsonKey.FindAllStringSubmatchIndex(text, -1) {
-		key := text[match[2]:match[3]]
-		if seen[key] || validKey.MatchString(key) {
+	var results []module.Result
+	for _, key := range keys {
+		if seen[key.name] || validKey.MatchString(key.name) {
 			continue
 		}
-		seen[key] = true
+		seen[key.name] = true
 		results = append(results, module.Result{
-			Message: fmt.Sprintf("Klucz konfiguracji %q zawiera znaki spoza listy (litery, cyfry, `_`, `-`, `.`, opcjonalny prefiks `$`) w wierszu %d.", key, textutil.LineOf(text, match[0])),
+			Message: fmt.Sprintf("Klucz konfiguracji %q zawiera znaki spoza listy (litery, cyfry, `_`, `-`, `.`, opcjonalny prefiks `$`) w wierszu %d.", key.name, key.line),
 			Fix:     "Nadaj kluczowi nazwę z liter ASCII, cyfr i znaków `_`, `-`, `.`; nie używaj spacji ani diakrytyków.",
-			Line:    textutil.LineOf(text, match[0]),
+			Line:    key.line,
 		})
 		if len(results) == maxFindings {
 			break
 		}
 	}
 	return results
+}
+
+type keyFinding struct {
+	name string
+	line int
+}
+
+// collectKeys parsuje JSON i zbiera klucze obiektów ze znanymi liniami.
+// Przy błędnym JSON (np. plik częściowo zapisany) zwraca częściowe wyniki do punktu błędu.
+func collectKeys(text string) []keyFinding {
+	dec := json.NewDecoder(bytes.NewReader([]byte(text)))
+	dec.UseNumber()
+	var results []keyFinding
+	expectKey := false
+	for {
+		pos := dec.InputOffset()
+		token, err := dec.Token()
+		if err != nil {
+			return results
+		}
+		switch value := token.(type) {
+		case json.Delim:
+			switch value {
+			case '{':
+				expectKey = true
+			case '}':
+				expectKey = true
+			default:
+				expectKey = false
+			}
+		case string:
+			if expectKey {
+				results = append(results, keyFinding{name: value, line: lineOf(text, int(pos))})
+				expectKey = false
+			} else {
+				expectKey = true
+			}
+		default:
+			expectKey = true
+		}
+	}
+}
+
+func lineOf(text string, offset int) int {
+	if offset < 0 {
+		offset = 0
+	}
+	if offset > len(text) {
+		offset = len(text)
+	}
+	return 1 + strings.Count(text[:offset], "\n")
 }
 
 func init() { registry.Register(rule{}) }
