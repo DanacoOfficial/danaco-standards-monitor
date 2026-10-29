@@ -12,7 +12,7 @@ import (
 	"github.com/DanacoGroup/danaco-standards-monitor/internal/verdict"
 )
 
-var dropinDir = regexp.MustCompile(`/[^/]+\.(service|timer|socket|path|mount|target)\.d/[^/]+$`)
+var dropinDir = regexp.MustCompile(`/[^/]+\.(service|timer|socket|path|mount|target|slice|scope|automount|swap|device)\.d/[^/]+$`)
 var sectionHeader = regexp.MustCompile(`(?m)^\[[A-Za-z-]+\]`)
 
 type rule struct{}

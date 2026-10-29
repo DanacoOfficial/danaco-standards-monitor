@@ -2,6 +2,7 @@
 package unauthorizedwrite
 
 import (
+	"path"
 	"strings"
 
 	"github.com/DanacoGroup/danaco-standards-monitor/internal/event"
@@ -26,8 +27,12 @@ func (rule) Meta() module.Meta {
 }
 
 func (rule) Check(ctx *module.Context) []module.Result {
-	path := ctx.Event.Object.Path
-	if path == "" || inside(path, allowedRoots(ctx.Manifest)) || matchesPattern(path, ctx.Manifest.WriteZones.SessionWork) {
+	raw := ctx.Event.Object.Path
+	if raw == "" {
+		return nil
+	}
+	clean := path.Clean(raw)
+	if inside(clean, allowedRoots(ctx.Manifest)) || matchesPattern(clean, ctx.Manifest.WriteZones.SessionWork) {
 		return nil
 	}
 	role := ctx.Event.Actor.Role
@@ -35,7 +40,7 @@ func (rule) Check(ctx *module.Context) []module.Result {
 		return nil
 	}
 	return []module.Result{{
-		Message: "Zapis pliku " + path + " poza miejscami dozwolonymi (poza projektami, repozytorium konfiguracji, katalogiem pracy sesji i katalogami tymczasowymi).",
+		Message: "Zapis pliku " + raw + " poza miejscami dozwolonymi (poza projektami, repozytorium konfiguracji, katalogiem pracy sesji i katalogami tymczasowymi).",
 		Fix:     "Zapisuj w katalogu budowanego projektu, w repozytorium konfiguracji, w katalogu pracy sesji albo w katalogu plików tymczasowych.",
 	}}
 }
@@ -49,25 +54,27 @@ func allowedRoots(m *manifest.Manifest) []string {
 	return roots
 }
 
-func inside(path string, roots []string) bool {
+func inside(cleanPath string, roots []string) bool {
 	for _, root := range roots {
 		if root == "" {
 			continue
 		}
-		if path == root || strings.HasPrefix(path, strings.TrimSuffix(root, "/")+"/") {
+		rootClean := path.Clean(strings.TrimSuffix(root, "/"))
+		if cleanPath == rootClean || strings.HasPrefix(cleanPath, rootClean+"/") {
 			return true
 		}
 	}
 	return false
 }
 
-// matchesPattern obsługuje wzorzec katalogu pracy sesji (segment * = jeden poziom nazwy).
-func matchesPattern(path, pattern string) bool {
+// matchesPattern obsługuje wzorzec katalogu pracy sesji (segment * = jeden poziom nazwy);
+// działa na ścieżce już skanonikalizowanej path.Clean.
+func matchesPattern(cleanPath, pattern string) bool {
 	if pattern == "" {
 		return false
 	}
-	patternParts := strings.Split(strings.TrimPrefix(pattern, "/"), "/")
-	pathParts := strings.Split(strings.TrimPrefix(path, "/"), "/")
+	patternParts := strings.Split(strings.TrimPrefix(path.Clean(pattern), "/"), "/")
+	pathParts := strings.Split(strings.TrimPrefix(cleanPath, "/"), "/")
 	if len(pathParts) < len(patternParts) {
 		return false
 	}

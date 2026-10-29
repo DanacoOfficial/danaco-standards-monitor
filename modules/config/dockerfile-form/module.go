@@ -57,7 +57,7 @@ func (rule) Check(ctx *module.Context) []module.Result {
 			Fix:     "Dodaj przed `ENTRYPOINT`/`CMD` ostatniego etapu instrukcję `USER <nazwa>` wskazującą konto nie-root założone wcześniej, np. `USER danaco`.",
 		})
 	}
-	if !hasHealthcheck(text) {
+	if !hasHealthcheck(finalStage) {
 		results = append(results, module.Result{
 			Message: "Dockerfile " + ctx.Event.Object.Path + " nie zawiera instrukcji `HEALTHCHECK` albo wyłącza ją wartością NONE.",
 			Fix:     "Dodaj `HEALTHCHECK CMD <polecenie>` zgłaszający stan usługi; obraz niezgłaszający stanu nie podlega automatycznemu rozpoznaniu niedostępności.",

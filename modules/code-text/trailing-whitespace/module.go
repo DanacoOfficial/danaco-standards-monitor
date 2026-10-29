@@ -41,26 +41,22 @@ func (rule) Check(ctx *module.Context) []module.Result {
 	if text == "" {
 		return nil
 	}
-	if ctx.Event.Action == event.FileEdit && ctx.Event.Object.PreviousContent == nil {
-		return nil
-	}
 	current := trailingLines(text)
 	if len(current) == 0 {
 		return nil
 	}
-	previous := map[string]bool{}
+	previousCount := map[string]int{}
 	if ctx.Event.Object.PreviousContent != nil {
 		for _, line := range trailingLines(*ctx.Event.Object.PreviousContent) {
-			previous[line.content] = true
+			previousCount[line.content]++
 		}
 	}
 	var results []module.Result
-	seenLines := map[int]bool{}
 	for _, item := range current {
-		if previous[item.content] || seenLines[item.line] {
+		if previousCount[item.content] > 0 {
+			previousCount[item.content]--
 			continue
 		}
-		seenLines[item.line] = true
 		results = append(results, module.Result{
 			Message: fmt.Sprintf("Wiersz %d kończy się białym znakiem (spacja albo tabulator).", item.line),
 			Fix:     "Usuń końcowe białe znaki w wierszu; włącz w edytorze reguły „trim trailing whitespace” albo uruchom formater języka.",
@@ -78,8 +74,6 @@ type trailingHit struct {
 	content string
 }
 
-// trailingLines zwraca listę wierszy z białym znakiem na końcu wraz z ich numerem i pełną treścią;
-// obsługuje zarówno zakończenia LF, jak i CRLF.
 func trailingLines(text string) []trailingHit {
 	lines := strings.Split(strings.ReplaceAll(text, "\r\n", "\n"), "\n")
 	var out []trailingHit

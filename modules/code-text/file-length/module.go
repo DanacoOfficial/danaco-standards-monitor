@@ -35,7 +35,10 @@ func (rule) Meta() module.Meta {
 
 func (rule) Check(ctx *module.Context) []module.Result {
 	text, _ := ctx.Content()
-	lines := strings.Count(text, "\n") + 1
+	if text == "" {
+		return nil
+	}
+	lines := countLines(text)
 	if lines <= limit {
 		return nil
 	}
@@ -43,6 +46,15 @@ func (rule) Check(ctx *module.Context) []module.Result {
 		Message: fmt.Sprintf("Plik ma %d wierszy (limit %d).", lines, limit),
 		Fix:     "Podziel plik na mniejsze: wydziel typy, funkcje pomocnicze albo moduły pochodne.",
 	}}
+}
+
+// countLines liczy wiersze pliku; końcowy `\n` nie dodaje pustego wiersza.
+func countLines(text string) int {
+	count := strings.Count(text, "\n")
+	if !strings.HasSuffix(text, "\n") {
+		count++
+	}
+	return count
 }
 
 func init() { registry.Register(rule{}) }

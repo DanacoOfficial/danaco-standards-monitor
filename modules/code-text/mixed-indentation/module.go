@@ -41,15 +41,16 @@ func (rule) Check(ctx *module.Context) []module.Result {
 	if text == "" {
 		return nil
 	}
-	previous := map[string]bool{}
+	previousCount := map[string]int{}
 	if ctx.Event.Object.PreviousContent != nil {
 		for _, line := range mixedLines(*ctx.Event.Object.PreviousContent) {
-			previous[line.content] = true
+			previousCount[line.content]++
 		}
 	}
 	var results []module.Result
 	for _, item := range mixedLines(text) {
-		if previous[item.content] {
+		if previousCount[item.content] > 0 {
+			previousCount[item.content]--
 			continue
 		}
 		results = append(results, module.Result{

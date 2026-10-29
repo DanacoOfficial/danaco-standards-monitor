@@ -27,6 +27,7 @@ func (rule) Meta() module.Meta {
 			FileTypes: []classify.FileType{
 				classify.Go, classify.Python, classify.Shell, classify.JavaScript, classify.TypeScript,
 				classify.Rust, classify.Ruby, classify.Perl, classify.PHP, classify.YAML, classify.Systemd,
+				classify.JSON, classify.TOML,
 			},
 		}},
 	}
@@ -34,14 +35,16 @@ func (rule) Meta() module.Meta {
 
 func (rule) Check(ctx *module.Context) []module.Result {
 	text, _ := ctx.Content()
-	if !strings.Contains(text, dockerSocket) {
+	currentCount := strings.Count(text, dockerSocket)
+	if currentCount == 0 {
 		return nil
 	}
 	previous := ""
 	if ctx.Event.Object.PreviousContent != nil {
 		previous = *ctx.Event.Object.PreviousContent
 	}
-	if strings.Contains(previous, dockerSocket) {
+	previousCount := strings.Count(previous, dockerSocket)
+	if currentCount <= previousCount {
 		return nil
 	}
 	role := ctx.Event.Actor.Role
