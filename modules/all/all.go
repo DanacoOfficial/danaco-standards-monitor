@@ -1,3 +1,6 @@
+// © 2025-2026 Danaco Holding Group Sp. z o.o. — wszelkie prawa zastrzeżone.
+// SPDX-License-Identifier: proprietary
+
 // Package all links every module into the program; the layout test keeps this list complete.
 package all
 

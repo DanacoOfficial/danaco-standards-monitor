@@ -1,3 +1,6 @@
+// © 2025-2026 Danaco Holding Group Sp. z o.o. — wszelkie prawa zastrzeżone.
+// SPDX-License-Identifier: proprietary
+
 // Package evaluation runs selected modules for an event and produces the verdict.
 package evaluation
 

@@ -1,3 +1,6 @@
+// © 2025-2026 Danaco Holding Group Sp. z o.o. — wszelkie prawa zastrzeżone.
+// SPDX-License-Identifier: proprietary
+
 // Command danaco-standards-monitor checks activities and objects against Danaco standards.
 package main
 

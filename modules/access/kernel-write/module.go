@@ -1,3 +1,6 @@
+// © 2025-2026 Danaco Holding Group Sp. z o.o. — wszelkie prawa zastrzeżone.
+// SPDX-License-Identifier: proprietary
+
 // Package kernelwrite implements access.kernel-write.
 package kernelwrite
 
@@ -13,7 +16,7 @@ import (
 
 // kernelPath pokrywa pliki parametrów jądra: /proc/sys, /sys/kernel, /sys/fs/*,
 // a także deklaracje sysctl: /etc/sysctl.conf, /etc/sysctl.d.
-var kernelPath = regexp.MustCompile(`^(?:/proc/sys(?:/|$)|/sys/kernel(?:/|$)|/sys/fs(?:/|$)|/etc/sysctl\.conf(?:/|$)|/etc/sysctl\.d(?:/|$))`)
+var kernelPath = regexp.MustCompile(`^(?:/proc/sys(?:/|$)|/sys/kernel(?:/|$)|/sys/fs(?:/|$)|/etc/sysctl\.conf(?:/|$)|/etc/sysctl\.d(?:/|$)|/usr/lib/sysctl\.d(?:/|$)|/run/sysctl\.d(?:/|$))`)
 
 type rule struct{}
 
