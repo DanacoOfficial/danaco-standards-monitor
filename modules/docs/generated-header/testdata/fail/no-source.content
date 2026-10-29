@@ -1,0 +1,3 @@
+# Wygenerowane. Nie edytować.
+[Service]
+ExecStart=/bin/true

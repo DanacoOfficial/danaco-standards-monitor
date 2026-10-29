@@ -54,14 +54,17 @@ func TestEnforceWithoutManifestBlocks(t *testing.T) {
 
 func TestManifestOverridesAndSelection(t *testing.T) {
 	m := moduletest.TestManifest(t)
-	m.Rules = map[string]verdict.Effect{"layout.*": verdict.Observe}
-	v := evaluation.Run(fileEvent("/tmp/dsm-absent/aggregate.py", "print(1)\n"), m, nil, evaluation.Options{})
+	m.Rules = map[string]verdict.Effect{
+		"layout.*": verdict.Observe, "code-text.*": verdict.Observe, "access.*": verdict.Observe,
+	}
+	content := "ok = True\n"
+	v := evaluation.Run(fileEvent("/tmp/dsm-absent/aggregate.py", content), m, nil, evaluation.Options{})
 	f := findingFor(v, "layout.one-off-script")
 	if f == nil || f.Effect != verdict.Observe || v.Decision != verdict.Allow {
 		t.Fatalf("tryb obserwacji z manifestu nie może blokować: %+v", v)
 	}
-	m.Rules = map[string]verdict.Effect{"layout.one-off-script": verdict.Off}
-	v = evaluation.Run(fileEvent("/tmp/dsm-absent/aggregate.py", "print(1)\n"), m, nil, evaluation.Options{})
+	m.Rules = map[string]verdict.Effect{"layout.one-off-script": verdict.Off, "code-text.*": verdict.Observe, "access.*": verdict.Observe}
+	v = evaluation.Run(fileEvent("/tmp/dsm-absent/aggregate.py", content), m, nil, evaluation.Options{})
 	if findingFor(v, "layout.one-off-script") != nil {
 		t.Fatalf("reguła wyłączona w manifeście nie może dawać ustaleń: %+v", v)
 	}

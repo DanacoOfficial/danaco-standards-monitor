@@ -25,11 +25,11 @@ func runCheck(t *testing.T, input string, args ...string) (int, verdict.Verdict)
 
 func TestCheckExitCodes(t *testing.T) {
 	t.Setenv("DANACO_STANDARDS_MONITOR_MANIFEST", "")
-	clean := `{"schema":"dsm.event/1","action":"file.write","object":{"kind":"file","path":"/srv/a/notes.md","content":"Treść.\n"}}`
+	clean := `{"schema":"dsm.event/1","action":"file.write","object":{"kind":"file","path":"/srv/example/projects/demo/notes.md","content":"Treść.\n"}}`
 	if code, v := runCheck(t, clean); code != 0 || v.Decision != verdict.Allow || v.Schema != verdict.Schema {
 		t.Errorf("czysty plik: kod %d, %+v", code, v)
 	}
-	copyFile := `{"schema":"dsm.event/1","action":"file.write","object":{"kind":"file","path":"/srv/a/notes.md.bak","content":"x"}}`
+	copyFile := `{"schema":"dsm.event/1","action":"file.write","object":{"kind":"file","path":"/srv/example/projects/demo/notes.md.bak","content":"x"}}`
 	if code, v := runCheck(t, copyFile); code != 2 || v.Decision != verdict.BlockDown {
 		t.Errorf("kopia .bak: kod %d, %+v", code, v)
 	}

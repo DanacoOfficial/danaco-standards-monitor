@@ -1,0 +1,3 @@
+# Wygenerowane z danaco-config: danaco-server-config/systemd/danaco-example.service przez danaco-config-deploy; nie edytować na serwerze, zmiana w repozytorium.
+[Service]
+ExecStart=/bin/true

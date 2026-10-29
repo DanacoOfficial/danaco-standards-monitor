@@ -1,0 +1,1 @@
+{"action": "file.write", "path": "/srv/example/services/app/config.toml", "manifest": true}

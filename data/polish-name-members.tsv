@@ -1,0 +1,2801 @@
+# Człony polskie w nazwach plików, katalogów i identyfikatorów (reguła polish-member walidatorów nazw, waga blokująca).
+# Człon zapisany bez znaków diakrytycznych, małymi literami (porównanie po zwinięciu do ASCII). Kolumna 2 podpowiada człon angielski;
+# nazwę nadaje się według funkcji (rules/glossary.md, rozdz. 10), nie dosłownym tłumaczeniem. Mapa zmian: rules/rename-map.tsv.
+# member	hint
+adaptery	adapters
+admina	danaco-official
+adres	
+adresatow	
+adresow	address
+adresy	addresses
+agenci	agents
+agenta	agent
+agentow	agents
+agregacji	aggregation
+akapit	paragraph
+akceptacja	
+akceptacje	
+akceptacji	
+akceptuj	accept
+akcja	action
+akcje	actions
+akcji	action
+aktualizacja	update
+aktualizacje	updates
+aktualizacji	
+aktywne	active
+aktywnosc	activity
+aktywnych	active
+aktywnym	
+aktywuj	activate
+aktywuje	
+alarmow	alert
+alarmy	alerts
+albo	
+alfa	alpha
+aliasow	alias
+aliasu	
+aliasy	aliases
+alternatywy	alternatives
+analiza	analysis
+ani	
+animacja	
+animacji	animation
+antyprzyklad	anti-example
+anulowano	cancelled
+anuluj	cancel
+apki	apk
+aplikacja	app
+aplikacje	
+aplikacji	app
+architektura	architecture
+archiwa	archives
+archiwum	archive
+argumentem	
+argumentow	
+argumentu	
+argumenty	
+arkusz	
+arkusza	
+arkuszu	sheet
+arkuszy	
+aspekt	aspect
+asystent	assistant
+asystenta	assistant
+atrapa	mock
+atrape	
+audyt	audit
+audytor	auditor
+audytu	audit
+automatu	updater
+automaty	bots
+automatyczna	
+automatyczny	
+automatyzacja	
+automatyzacje	automations
+autonomicznego	
+autopilota	
+autoryzacji	
+autoryzuje	
+awaria	failure
+awarii	
+awaryjnie	
+backendu	backend
+badania	research
+badanie	research
+bajt	
+bajty	bytes
+baner	banner
+bardzo	very
+baza	database
+bazie	
+bazowy	
+bazy	databases
+bedaca	
+bedace	
+bez	without
+bezczynnosci	
+bezczynny	
+bezpieczenstwo	security
+bezpieczna	
+bezpiecznie	
+bezposrednich	
+bezwzgledna	
+bezwzgledny	
+biala	
+biblioteka	library
+bierze	
+biezaca	current
+biezace	
+biezacego	
+biezacy	
+binarka	
+blad	
+bledami	
+bledem	
+bledne	
+bledny	
+bledow	errors
+bledu	
+bledy	errors
+bledzie	
+blendera	blender
+blok	block
+blokad	
+blokada	lock
+blokade	
+blokady	
+bloki	
+blokow	
+blokowane	
+blokuje	
+bok	side
+brak	
+brakujaca	
+brakujacym	
+bram	
+brama	api-gateway
+brame	
+bramie	api-gateway
+bramka	check
+bramy	api-gateway
+brzeg	edge
+budowa	build
+budowanie	building
+budowie	
+budowniczego	builder
+budowniczy	builder
+budowy	build
+budujacych	
+buduje	
+budzet	
+budzetowi	
+budzi	
+bufor	buffer
+byla	
+bylo	
+calosc	
+calosci	whole
+cel	target
+cele	targets
+celem	
+celu	
+centrow	center
+centrum	center
+chroniona	
+chronione	protected
+chroniony	
+chwila	moment
+chwili	
+ciagla	
+ciaglej	
+ciagu	
+cialo	
+cichu	
+cichy	
+ciecia	
+cieciami	cuts
+ciemne	dark
+ciemny	dark
+cieniowanie	shading
+ciezka	heavy
+ciszy	
+cofa	
+cofnieciu	
+cudzym	
+cudzyslowie	
+cudzyslowu	
+cyfra	
+czas	time
+czasem	with time
+czasie	
+czasu	
+czasy	times
+czat	chat
+czcionka	font
+czegos	
+czeka	
+czekaj	
+czekajace	
+czekajacych	waiting
+czekania	
+czekanie	
+czerni	black
+czesc	
+czesci	
+czesciowej	
+czlon	member
+czlonu	
+czlony	
+czuwa	
+czuwaj	
+czuwania	
+czuwanie	
+czy	
+czysci	
+czyste	
+czyta	
+czytaj	
+czytana	
+czytane	
+czytania	
+czytanie	
+czytany	
+czytelnosc	readability
+czytelny	
+czytnik	reader
+dacie	
+daje	
+dalej	
+daltonizm	
+daltonizmu	color blindness
+dane	data
+danych	data
+dawna	
+dawne	
+dawnego	
+dawnej	
+dawny	
+dawnym	
+debuger	debugger
+debugera	
+debugowania	debugging
+debugowanie	debugging
+decyzje	decisions
+decyzji	
+dekoder	decoder
+designu	design
+deskryptor	descriptor
+diagnostyka	diagnostics
+diagnoza	diagnosis
+dla	for
+dlug	
+dlugi	
+dlugie	
+dlugosc	
+dluzszej	
+dni	
+dobra	good
+docelowa	destination
+docelowe	destination
+docelowego	
+docelowy	
+dociera	
+dockera	docker
+dodaje	
+dodatek	addition
+dodatki	additions
+dodatkowa	additional
+dodatkowe	
+dodatkowego	
+dodawanie	adding
+dokladana	
+dokladnie	
+dokladnosc	accuracy
+dokument	document
+dokumentacja	documentation
+dokumentacji	documentation
+dokumentow	documents
+dokumenty	documents
+dolacz	
+domem	
+domena	
+domeny	domains
+dominujacy	dominant
+domowego	
+domowy	
+domu	
+domyka	
+domyslna	default
+domyslne	
+domyslnego	
+domyslnie	
+domyslny	
+donikad	
+dopasowanie	match
+dopasowany	matched
+dopisek	addendum
+dopiskiem	
+dopisku	
+dopisujaca	
+dopisuje	
+dopisywane	
+dopisz	
+dopuszcza	allows
+dopuszczalne	
+dorazna	
+doraznej	
+dostaja	
+dostaje	
+dostarcza	
+dostarczane	
+dostarczenia	
+dostarczony	
+dostawca	
+dostawcy	
+dostep	access
+dostepem	
+dostepna	
+dostepnosc	accessibility
+dostepu	access
+dostepy	accesses
+dostosuj	
+dotad	
+dotychczasowe	
+dotyczy	
+dotyka	
+dowiazan	links
+dowiazania	
+dowiazaniami	
+dowiazanie	
+dowiazaniem	
+dowod	
+dowodami	
+dowodem	
+dowodu	evidence
+dowody	evidence
+dozwolona	
+dozwolone	
+dozwolony	
+dozwolonych	
+drabina	ladder
+drobiazgi	details
+drobiazgow	
+drobiazgu	detail
+drodze	
+droga	
+drogi	
+druga	
+drugi	
+drugie	
+drugiego	
+drugiej	
+drukuje	
+drzew	
+drzewa	
+drzewie	
+drzewo	tree
+dubluja	
+dubluje	
+duplikatem	
+duze	
+duzo	many
+duzy	large
+dwa	
+dymek	tooltip
+dyscyplina	discipline
+dyscypliny	discipline
+dysk	disk
+dyski	disks
+dyskow	disk
+dysku	disk
+dzial	category
+dziala	
+dzialaja	
+dzialan	
+dzialania	actions
+dzialem	category
+dzialow	categories
+dzialy	categories
+dziecka	
+dziedziczone	
+dziedziczony	
+dziedziczy	
+dziedzinie	category
+dziedziny	category
+dziennik	log
+dziennika	
+dzienniki	logs
+dziennikiem	
+dziennikow	logs
+dzienniku	
+dzwiek	audio
+echa	
+edycja	editing
+edytor	editor
+efemeryczny	
+egzekwowanie	enforcement
+egzemplarza	
+ekran	screen
+ekranu	screen
+eksploatacja	operations
+eksplorator	explorer
+eksport	
+eksportuj	
+ekspozycja	exposure
+elektroniczny	electronic
+elementy	elements
+elewacja	elevation
+embeddingi	embeddings
+energia	energy
+escapowany	
+eskalacji	escalation
+etap	
+etapie	
+etapow	
+etapu	
+etapy	stages
+etykiet	
+etykieta	
+etykiety	
+ewaluacja	evaluation
+fakty	facts
+fala	wave
+faza	phase
+filtr	
+filtra	
+filtrow	filter
+filtrowane	
+filtry	filters
+finalne	final
+finalu	
+flaga	flag
+flagami	
+flage	
+flagi	flags
+fokus	focus
+fokusu	focus
+formatowanie	formatting
+formatujace	
+formaty	formats
+formularz	form
+fragmentacja	fragmentation
+frameworki	frameworks
+frontendu	frontend
+frontu	frontend
+funkcja	
+funkcje	features
+funkcji	feature
+galerii	
+galezi	
+gaszenie	
+gdy	
+gdzie	
+generatora	
+generowanie	generation
+generuj	generate
+geolokalizacja	geolocation
+geometrii	geometry
+gestosc	density
+ginace	
+glebokie	
+glebszy	deeper
+globalne	global
+globalnym	
+glos	voice
+glosnosc	loudness
+glosnosci	
+glosu	voice
+glowna	
+glowne	
+glownego	
+glownej	
+glowny	main
+glownym	
+glowy	
+gniazda	sockets
+gniazdem	
+gniazdku	
+gniazdo	slot
+godziny	hours
+gora	top
+gorny	top
+gory	top
+gotowa	ready
+gotowe	ready
+gotowy	
+graf	graph
+graficzne	
+grafika	graphics
+gramatyka	grammar
+granicach	
+granice	bounds
+gruba	thick
+grubosc	thickness
+grup	group
+grupa	
+grupach	
+grupe	
+grupy	
+guardow	
+gubi	
+harmonogram	schedule
+hasla	passwords
+hasle	password
+haslem	
+haslo	password
+historia	history
+historie	
+historii	
+hooka	
+hookach	
+hooki	hooks
+hookiem	
+hookom	
+hookow	hooks
+hooku	
+hosta	host
+hosty	hosts
+hurtowe	bulk
+hybrydowe	hybrid
+ich	
+idei	idea
+idempotentny	
+identyfikacja	identification
+identyfikator	
+identyfikatora	identifier
+identyfikatorow	
+idzie	
+ignorowane	
+ikon	icon
+ikona	icon
+ikony	icons
+implementacja	implementation
+importu	
+indeks	index
+indeksie	
+indeksy	indexes
+indziej	
+informacja	
+informacje	information
+informacji	information
+informuje	
+inna	
+inne	
+innego	
+innej	
+inny	
+innych	
+innym	
+instalacja	
+instalacji	
+instalator	installer
+instalatora	installer
+instalowane	
+instaluj	install
+instaluje	
+instancja	instance
+instancje	instances
+instancji	instance
+instrukcja	instructions
+instrukcje	system-prompts
+instrukcji	
+integracja	integration
+integracje	integrations
+interfejsow	interfaces
+interfejsu	interface
+interpretera	
+inzynierska	
+istniec	
+istniejace	
+istniejacego	
+istniejacy	
+istnieje	
+istnienia	
+iteruj	
+izolacja	isolation
+izolacji	
+izolowane	isolated
+jak	
+jako	
+jakosc	quality
+jakosci	quality
+jasne	
+jasnosc	brightness
+jasny	light
+javascriptu	javascript
+jawny	
+jeden	
+jedna	
+jednego	
+jednej	
+jedno	
+jednostce	
+jednostek	
+jednostka	unit
+jednostke	
+jednostki	units
+jednoznaczne	
+jedyna	
+jedyny	
+jego	
+jesli	
+jezyk	language
+jezyka	language
+jezyki	languages
+jezykow	languages
+jezykowy	language
+juz	
+kadr	frame
+kadrowanie	cropping
+kafel	tile
+kafelek	tile
+kafla	tile
+kafle	tiles
+kamer	cameras
+kamera	camera
+kamere	camera
+kanal	channel
+kanalu	
+kandydaci	
+kandydat	
+kandydata	
+kanoniczna	
+kanoniczne	
+karta	card
+kasuje	
+kat	angle
+katalog	directory
+katalogi	directories
+katalogow	directories
+katalogowi	
+katalogu	directory
+kategoria	category
+kategorie	categories
+kazda	
+kazde	
+kazdej	
+kazdy	
+kazdym	
+kiedy	when
+kierunkow	directions
+kilka	
+kilku	
+klamrowych	
+klasa	
+klasy	
+klasyfikacja	classification
+klatek	frames
+klatka	frame
+klatki	frames
+klawisz	key
+klawisze	keys
+klienci	
+klient	client
+klienta	
+klientem	
+klientow	
+klienty	
+klikalny	clickable
+kliki	clicks
+klucz	key
+klucza	key
+klucze	keys
+klucze_dostepu	access-keys
+kluczem	
+kluczy	
+kod	code
+kodem	
+kodowania	encoding
+kodowanie	coding
+kodu	code
+kody	codes
+kodzie	
+kolejce	
+kolejka	queue
+kolejki	
+kolejne	
+kolejnosc	
+kolejnosci	
+kolejnych	
+kolizji	
+kolor	color
+kolorow	colors
+koloru	color
+kolory	colors
+kolumn	columns
+kolumna	column
+komendy	
+komentarz	
+komentarze	comments
+komentarzy	
+komorki	
+kompletnosci	completeness
+komponentow	
+komponentu	
+komponenty	components
+kompozycja	
+kompozycji	composition
+kompresja	compression
+komputer	
+komputera	
+komputerem	
+komunikacja	communication
+komunikat	message
+komunikatach	
+komunikatu	
+koncepcja	
+koncepcji	concept
+koncepcyjne	conceptual
+koncie	
+koncowki	suffixes
+koncowe	final
+koncowy	
+koncza	
+konczace	
+konczy	
+konfig	
+konfiguracja	configuration
+konfiguracji	configuration
+konfliktu	
+koniec	
+konsekwencji	
+konsola	console
+konsumentow	
+kont	accounts
+konta	accounts
+kontakt	
+kontaktu	
+kontekst	context
+kontekstu	
+konteksty	contexts
+kontem	
+kontener	container
+kontenera	container
+kontenery	containers
+konto	account
+kontrakt	contract
+kontraktu	contract
+kontrast	contrast
+kontrola	check
+kontrole	checks
+kontroli	check
+kontynuacja	
+koperta	envelope
+kopia	
+kopie	backups
+kopii	backup
+kopiowanie	copying
+kopiuj	copy
+kopiuje	
+korelacja	correlation
+korzen	
+korzeni	
+korzenia	
+korzenie	
+korzeniu	
+kosz	trash
+kosza	
+kosze	trash-list
+koszt	cost
+kosztu	
+koszty	costs
+kraje	countries
+kratka	grid
+kreski	
+kroje	typefaces
+kroki	
+kroku	
+krotka	short
+krotki	short
+krotkie	
+krotko	short
+krytyczne	critical
+krzywej	
+ksiega	book
+ksiegi	books
+ksztalt	
+ksztaltach	
+ksztaltu	shape
+kto	
+ktora	
+ktorego	
+ktory	
+kwestionariusz	questionnaire
+kwote	
+laczny	
+laczy	
+ladowanie	loading
+lagodzi	
+legendy	legend
+lewa	left
+licencja	license
+licencje	licenses
+licza	
+liczba	
+liczbe	
+liczby	numbers
+licznik	counter
+licznikami	
+liczniki	
+licznikiem	
+liczona	
+liczy	
+limicie	
+limitem	
+limitow	
+limitu	
+limity	
+linii	line
+liniowy	line
+linie	lines
+linki	links
+liscie	
+lista	list
+liste	
+listy	
+literalem	
+logi	logs
+logotyp	logo
+logowania	login
+logowanie	login
+lokalnego	
+lokalnie	local
+lokalny	local
+lub	
+luminancja	luminance
+lustro	
+magazyn	
+magazynie	
+magazynu	
+maja	
+makieta	mockup
+makiety	
+maks	
+maksimum	
+maksymalny	
+maly	
+malych	small
+manifestu	
+mapa	map
+margines	margin
+marki	brand
+maska	
+maski	masks
+maskowanie	masking
+masowa	
+masowe	bulk
+maszyn	vm
+maszyna	
+maszyne	
+maszyny	machines
+materialy	materials
+matryca	matrix
+mechanizmu	
+mediana	median
+menedzer	
+menedzery	managers
+metafory	
+metoda	method
+metryk	metrics
+mianownik	denominator
+miary	metrics
+miec	
+miejsc	
+miejsca	profiles
+miejscach	
+miejsce	profile
+miejscem	
+miernik	gauge
+miesci	
+mieszanej	
+migawka	
+migawke	snapshot
+migawki	
+migracja	
+migracji	
+migruj	
+minut	
+minuty	
+mnoznik	multiplier
+mobilne	mobile
+mockupy	mockups
+modele	models
+modelem	
+modelowi	
+modelu	model
+modul	
+modulu	
+modyfikator	modifier
+moje	own
+monitoringu	
+montaz	editing
+montazu	editing
+montowania	mounts
+montowany	
+montuje	
+motyw	theme
+mowa	speech
+mowi	
+moze	
+musi	
+musza	
+myli	
+myslenie	thinking
+nadaje	
+nadal	
+nadane	granted
+nadpisania	
+nadpisuja	
+nadpisuje	
+nadpisz	
+nadrzedne	
+nadrzedny	
+nadzor	supervision
+nadzorca	supervisor
+nadzorcy	
+nadzoru	
+naglowek	header
+naglowki	
+naglowkiem	
+naglowkow	
+najblizszym	
+najmniejsze	smallest
+najnowsza	
+najnowsze	latest
+najnowszej	
+najnowszy	latest
+najslabszy	weakest
+najstarsza	oldest
+najwieksza	largest
+najwieksze	largest
+najwyzej	
+nakladka	overlay
+nakladke	
+nakladki	
+naleza	
+nalezace	belonging
+nalezny	
+nalezy	belongs
+nalozenia	
+napis	caption
+napisy	
+napisz	write
+napraw	repair
+naprawczy	repair
+naprawde	
+naprawy	repair
+naraz	
+naruszenia	
+naruszenie	
+narzedzi	tools
+narzedzia	tools
+narzedzie	
+narzedziowe	
+narzedziu	
+narzut	overhead
+nasluch	listen
+nastepnego	
+nastepnej	
+nastepny	next
+nastepnym	
+natychmiastowe	
+natywna	native
+nawet	
+nawiasach	
+nawiasow	
+nawiasu	
+nawigacji	navigation
+nazewnictwa	naming
+nazw	
+nazwa	name
+nazwanej	
+nazwe	
+nazwie	
+nazwy	names
+neutralna	
+neutralnym	
+nexusa	
+nic	
+niczego	
+nie	not
+nieaktywna	
+nieczytelne	
+nieczytelny	
+niedostepne	
+niedostepny	
+nieformalne	
+nieistniejacego	
+nieistniejacej	
+niejednoznaczne	
+niekompletny	
+nieoczekiwany	
+niepoprawna	
+niepoprawne	
+niepoprawnego	
+nieprzetestowanego	
+nieprzeznaczone	
+niepusty	
+nieruchome	still
+nieruchomego	still
+niesie	
+niestabilne	unstable
+nieudana	
+nieudane	failed
+nieudanego	
+nieudanej	
+nieuruchamialny	
+nieustalalny	
+nieustalony	
+niewidoczna	
+niewizualna	
+niewizualnego	
+niewymagane	
+niewyslane	
+niezaliczony	
+niezawodnosc	reliability
+niezgodna	
+niezgodne	
+niezgodnosc	
+niezgodny	
+nieznana	
+nieznane	
+nieznanego	
+nieznany	
+nigdy	
+niskie	low
+niszczy	
+niz	
+normalizacja	
+normalizuj	
+nowa	new
+nowe	new
+nowego	
+nowej	
+nowoczesny	modern
+nowsza	
+nowszy	
+nowy	new
+nowych	
+nowym	
+numer	
+numerem	
+numeru	
+obca	
+obce	
+obciety	
+obecna	
+obecnej	
+obejmowania	bounding
+obejmuje	
+obejrzen	
+obejrzenia	viewings
+obejrzenie	
+obejscia	
+obejscie	workaround
+obiekcie	
+obiekt	
+obiektow	objects
+obiektu	
+obiekty	objects
+obok	
+obowiazek	
+obowiazkowy	
+obowiazuje	
+obraz	images
+obrazow	images
+obrazu	
+obrazy	
+obrotu	rotation
+obrys	outline
+obrysu	outline
+obrysy	outlines
+obserwator	
+obserwatora	
+obserwowalnosc	observability
+obserwuj	watch
+obsluga	handling
+obsluz	
+obszar	
+obszarow	area
+obszaru	area
+obszary	areas
+obu	
+obudowa	
+obudz	
+ocen	
+ocena	evaluation
+ocene	
+oceniane	evaluated
+oceniony	evaluated
+oceny	ratings
+ochrona	protection
+oczekiwana	expected
+oczekiwania	
+oczekiwanie	
+oczekiwany	
+oczekujace	
+oczekujacy	pending
+oczekuje	
+oczysc	
+oczyszczanie	cleanup
+oczywiste	obvious
+odbicie	
+odbiera	
+odbieraja	
+odbierz	
+odbija	
+odbijaja	
+odblokowan	
+odblokowana	
+odblokowane	
+odblokowanej	
+odblokowania	
+odblokowanie	
+odblokowuja	
+odblokowuje	
+odblokuj	
+odchylka	deviation
+odcinek	
+odcinka	segment
+odcisk	fingerprint
+odciski	fingerprints
+odcisku	
+odczyt	read
+odczytach	
+odczytu	
+odczyty	reads
+odfiltrowuje	
+odfiltruj	
+odlaczona	
+odlaczony	
+odleglosc	distance
+odleglosci	distance
+odmawia	
+odmow	
+odmowa	
+odmowie	
+odmowy	
+odniesienia	
+odplyw	drain
+odpornosc	resilience
+odpowiada	
+odpowiednika	
+odpowiedz	answer
+odpowiedzi	
+odprowadz	drain
+odrzuc	reject
+odrzuca	
+odrzucane	
+odrzucany	
+odrzucona	
+odrzucone	
+odrzucony	
+odstepstwo	deviation
+odswiez	
+odswieza	
+odswiezacz	refresher
+odswiezaj	refresh
+odswiezania	refresh
+odswiezenie	
+odsyla	
+odsylana	
+odtworzenie	
+odtworzony	restored
+odwiedziny	visits
+odwrotnie	
+odwzorowaniem	
+odziedziczone	
+oferowana	
+ogniskowa	focal length
+ogolny	general
+ogon	tail
+ograniczen	
+ograniczenia	restrictions
+ograniczenie	limit
+ograniczona	
+ograniczony	
+okna	
+oknie	
+okno	window
+okres	period
+okresowego	
+okresowo	periodically
+okresowy	
+omija	
+opakowaniami	
+opcja	
+opcje	options
+opcji	
+opcjonalny	
+operacja	
+operacje	
+operacji	
+operatora	
+opis	description
+opisem	
+opisie	
+opisow	descriptions
+opisu	
+opisy	descriptions
+opracowania	studies
+oprogramowanie	software
+opublikuj	publish
+oraz	
+organizacja	
+organizacje	
+organizacji	organization
+orkiestracja	orchestration
+orkiestrator	orchestrator
+orkiestratora	
+oryginalne	original
+oryginalu	
+osadzanie	embedding
+osie	axes
+osieroconych	
+oslabia	
+osobna	
+osobnej	
+osobno	
+osobny	
+ostatni	last
+ostatnio	last seen
+ostrzega	
+ostrzejszy	
+ostrzezen	warnings
+ostrzezenia	warnings
+ostrzezenie	
+otacza	surrounds
+otwarcia	
+otwarcie	opening
+otwarta	
+otwarte	open
+otwiera	
+otworz	open
+owija	
+oznaczana	
+oznaczen	
+oznaczenia	
+paczka	bundle
+pakiet	package
+pakietow	packages
+pakiety	packages
+pakowanie	packaging
+paleta	palette
+pamiec	memory
+pamieci	
+panelem	
+panelu	panel
+parametrow	
+parametry	
+parsuj	
+pary	
+pasek	bar
+pasujace	matching
+pasuje	
+pelna	
+pelne	
+pelnego	
+pelniejszy	
+pelny	
+pelnym	
+percepcja	perception
+perymetr	zone
+perymetru	zone
+petla	loop
+petle	
+petli	
+pewnosc	confidence
+piaskownica	sandbox
+piaskownice	
+piaskownicy	sandbox
+pierwsza	first
+pierwszego	
+pierwszenstwo	
+pierwszy	
+piksela	pixel
+piksele	pixels
+pilnowane	
+pilnuj	watch
+pionowej	
+pionowo	vertically
+pisac	
+pisanie	
+pisarz	writer
+pisma	typography
+pismem	typeface
+pisz	
+placeholderem	
+plakietka	badge
+planowanie	planning
+plansza	board
+planu	
+plaski	flat
+plaskosci	flatness
+plaster	slice
+plaszczyzna	plane
+plaszczyzny	plane
+platformy	platforms
+platnosci	payments
+plik	file
+plikach	
+plikami	
+pliki	files
+plikiem	
+plikow	files
+plikowe	
+pliku	
+po	after
+pobiera	
+pobierania	
+pobierz	
+pobocznego	
+poboczny	
+pobocznych	
+pobrane	downloaded
+pobrania	
+pobranie	
+pochlania	
+pochodny	
+pochodzenia	
+pochodzenie	
+poczatkowe	
+poczatku	start
+poczekaj	
+poczta	mail
+podagenci	subagents
+podagent	subagent
+podagenta	
+podagentow	
+podaje	
+podana	
+podany	
+podciagi	substrings
+podglad	preview
+podgladu	
+podglady	previews
+podkatalog	subdirectory
+podlega	
+podmiana	
+podmienia	
+podmieniajacy	
+podmieniony	
+podmiot	subject
+podmiotu	subject
+podobne	
+podpiecie	
+podpis	signature
+podpisu	
+podpisywanie	signing
+podpolecenia	
+podpolecenie	
+podpowiedzi	
+podpowiedzia	
+podreczna	cache
+podrzucone	
+podstaw	
+podstawa	base
+podstawienia	
+podstawieniu	
+podstawionego	
+podstawy	
+podstrona	subpage
+podtytul	subtitle
+pojawia	
+pokaz	
+pokazuje	
+pokrycia	
+pokrycie	
+pol	half
+polacz	
+polaczen	
+polaczenia	connections
+polaczenie	connection
+polaczony	connected
+polami	
+pole	field
+polecen	commands
+poleceni	
+polecenia	commands
+poleceniami	
+polecenie	launch
+poleceniem	
+poleceniowych	
+poleceniu	
+polem	
+policz	
+poligonow	
+polityka	policy
+polityke	
+polityki	
+polskie	
+pomiar	measurement
+pomiaru	
+pomija	
+pomijane	
+pomijany	
+pomin	skip
+pominiete	
+pominiety	
+pomniejsz	shrink
+pomoc	help
+pomoce	helpers
+pomocnicy	
+pomocnicza	auxiliary
+pomocnicze	helper
+pomocnik	
+pomocnika	
+pomocnikow	
+pompa	pump
+ponawiana	
+ponowiono	retried
+ponowna	
+ponowne	
+ponownego	
+ponownie	
+ponowny	
+ponownym	
+poprawia	
+poprawil	
+poprawka	
+poprawki	fixes
+poprawna	
+poprawne	
+poprawny	
+poprzednia	previous
+poprzedniej	
+porcje	chunks
+porcji	
+porownanie	comparison
+porownuje	
+porownywane	
+porty	ports
+porzadek	directory
+posortowane	sorted
+posredni	
+posrednik	broker
+postac	
+postaci	
+postacie	
+postepu	
+poswiadczen	
+poswiadczenia	
+poswiadczenie	
+potem	
+potok	pipeline
+potoki	pipelines
+potokiem	
+potokow	
+potoku	pipeline
+potrzeba	need
+potwierdz	confirm
+potwierdzenia	
+potwierdzenie	confirmation
+powiadomien	notifications
+powiadomienia	notifications
+powiadomienie	notification
+powiekszony	enlarged
+powloka	
+powloki	
+powod	
+powodem	
+powody	
+powoluja	
+powrot	
+powrotu	
+powtarza	
+powtarzana	
+powtorka	
+powtorzen	
+powtorzeniem	
+powtorzone	repeated
+powtorzonej	repeated
+powtorzonych	repeated
+poza	outside
+poziom	level
+poziomem	
+poziomo	horizontally
+poziomow	
+poziomu	
+pozniej	
+pozostala	remaining
+pozostale	
+pozostalo	remaining
+pozostalych	remaining
+pozwala	
+pozycja	
+pozycje	
+pozycji	
+praca	work
+prace	
+pracownicy	workers
+pracownikow	workers
+pracy	
+praw	
+prawa	
+prawami	
+prawda	
+prawdy	truth
+prawdziwy	
+prawdziwym	
+prawo	right
+prefiks	
+prezentacja	presentation
+priorytet	
+priorytetem	
+proba	trial
+probek	samples
+probka	sample
+probna	sample
+probne	sample
+probny	sample
+proby	probes
+procedury	procedures
+procent	
+proces	process
+procesie	
+procesor	processor
+procesow	processes
+procesu	process
+procesy	processes
+producenta	
+produkcja	production
+produkcje	
+produkcji	
+produkcyjna	production
+produkt	product
+produktem	
+produktu	
+produkty	products
+profil	profile
+profili	
+profilowanie	profiling
+profilu	
+progi	thresholds
+programami	programs
+programie	
+programow	
+programowania	programming
+programu	
+programy	programs
+progu	
+projekcie	
+projekt	project
+projektem	
+projektow	projects
+projektowania	
+projektowanie	design
+projektowy	design
+projektu	
+projekty	projects
+promien	radius
+propozycja	proposal
+prosb	
+prosta	simple
+prosty	simple
+protokol	protocol
+protokolu	
+protokoly	protocols
+proza	
+prywatnosc	privacy
+przebieg	
+przebudowy	rebuild
+przechodza	
+przechodzenie	traversal
+przechodzi	
+przechowywanie	retention
+przechwytywanie	capture
+przeciwcisnienie	backpressure
+przeczytana	
+przeczytanego	
+przeczytany	
+przed	
+przedawnione	
+przedluza	
+przedrostek	
+przedrostki	
+przedrostkiem	
+przedrostkow	
+przedsionek	staging
+przedsionka	
+przedsionku	
+przedzial	interval
+przeglad	review
+przegladanie	browsing
+przegladarce	browser
+przegladarka	browser
+przegladarki	browser
+przegladu	review
+przejdz	go
+przejecia	
+przejecie	
+przejety	
+przejmowane	
+przejmowania	
+przejmowanie	
+przejmowany	
+przejmuje	
+przejrzano	reviewed
+przejrzenia	review
+przejscia	
+przejsciowe	
+przejsciowo	
+przekatna	diagonal
+przekatne	diagonals
+przekatnych	diagonals
+przekaz	relay
+przekazana	
+przekazania	
+przekazanie	
+przekaznik	relay
+przekaznika	
+przekazuje	
+przekierowanie	
+przekierowany	
+przekracza	
+przekroczony	
+przelacza	
+przelacznik	
+przelaczniki	
+przeladowuje	
+przemianowany	
+przenies	
+przeniesienie	
+przeniesiony	
+przenosi	
+przepalen	clipping
+przepisanie	
+przepisuje	
+przepisywane	
+przepisywany	
+przeplyw	flow
+przeprowadzce	migration
+przepuszcza	
+przepuszczona	
+przerobiona	
+przerwane	interrupted
+przerwania	
+przerwaniu	
+przerwij	
+przerywa	
+przetwarzanie	
+przewodnik	
+przez	
+przod	front
+przy	
+przycinaja	
+przycisk	button
+przyczyna	cause
+przydzial	assignment
+przydzialem	
+przydzialu	
+przydziel	allocate
+przygotowania	
+przygotuj	
+przyjecie	
+przyjeta	
+przyjmowana	
+przyjmowane	
+przyjmowany	
+przyjmuje	
+przykladowy	example
+przyklady	examples
+przypadek	case
+przypadki	cases
+przypiec	
+przypiecia	pins
+przypiecie	
+przypieta	
+przypisy	footnotes
+przypnij	
+przypomina	
+przyrost	
+przyrostowe	incremental
+przyrostowy	
+przyszlosc	future
+przywraca	
+przywracanie	restore
+przywroceniu	restore
+psuja	
+psuje	
+publiczne	public
+publiczny	public
+publikacja	publication
+pulapki	pitfalls
+pule	pools
+pulpicie	desktop
+punkt	
+punktach	
+punktow	
+punktu	
+punkty	points
+pusta	
+pustego	
+pusty	
+pytan	
+pytania	questions
+pytanie	question
+pytany	
+ramka	frame
+ramki	frames
+raporcie	
+raport	report
+raportowanie	reporting
+raportu	
+raz	
+razem	
+razu	
+razy	
+rdzen	
+rdzenia	core
+reczna	
+reczne	manual
+reczny	
+redakcyjny	editorial
+refaktoryzacji	refactoring
+referencja	reference
+referencje	references
+referencji	reference
+regresja	
+regul	
+regula	rule
+regule	
+regulowe	
+reguly	rules
+rejestr	registry
+rejestrem	
+rejestru	
+rejestry	registries
+rekomendacji	
+rekordu	
+renderami	renders
+renderow	renders
+renderowane	rendered
+renderu	
+renderuj	render
+rendery	
+repozytorium	repository
+restartow	
+restartu	
+restarty	
+reszta	rest
+reszte	rest
+resztki	leftovers
+reszty	rest
+retencja	retention
+rewizja	
+rewizji	
+rezerwowe	
+rezerwy	reserve
+robi	
+robocze	
+roboczego	
+roboczy	
+roboczym	
+robotow	robot
+rodzaj	
+rodzaje	
+rodzaju	
+rodzin	families
+rodziny	family
+rola	
+roota	root
+rootem	
+rotacja	rotation
+rotacji	
+rowna	
+rowne	
+rownolegle	parallel
+rownoleglym	
+rownomierne	even
+rownomiernie	evenly
+rownosci	
+rozbierz	
+rozbior	breakdown
+rozbudowa	extension
+rozdzielczosc	resolution
+rozdzielone	
+rozeslanie	
+rozeslij	
+rozgrzewki	warmup
+rozlaczenie	disconnect
+rozleglej	large
+rozlozone	spread
+rozmiar	size
+rozmiarow	sizes
+rozmiary	sizes
+rozmowa	conversation
+rozmowcy	
+rozmowe	
+rozmowy	conversations
+roznic	
+roznice	differences
+rozpakowane	unpacked
+rozpakuj	unpack
+rozpoznaje	
+rozpoznania	recognition
+rozpoznanie	research
+rozpoznaniu	
+rozpoznany	
+rozpoznawanie	recognition
+rozpoznawany	
+rozstrzygnij	
+rozsylania	
+rozszerza	
+rozszerzen	
+rozszerzenia	
+rozszerzenie	
+rozszerzeniem	
+rozumowania	reasoning
+rozwiazuje	
+rozwidlenie	
+rozwijany	expandable
+rozwin	
+ruch	motion
+ruchome	moving
+ruchu	traffic
+runda	round
+rusza	
+ruszyla	
+rysowanie	rendering
+rysunek	drawing
+rytm	rhythm
+rytmu	
+rzad	row
+rzeczywista	actual
+rzeczywisty	real
+rzedy	rows
+rzemioslo	craft
+sama	
+samego	
+samej	
+samo	
+samouczek	tutorial
+samych	
+samym	
+sasiadow	neighbor
+sasiedzi	neighbors
+scal	
+scalenie	
+scen	scenes
+scena	scene
+scenariusz	scenario
+scenariusze	scenarios
+sceny	scene
+schemat	schema
+schematem	
+schematu	
+schematy	schemas
+schowka	clipboard
+sciezek	
+sciezka	path
+sciezkach	
+sciezke	
+sciezki	paths
+scisla	strict
+segmenty	
+sekcja	
+sekcje	
+sekcji	
+sekret	
+sekretow	secrets
+sekretu	
+sekrety	secrets
+sekunda	second
+sekundy	
+selekcja	selection
+sens	meaning
+seria	series
+serie	series
+serwer	server
+serwera	server
+serwerem	server
+serwerow	servers
+serwerowy	server
+serwery	servers
+serwisy	services
+sesja	session
+sesje	sessions
+sesji	session
+siatka	grid
+siatke	grid
+siatki	
+sie	
+siebie	
+siec	network
+sieci	network
+sieciowe	network
+silnik	code-cli
+silnika	code-cli
+silniku	
+skala	scale
+skali	scale
+skalowany	scaled
+skan	scan
+skanu	scan
+skanuj	
+skasowany	
+skilla	
+skillach	
+skillami	
+skille	skills
+skilli	skills
+sklada	
+skladania	
+skladanie	composition
+skladni	syntax
+skladnie	
+skladnik	component
+sklejona	
+skoki	jumps
+skoku	jump
+skroc	
+skroceniu	
+skrocie	
+skrocone	shortened
+skrocony	
+skrot	hash
+skrotem	
+skrotu	
+skroty	
+skrypt	script
+skryptem	
+skryptu	script
+skrypty	
+skrzynce	
+skrzynki	
+skutki	effects
+skutku	
+slabe	weak
+slaby	weak
+slonce	sun
+sloty	
+slowami	
+slownik	
+slownika	
+slowo	word
+slucha	listens
+smieci	junk
+sondy	probes
+spakuj	pack
+specjalnymi	
+specyfikacja	specification
+spis	index
+spoza	
+spraw	
+sprawa	
+sprawdz	check
+sprawdza	
+sprawdzane	
+sprawdzania	check
+sprawdzenie	check
+sprawy	issues
+sprzatacz	cleaner
+sprzataj	
+sprzatnij	clean
+sprzed	
+srodek	center
+srodowiska	environments
+srodowisko	environment
+srodowisku	
+stala	
+stalej	
+staly	
+stan	state
+standardow	
+standardu	
+standardy	standards
+stanem	
+stanie	
+stanow	
+stanu	state
+stany	states
+starcie	
+stare	previous
+starsza	
+startem	start
+startowe	
+startowy	
+startu	
+startuje	
+stary	
+starych	
+statusie	
+statystyk	statistics
+statystyki	statistics
+sterowania	
+sterowanie	control
+sterujacy	
+stojaca	
+stopie	
+stopka	footer
+stopnie	degrees
+stopniowa	stepped
+stopy	stops
+stosunek	ratio
+strategia	strategy
+strategii	strategy
+straz	guard
+straze	
+straznik	guard
+stref	
+strefa	vm-pool
+strefy	
+stron	
+strona	page
+strone	page
+strony	pages
+struktura	
+strumien	stream
+strumienia	
+strumieniem	
+strumieniowego	
+strumieniowy	
+strzalka	arrow
+studia	
+studiem	
+styl	style
+suma	
+sumy	checksums
+surowa	
+surowe	raw
+surowy	raw
+swiatel	lights
+swiatlo	light
+swiatowych	global
+swoja	
+swoje	
+sygnal	signal
+sygnetu	signet
+sygnety	signets
+symbole	symbols
+symboliczne	
+symulator	simulator
+symulowane	simulated
+synchronizacja	synchronization
+systemowa	
+systemowe	
+systemowego	
+systemowy	system
+systemu	system
+systemy	systems
+szablon	template
+szablonie	
+szachownica	checkerboard
+szacunek	estimate
+szacunku	estimate
+szary	gray
+szczegolow	
+szczegoly	details
+szczyt	peak
+szczytu	peak
+szczyty	peaks
+szer	width
+szeroki	
+szerokosc	width
+szerokosci	width
+szewron	chevron
+szukaj	search
+szybkie	quick
+szyna	bus
+tabela	table
+tabele	
+tabeli	
+tak	
+takt	bar
+takty	bars
+takze	
+techniczne	
+techniki	techniques
+tego	
+tej	
+tekscie	
+tekst	
+tekstem	
+tekstow	
+tekstu	
+tekstur	
+teksturami	textures
+tekstury	textures
+telefon	phone
+telefonia	telephony
+telewizja	tv
+termin	
+terminala	terminal
+terminalu	
+terminologia	terminology
+terminy	deadlines
+terytorium	
+tescie	
+testow	tests
+testowanie	testing
+testowe	
+testowym	
+testu	test
+testuj	
+testuje	
+testy	tests
+tez	
+tla	
+tle	background
+tlo	
+tlumacz	translator
+tlumaczenie	translation
+tokenem	
+tokenow	tokens
+tokenu	
+tokeny	tokens
+toku	
+tolerancja	tolerance
+tozsamosc	identity
+tozsamosci	
+trafia	
+trafiaja	
+trafienie	hit
+trakcie	
+transakcyjna	transactional
+transkrypcie	
+transkrypt	transcript
+transkryptow	
+transkryptu	
+tras	route
+trasy	routes
+tresc	content
+tresci	content
+trescia	
+trojkatow	
+trojkaty	triangles
+trwa	running
+trwajacych	running
+trwalo	took
+trwania	
+tryb	
+trybie	
+trybow	
+trybu	
+tryby	
+trzech	
+trzy	
+tunel	tunnel
+tura	
+ture	
+tury	
+turze	
+twarde	
+twarze	faces
+tworzenie	
+tworzy	
+tylko	only
+tym	
+tymczasowy	temporary
+typowe	typical
+typu	
+typy	
+tytul	title
+ubytki	losses
+uchwytu	
+udaje	
+udanej	
+uderzen	
+uderzenia	beat
+udostepnij	
+udzialu	share
+ujawnia	
+uklad	layout
+ukladu	
+ukladzie	
+ukryc	
+ukrycia	
+ukrycie	
+ukryte	
+ukryty	hidden
+ukrytym	
+ukrywa	
+ukrywania	
+ulamek	fraction
+umiejetnosci	
+uniewaznia	
+uniewaznienie	
+unikalne	
+uplynelo	elapsed
+uprawnien	permissions
+uprawnienia	permissions
+uprawnienie	permission
+uruchamia	
+uruchamiacz	launcher
+uruchamiacza	
+uruchamiacze	
+uruchamiajace	
+uruchamiania	
+uruchamiany	
+uruchom	run
+uruchomienia	launches
+uruchomienie	launch
+uruchomieniowy	
+uruchomiony	
+urzadzenia	
+uslug	service
+usluga	service
+uslugami	services
+uslugi	services
+ustalenia	settling
+ustaw	
+ustawia	
+ustawiane	
+ustawien	settings
+ustawienia	settings
+ustawieniach	
+ustawieniami	
+ustawienie	
+ustawieniem	
+ustawione	
+usterek	defects
+usterka	
+usun	remove
+usuniecia	
+usuniecie	removal
+usuniete	
+usunietymi	
+usuwa	
+usuwana	
+usuwane	
+usuwania	
+usuwanie	
+usuwany	
+uszkodzony	
+utworz	
+utworzono	created
+uwag	notes
+uwaga	
+uwagi	
+uwierzytelnianie	authentication
+uwierzytelnienia	credentials
+uzasadnienie	
+uzbroj	
+uzgadnianie	negotiation
+uzupelniajace	complementary
+uzupelniajacego	
+uzupelniajacy	
+uzupelniajacym	
+uzupelnienie	completion
+uzupelnione	completed
+uzycia	
+uzycie	
+uzyciu	
+uzytkownik	
+uzytkownika	
+uzywa	
+uzywany	
+wada	defect
+waga	
+walidacja	validation
+walidator	validator
+waliduj	validate
+warstwa	layer
+wartosc	
+wartosci	
+wartoscia	
+wartosciami	
+warunek	condition
+warunki	
+waskie	
+watki	threads
+waznosc	
+wbudowane	
+wbudowany	
+wbudowanym	
+wchodzi	
+wczesniejszego	
+wczesniejszy	
+wczytaj	
+wczytanie	
+wczytaniu	
+wczytano	loaded
+wdraza	
+wdrozen	
+wdrozenia	deployment
+wdrozenie	deployment
+wdrozeniowych	
+wdrozeniu	
+wdrozone	
+wdrozyc	
+wedlug	
+wejdzie	enters
+wejsc	
+wejscia	
+wejscie	input
+wejsciowe	
+wejsciowy	input
+wejsciu	
+wektorowe	vector
+werdykt	
+werdyktach	
+werdyktu	
+wersja	version
+wersje	versions
+wersji	version
+wersjonowanie	versioning
+weryfikacja	verification
+weryfikacji	verification
+weryfikator	verifier
+weryfikatora	
+weryfikatory	verifiers
+weryfikuj	verify
+wewnatrz	
+wewnetrzny	
+wezel	node
+wezly	nodes
+wg	by
+wgraj	
+wgranego	
+wgrywany	
+wiadomosc	
+wiadomosci	messages
+wiadomoscia	
+wiaze	
+wideo	video
+widoczne	visible
+widoczny	
+widok	
+widoki	views
+widoku	view
+widzi	
+widziane	seen
+wiecej	
+wieczne	
+wiele	
+wielkosc	
+wielokaty	polygons
+wielowartosciowa	
+wielowartosciowe	
+wiersz	
+wiersza	
+wiersze	rows
+wierszem	
+wierszu	
+wierszy	
+wierzch	top
+wierzcholki	vertices
+wirtualne	virtual
+witryna	website
+witryny	sites
+wizualna	visual
+wizualne	
+wizualnej	
+wklejki	paste
+wlacz	
+wlacza	
+wlaczaja	
+wlaczenia	
+wlaczone	
+wlaczonej	
+wlaczony	
+wlasciciel	
+wlasciciela	official
+wlasciciele	
+wlascicielem	
+wlascicieli	
+wlascicielowi	
+wlasciwosc	property
+wlasciwosci	properties
+wlasna	
+wlasne	
+wlasnego	
+wlasnosci	
+wlasny	
+wlasnych	
+wniesieniu	
+wniesionej	
+wola	
+wolna	
+wolne	free
+wolno	
+wolny	
+wolnych	free
+wolumen	volume
+wpasuj	fit
+wpis	entry
+wpisane	
+wpisany	
+wpisow	
+wpisu	
+wpisy	entries
+wprost	
+wraca	
+wracaja	
+wroc	
+wsadowy	
+wskazane	given
+wskazanego	given
+wskazania	
+wskazany	
+wskazuja	
+wskazujace	
+wskazuje	
+wspolczynnik	ratio
+wspolna	
+wspolne	common
+wspolnego	
+wspolny	
+wspolnych	
+wspominajacy	
+wstega	ribbon
+wstepna	
+wstrzykiwany	
+wstrzykniecie	
+wstrzyknieta	
+wstrzykuje	
+wstrzymanie	hold
+wszystkich	
+wszystkie	all
+wszystkimi	
+wszystko	
+wtyczek	
+wtyczka	plugin
+wtyczki	plugin
+wybiera	
+wybierania	
+wybierany	
+wybierz	
+wybor	
+wybrane	selected
+wybrany	selected
+wybudzenia	
+wybudzenie	
+wychodza	
+wycina	
+wycisza	
+wyciszenia	mutes
+wycofana	
+wyczerpanemu	
+wyczerpaniu	
+wyczysc	
+wyda	
+wydajnosc	performance
+wydan	releases
+wydania	releases
+wydanie	release
+wygasa	
+wygasniecia	
+wygenerowany	generated
+wygrywa	
+wygrywaja	
+wyj	output
+wyjatek	
+wyjatki	exceptions
+wyjatkow	
+wyjatku	
+wyjscia	
+wyjscie	
+wykaz	index
+wykazu	
+wykluczonych	
+wykonania	
+wykonano	
+wykonawca	executor
+wykonawcow	
+wykonawcy	
+wykonawcze	
+wykonuje	
+wykres	chart
+wykryto	detected
+wylacz	
+wylacza	
+wylaczenie	
+wylaczeniu	
+wylaczona	
+wylaczone	
+wylaczony	
+wylicza	
+wyliczana	
+wyliczane	
+wymaga	
+wymagaja	
+wymagana	
+wymagane	
+wymagania	
+wymaganiem	
+wymiana	
+wymianie	
+wymiany	
+wymien	
+wymienia	
+wymogu	
+wymus	
+wymusza	
+wymuszane	
+wymuszenie	enforcement
+wymuszona	
+wymuszone	
+wymuszonej	
+wymyslonego	
+wynik	result
+wynika	
+wyniki	results
+wynikiem	
+wynikow	
+wyniku	
+wypelnia	
+wypisanie	
+wypisz	
+wys	height
+wyscigi	races
+wysilek	
+wysokosc	height
+wysokosci	height
+wystarcza	
+wysyla	
+wysylki	
+wyszukiwanie	search
+wytyczne	
+wywiad	interview
+wywiadu	interview
+wywolania	
+wywolanie	
+wywolaniu	
+wywolujace	
+wywolujacego	
+wywoluje	
+wywraca	
+wzgledem	
+wzgledna	
+wzgledne	
+wzgledny	
+wzmianka	
+wznawia	
+wznowien	
+wznowienia	
+wznowienie	resume
+wznowieniu	
+wzor	pattern
+wzorca	
+wzorcach	
+wzorce	patterns
+wzorcow	patterns
+wzorcowy	reference
+wzory	
+wzorzec	pattern
+zaawansowane	advanced
+zabezpieczenia	safeguards
+zabic	
+zabicie	
+zabiera	
+zablokowana	
+zabroniona	
+zabronione	
+zachowaj	keep
+zachowane	
+zachowanie	
+zachowuja	
+zachowuje	
+zaczetej	
+zadaj	
+zadan	task
+zadana	
+zadania	tasks
+zadaniach	
+zadanie	request
+zadaniem	
+zadbaj	ensure
+zadna	
+zadnej	
+zainstalowane	installed
+zainstalowany	
+zainstalowanych	
+zainstaluj	install
+zajal	took
+zajete	occupied
+zajetosc	disk-usage
+zajmij	occupy
+zakaz	
+zakazane	
+zakazy	
+zaklada	
+zakladka	tab
+zakodowane	encoded
+zakoncz	
+zakonczenia	
+zakonczenie	termination
+zakonczone	finished
+zakonczonego	
+zakonczonej	
+zakonczyc	
+zakres	scope
+zakresem	
+zakresie	
+zakresu	
+zakryta	
+zalaczniki	attachments
+zaladuj	
+zalegly	
+zaleznosci	
+zalicza	
+zaliczona	
+zaliczony	
+zaloz	create
+zalozeniu	
+zamiana	
+zamiast	
+zamien	swap
+zamienniki	
+zamknieciu	
+zamkniete	closed
+zamrozenia	
+zamrozenie	
+zapakowane	packed
+zapamietaj	
+zaparkowane	parked
+zapasowa	
+zapasowej	
+zapis	write
+zapisane	saved
+zapisany	
+zapisem	
+zapisie	
+zapisu	write
+zapisuja	
+zapisujacy	
+zapisuje	
+zapisy	
+zapisywac	
+zapisz	
+zapisze	
+zapora	firewall
+zapytania	queries
+zapytaniu	
+zarzadzaj	manage
+zarzadzana	managed
+zarzadzane	
+zarzadzanego	
+zarzadzania	management
+zarzadzanie	management
+zarzadzanych	
+zasad	
+zasade	
+zasady	rules
+zasiegi	
+zasiegiem	
+zaslania	
+zaslony	
+zasob	asset
+zasobow	resources
+zasobu	resource
+zasoby	assets
+zastap	
+zastepczy	
+zastepuja	
+zastepujace	
+zastepuje	
+zastosowany	
+zastosuj	
+zaszyte	
+zatrzymanie	
+zatrzymuje	
+zatwierdz	approve
+zatwierdzony	
+zawartosc	content
+zawiera	
+zawin	wrap
+zawiniete	wrapped
+zawsze	
+zaznaczanie	selection
+zbieranie	collection
+zbiorcze	
+zbiorem	
+zbioru	
+zbuduj	build
+zbyt	
+zdalna	remote
+zdalne	remote
+zdalnego	
+zdalnie	
+zdalny	
+zdarzen	
+zdarzenia	events
+zdarzenie	
+zdarzeniu	
+zdejmij	remove
+zdejmowane	
+zdejmuje	
+zdjecia	
+zdjecie	
+zdrowia	
+zdrowie	health
+ze	from
+zebrane	collected
+zegar	clock
+zeruje	
+zespol	team
+zespolu	
+zestaw	
+zestawu	
+zewnatrz	
+zewnetrzne	external
+zgadzac	
+zginal	
+zglasza	
+zglaszany	
+zgloszenie	
+zgloszony	
+zgoda	approval
+zgode	
+zgodna	
+zgodne	
+zgodnosc	compliance
+zgodnosci	
+zgodny	
+zgodnym	
+zgody	
+zgrupowane	grouped
+ziarno	seed
+zla	
+zle	
+zlecajace	
+zlecajacej	
+zlecania	
+zlecen	
+zlecenia	orders
+zlecenie	
+zleceniu	
+zlego	
+zlicz	count
+zloz	render
+zloza	sources
+zlozone	
+zlozony	
+zly	
+zmarlym	
+zmian	
+zmiana	
+zmianie	
+zmiany	changes
+zmien	
+zmienia	
+zmieniaja	
+zmieniajace	
+zmienilo	
+zmienione	
+zmienionego	
+zmieniono	changed
+zmieniony	
+zmienionych	
+zmienna	
+zmienne	variables
+zmiennej	
+zmiennych	
+zmierz	
+znaczace	significant
+znaczacego	significant
+znaczen	meanings
+znacznik	
+znacznika	
+znacznikiem	
+znacznikow	
+znaja	
+znajdz	
+znak	sign
+znakami	
+znaki	signs
+znakiem	
+znakow	
+znaku	sign
+znaleziona	found
+znane	known
+znany	
+znika	
+znikaja	
+zniknie	
+zoomorficzne	zoomorphic
+zostaja	
+zostaje	
+zostalo	left
+zostawia	
+zostawic	keep
+zrobione	done
+zrodel	
+zrodla	sources
+zrodlo	source
+zrodlowe	
+zrodlowy	source
+zrzut	screenshot
+zrzutow	
+zrzutu	screenshot
+zrzuty	screenshots
+zuzywa	
+zwalnia	
+zweryfikuj	
+zwiazaniem	
+zwiazany	
+zwijanie	
+zwolnienia	
+zwolnienie	
+zwolnione	
+zwraca	
+zwrotna	
+zwykla	
+zwykle	
+zwyklego	
+zwykly	
+zyje	
+zywego	
+zywemu	
