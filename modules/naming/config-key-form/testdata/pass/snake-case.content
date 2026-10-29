@@ -1,0 +1,4 @@
+{
+  "server_name": "demo",
+  "max_connections": 10
+}

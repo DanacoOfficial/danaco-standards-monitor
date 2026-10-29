@@ -1,0 +1,1 @@
+{"action": "file.edit", "path": "/srv/example/projects/demo/tools/legacy.sh", "previous_content": "#!/bin/sh\necho stare\n"}
