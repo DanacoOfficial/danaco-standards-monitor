@@ -1,0 +1,3 @@
+import os
+
+var = os.environ.get("APP_SECRET")
