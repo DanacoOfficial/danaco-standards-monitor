@@ -31,11 +31,11 @@ func (rule) Meta() module.Meta {
 
 func (rule) Check(ctx *module.Context) []module.Result {
 	segments := strings.Split(strings.Trim(ctx.Info.Path, "/"), "/")
-	for i, segment := range segments[:len(segments)-1] {
+	for i, segment := range segments {
 		if backupDirectory.MatchString(segment) {
 			return []module.Result{{
-				Message: "Plik leży w katalogu kopii zapasowej " + "/" + strings.Join(segments[:i+1], "/") + "; własne kopie zapasowe są niedozwolone.",
-				Fix:     "Nie twórz katalogów kopii; poprzednie wersje są w git, a kopie serwera wykonuje system kopii. Katalog usuń przez kosz.",
+				Message: "Ścieżka " + ctx.Info.Path + " przechodzi przez katalog kopii zapasowej (" + segment + "); własne kopie zapasowe są niedozwolone.",
+				Fix:     "Nie twórz katalogów kopii; poprzednie wersje są w git, a kopie serwera wykonuje system kopii. Katalog " + strings.Join(segments[:i+1], "/") + " usuń przez kosz.",
 			}}
 		}
 	}

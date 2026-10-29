@@ -13,6 +13,7 @@ import (
 )
 
 var sectionHeader = regexp.MustCompile(`^##[[:space:]]+(.+?)[[:space:]]*$`)
+var fenceLine = regexp.MustCompile("^(?:[ ]{0,3})(`{3,}|~{3,})")
 
 var requiredSections = []string{"Cel", "Kto korzysta", "Wykaz", "Sprzątanie"}
 
@@ -38,10 +39,8 @@ func (rule) Check(ctx *module.Context) []module.Result {
 	}
 	text, _ := ctx.Content()
 	present := map[string]bool{}
-	for _, line := range strings.Split(text, "\n") {
-		if match := sectionHeader.FindStringSubmatch(line); match != nil {
-			present[strings.ToLower(strings.TrimRight(match[1], ":"))] = true
-		}
+	for _, name := range sectionNamesOutsideCode(text) {
+		present[strings.ToLower(name)] = true
 	}
 	var missing []string
 	for _, name := range requiredSections {
@@ -56,6 +55,25 @@ func (rule) Check(ctx *module.Context) []module.Result {
 		Message: "README.md nie zawiera sekcji wzorca: " + strings.Join(missing, ", ") + ".",
 		Fix:     "Dopisz brakujące sekcje w kolejności: Cel, Kto korzysta, Wykaz, Sprzątanie.",
 	}}
+}
+
+// sectionNamesOutsideCode zwraca listę nazw sekcji `## <nazwa>` z pominięciem fenced code blocks.
+func sectionNamesOutsideCode(text string) []string {
+	var names []string
+	inside := false
+	for _, line := range strings.Split(text, "\n") {
+		if fenceLine.MatchString(line) {
+			inside = !inside
+			continue
+		}
+		if inside {
+			continue
+		}
+		if match := sectionHeader.FindStringSubmatch(line); match != nil {
+			names = append(names, strings.TrimRight(strings.TrimSpace(match[1]), "#: "))
+		}
+	}
+	return names
 }
 
 func init() { registry.Register(rule{}) }

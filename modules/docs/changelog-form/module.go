@@ -12,7 +12,7 @@ import (
 	"github.com/DanacoGroup/danaco-standards-monitor/internal/verdict"
 )
 
-var header = regexp.MustCompile(`^##\s*\[?(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?|Unreleased|Niezwolnione)\]?(\s*[-–]\s*(\d{4}-\d{2}-\d{2}))?\s*$`)
+var header = regexp.MustCompile(`^##\s*\[(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?|Unreleased|Niezwolnione)\](\s*[-–]\s*(\d{4}-\d{2}-\d{2}))?\s*$`)
 
 type rule struct{}
 

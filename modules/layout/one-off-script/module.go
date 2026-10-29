@@ -2,8 +2,10 @@
 package oneoffscript
 
 import (
+	"bufio"
 	"os"
 	"path/filepath"
+	"regexp"
 	"strings"
 
 	"github.com/DanacoGroup/danaco-standards-monitor/internal/classify"
@@ -13,6 +15,8 @@ import (
 	"github.com/DanacoGroup/danaco-standards-monitor/internal/registry"
 	"github.com/DanacoGroup/danaco-standards-monitor/internal/verdict"
 )
+
+var originURL = regexp.MustCompile(`(?i)url\s*=\s*.*?(?:github\.com[:/])([^/\s"']+)/`)
 
 type rule struct{}
 
@@ -34,13 +38,10 @@ func (rule) Meta() module.Meta {
 }
 
 func (rule) Check(ctx *module.Context) []module.Result {
-	path := ctx.Info.Path
 	if ctx.Event.Object.PreviousContent != nil {
 		return nil
 	}
-	if _, err := os.Stat(path); err == nil {
-		return nil
-	}
+	path := ctx.Info.Path
 	if insideProject(path, ctx.Manifest) {
 		return nil
 	}
@@ -53,28 +54,60 @@ func (rule) Check(ctx *module.Context) []module.Result {
 func insideProject(path string, m *manifest.Manifest) bool {
 	roots := append([]string{m.Paths.ConfigRepo}, m.WriteZones.ProjectRoots...)
 	for _, root := range roots {
-		if root != "" && (path == root || strings.HasPrefix(path, strings.TrimSuffix(root, "/")+"/")) {
+		if root == "" {
+			continue
+		}
+		rootClean := strings.TrimSuffix(root, "/")
+		if path == rootClean || strings.HasPrefix(path, rootClean+"/") {
 			return true
 		}
 	}
 	return inOrganizationRepository(filepath.Dir(path), m.Network["github_organization"])
 }
 
-// inOrganizationRepository reports whether dir is inside a git working tree whose origin belongs to the organization.
+// inOrganizationRepository bada plik .git/config, szukając konfiguracji remote
+// z adresem URL należącym do organizacji; wyszukuje url w sekcji [remote "..."].
 func inOrganizationRepository(dir, organization string) bool {
 	if organization == "" {
 		return false
 	}
 	for current := dir; ; current = filepath.Dir(current) {
-		config := filepath.Join(current, ".git", "config")
-		if data, err := os.ReadFile(config); err == nil {
-			text := string(data)
-			return strings.Contains(text, "github.com/"+organization+"/") || strings.Contains(text, "github.com:"+organization+"/")
+		if url := readRemoteURL(filepath.Join(current, ".git", "config")); url != "" {
+			match := originURL.FindStringSubmatch(url)
+			if match != nil && strings.EqualFold(match[1], organization) {
+				return true
+			}
+			return false
 		}
 		if current == filepath.Dir(current) {
 			return false
 		}
 	}
+}
+
+// readRemoteURL czyta klucz url z sekcji [remote "..."] pliku .git/config.
+func readRemoteURL(configPath string) string {
+	file, err := os.Open(configPath)
+	if err != nil {
+		return ""
+	}
+	defer file.Close()
+	scanner := bufio.NewScanner(file)
+	inRemote := false
+	for scanner.Scan() {
+		line := strings.TrimSpace(scanner.Text())
+		if strings.HasPrefix(line, "[") {
+			inRemote = strings.HasPrefix(line, "[remote ")
+			continue
+		}
+		if !inRemote {
+			continue
+		}
+		if match := originURL.FindString(line); match != "" {
+			return match
+		}
+	}
+	return ""
 }
 
 func init() { registry.Register(rule{}) }

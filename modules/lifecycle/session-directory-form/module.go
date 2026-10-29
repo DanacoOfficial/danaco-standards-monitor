@@ -11,7 +11,10 @@ import (
 	"github.com/DanacoGroup/danaco-standards-monitor/internal/verdict"
 )
 
-var sessionDirectory = regexp.MustCompile(`^danaco-[a-z0-9-]+/\d{4}-\d{2}-\d{2}-[0-9a-z]{6,}$`)
+var (
+	sessionProject = regexp.MustCompile(`^danaco-[a-z0-9-]+$`)
+	sessionID      = regexp.MustCompile(`^\d{4}-\d{2}-\d{2}-[0-9a-z]{6,}$`)
+)
 
 type rule struct{}
 
@@ -34,18 +37,44 @@ func (rule) Check(ctx *module.Context) []module.Result {
 		return nil
 	}
 	rest := strings.TrimPrefix(path, users+"/")
-	parts := strings.SplitN(rest, "/", 6)
-	if len(parts) < 5 || parts[2] != "sessions" {
+	parts := strings.Split(rest, "/")
+	// Oczekujemy co najmniej: <account>/<account>/sessions/<projekt>/<data-id>
+	if len(parts) < 3 || parts[2] != "sessions" {
 		return nil
 	}
-	segment := parts[3] + "/" + parts[4]
-	if sessionDirectory.MatchString(segment) {
-		return nil
+	project := ""
+	identifier := ""
+	if len(parts) >= 4 {
+		project = parts[3]
 	}
-	return []module.Result{{
-		Message: "Katalog sesji " + segment + " nie ma formy danaco-<projekt>/RRRR-MM-DD-<identyfikator>.",
-		Fix:     "Nadaj katalogowi sesji ścieżkę np. danaco-nexus-server/2026-10-29-ab12cd34; identyfikator ma co najmniej 6 znaków.",
-	}}
+	if len(parts) >= 5 {
+		identifier = parts[4]
+	}
+	if project == "" {
+		return []module.Result{{
+			Message: "Ścieżka pod sessions/ nie wskazuje projektu (brak segmentu danaco-<projekt>).",
+			Fix:     "Uzupełnij ścieżkę o katalog projektu: sessions/danaco-<projekt>/<RRRR-MM-DD>-<id>/.",
+		}}
+	}
+	if !sessionProject.MatchString(project) {
+		return []module.Result{{
+			Message: "Segment projektu sesji „" + project + "” nie ma formy danaco-<projekt>.",
+			Fix:     "Nadaj katalogowi projektu nazwę `danaco-<nazwa>` z małymi literami ASCII i myślnikami.",
+		}}
+	}
+	if identifier == "" {
+		return []module.Result{{
+			Message: "Ścieżka pod sessions/danaco-" + project + "/ nie wskazuje identyfikatora sesji.",
+			Fix:     "Uzupełnij ścieżkę o katalog identyfikatora: `<RRRR-MM-DD>-<id>`; identyfikator ma co najmniej 6 znaków.",
+		}}
+	}
+	if !sessionID.MatchString(identifier) {
+		return []module.Result{{
+			Message: "Identyfikator sesji „" + identifier + "” nie ma formy RRRR-MM-DD-<identyfikator>.",
+			Fix:     "Nadaj identyfikatorowi sesji formę `RRRR-MM-DD-<id>`, np. 2026-10-29-ab12cd34.",
+		}}
+	}
+	return nil
 }
 
 func init() { registry.Register(rule{}) }

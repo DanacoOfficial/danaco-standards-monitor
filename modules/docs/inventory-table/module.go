@@ -13,9 +13,10 @@ import (
 )
 
 var (
-	inventorySection = regexp.MustCompile(`(?mi)^##\s+Wykaz\s*$`)
-	tableHeader      = regexp.MustCompile(`(?mi)^\|\s*Plik(/[Kk]atalog)?\s*\|\s*Rola\s*\|\s*Kto\s*tworzy\s*\|\s*Trwa(ł|l)y\s*\|`)
-	minimumColumns   = 4
+	inventoryHeader = regexp.MustCompile(`(?mi)^##\s+Wykaz\s*$`)
+	nextSection     = regexp.MustCompile(`(?m)^#{1,2}\s`)
+	tableHeader     = regexp.MustCompile(`(?mi)^\|\s*Plik(/[Kk]atalog)?\s*\|\s*Rola\s*\|\s*Kto\s*tworzy\s*\|\s*Trwa(ł|l)y\s*\|`)
+	minimumColumns  = 4
 )
 
 type rule struct{}
@@ -39,21 +40,34 @@ func (rule) Check(ctx *module.Context) []module.Result {
 		return nil
 	}
 	text, _ := ctx.Content()
-	if !inventorySection.MatchString(text) {
+	section := inventorySection(text)
+	if section == "" {
 		return nil
 	}
-	headers := tableHeader.FindAllString(text, -1)
-	if len(headers) > 0 {
-		for _, header := range headers {
-			if strings.Count(header, "|") >= minimumColumns+1 {
-				return nil
-			}
+	for _, header := range tableHeader.FindAllString(section, -1) {
+		if strings.Count(header, "|") >= minimumColumns+1 {
+			return nil
 		}
 	}
 	return []module.Result{{
 		Message: "README.md zawiera sekcję Wykaz, ale bez tabeli kolumn „Plik/katalog | Rola | Kto tworzy | Trwały”.",
 		Fix:     "Wstaw tabelę: `| Plik/katalog | Rola | Kto tworzy | Trwały |` z wierszem rozdzielającym `|---|---|---|---|` i wierszami z każdym plikiem i katalogiem.",
 	}}
+}
+
+// inventorySection zwraca fragment README między nagłówkiem `## Wykaz` a kolejnym nagłówkiem;
+// pusty string gdy nagłówka Wykaz brak.
+func inventorySection(text string) string {
+	loc := inventoryHeader.FindStringIndex(text)
+	if loc == nil {
+		return ""
+	}
+	rest := text[loc[1]:]
+	next := nextSection.FindStringIndex(rest)
+	if next == nil {
+		return rest
+	}
+	return rest[:next[0]]
 }
 
 func init() { registry.Register(rule{}) }

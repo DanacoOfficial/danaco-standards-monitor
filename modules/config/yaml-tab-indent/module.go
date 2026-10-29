@@ -32,7 +32,7 @@ func (rule) Check(ctx *module.Context) []module.Result {
 	text, _ := ctx.Content()
 	var results []module.Result
 	for index, line := range strings.Split(text, "\n") {
-		if !strings.HasPrefix(line, "\t") && !strings.HasPrefix(line, " \t") {
+		if !hasTabInIndent(line) {
 			continue
 		}
 		results = append(results, module.Result{
@@ -45,6 +45,22 @@ func (rule) Check(ctx *module.Context) []module.Result {
 		}
 	}
 	return results
+}
+
+// hasTabInIndent sprawdza, czy wiersz zaczyna się od sekwencji białych znaków
+// zawierającej tabulator w dowolnej pozycji wcięcia (nie tylko na początku).
+func hasTabInIndent(line string) bool {
+	for i := 0; i < len(line); i++ {
+		switch line[i] {
+		case '\t':
+			return true
+		case ' ':
+			continue
+		default:
+			return false
+		}
+	}
+	return false
 }
 
 func init() { registry.Register(rule{}) }

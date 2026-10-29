@@ -13,6 +13,7 @@ import (
 )
 
 var sectionHeader = regexp.MustCompile(`^##[[:space:]]+(.+?)[[:space:]]*$`)
+var fenceLine = regexp.MustCompile("^(?:[ ]{0,3})(`{3,}|~{3,})")
 
 var expectedOrder = []string{"Cel", "Kto korzysta", "Wykaz", "Sprzątanie"}
 
@@ -38,12 +39,22 @@ func (rule) Check(ctx *module.Context) []module.Result {
 	}
 	text, _ := ctx.Content()
 	var order []string
+	inside := false
 	for _, line := range strings.Split(text, "\n") {
-		if match := sectionHeader.FindStringSubmatch(line); match != nil {
-			name := strings.TrimRight(match[1], ":")
-			if contains(expectedOrder, name) {
-				order = append(order, name)
-			}
+		if fenceLine.MatchString(line) {
+			inside = !inside
+			continue
+		}
+		if inside {
+			continue
+		}
+		match := sectionHeader.FindStringSubmatch(line)
+		if match == nil {
+			continue
+		}
+		name := strings.TrimRight(strings.TrimSpace(match[1]), "#: ")
+		if contains(expectedOrder, name) {
+			order = append(order, name)
 		}
 	}
 	position := 0

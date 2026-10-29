@@ -10,7 +10,6 @@ import (
 	"github.com/DanacoGroup/danaco-standards-monitor/internal/verdict"
 )
 
-// allowedSubdirectory lists directory names that may hold files directly inside an account home.
 var allowedSubdirectory = map[string]bool{
 	"files": true, ".ssh": true, "config": true, "sessions": true, "memory": true, "previews": true, "plugins": true, "skills": true,
 }
@@ -41,12 +40,15 @@ func (rule) Check(ctx *module.Context) []module.Result {
 	}
 	home := users + "/" + parts[0] + "/" + parts[1]
 	relative := strings.TrimPrefix(path, home+"/")
-	firstSegment := relative
-	if slash := strings.Index(firstSegment, "/"); slash >= 0 {
-		firstSegment = firstSegment[:slash]
-	}
-	if firstSegment == "" {
-		firstSegment = relative
+	segments := strings.Split(relative, "/")
+	firstSegment := segments[0]
+	// Jeśli zapis leży bezpośrednio w korzeniu domu (jeden segment),
+	// nazwa dozwolonego podkatalogu jako plik to też naruszenie.
+	if len(segments) == 1 {
+		return []module.Result{{
+			Message: "Zapis bezpośrednio w katalogu domowym konta " + path + " poza znanymi podkatalogami.",
+			Fix:     "Zapisuj w " + home + "/files/, " + home + "/config/ albo w sesji " + home + "/sessions/<projekt>/<id>/work/.",
+		}}
 	}
 	if allowedSubdirectory[firstSegment] {
 		return nil

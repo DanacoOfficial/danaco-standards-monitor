@@ -13,7 +13,7 @@ import (
 
 var (
 	timerSection    = regexp.MustCompile(`(?m)^\[Timer\]`)
-	activatesLine   = regexp.MustCompile(`(?m)^(?:Unit|OnCalendar)\s*=`)
+	activatesLine   = regexp.MustCompile(`(?m)^(?:Unit|OnCalendar|OnBootSec|OnStartupSec|OnActiveSec|OnUnitActiveSec|OnUnitInactiveSec|OnClockChange|OnTimezoneChange)\s*=`)
 	activatesTarget = regexp.MustCompile(`(?m)^Unit\s*=\s*([^\s]+)`)
 )
 
