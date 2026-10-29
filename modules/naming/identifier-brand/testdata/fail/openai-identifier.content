@@ -1,0 +1,2 @@
+def openai_client():
+    return 1

@@ -1,0 +1,5 @@
+package demo
+
+import "os"
+
+var endpoint = os.Getenv("DANACO_API_ENDPOINT")

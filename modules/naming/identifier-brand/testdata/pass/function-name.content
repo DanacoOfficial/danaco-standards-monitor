@@ -1,0 +1,3 @@
+package demo
+
+func BuildPromptForReport(input string) string { return input }

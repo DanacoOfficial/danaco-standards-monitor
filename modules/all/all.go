@@ -2,6 +2,7 @@
 package all
 
 import (
+	_ "github.com/DanacoGroup/danaco-standards-monitor/modules/access/direct-provider-url"
 	_ "github.com/DanacoGroup/danaco-standards-monitor/modules/access/programs-write"
 	_ "github.com/DanacoGroup/danaco-standards-monitor/modules/access/secret-in-content"
 	_ "github.com/DanacoGroup/danaco-standards-monitor/modules/access/sudoers-write"
@@ -15,6 +16,7 @@ import (
 	_ "github.com/DanacoGroup/danaco-standards-monitor/modules/config/json-form"
 	_ "github.com/DanacoGroup/danaco-standards-monitor/modules/config/unit-ondanaco-notify"
 	_ "github.com/DanacoGroup/danaco-standards-monitor/modules/config/unit-restart-form"
+	_ "github.com/DanacoGroup/danaco-standards-monitor/modules/config/unit-syslog-identifier"
 	_ "github.com/DanacoGroup/danaco-standards-monitor/modules/config/unit-user-group"
 	_ "github.com/DanacoGroup/danaco-standards-monitor/modules/config/yaml-tab-indent"
 	_ "github.com/DanacoGroup/danaco-standards-monitor/modules/docs/changelog-form"
@@ -31,9 +33,11 @@ import (
 	_ "github.com/DanacoGroup/danaco-standards-monitor/modules/lifecycle/trash-write"
 	_ "github.com/DanacoGroup/danaco-standards-monitor/modules/naming/danaco-prefix"
 	_ "github.com/DanacoGroup/danaco-standards-monitor/modules/naming/environment-variable-prefix"
+	_ "github.com/DanacoGroup/danaco-standards-monitor/modules/naming/filename-ascii"
 	_ "github.com/DanacoGroup/danaco-standards-monitor/modules/naming/filename-length"
 	_ "github.com/DanacoGroup/danaco-standards-monitor/modules/naming/forbidden-terms-identifier"
 	_ "github.com/DanacoGroup/danaco-standards-monitor/modules/naming/forbidden-terms-name"
+	_ "github.com/DanacoGroup/danaco-standards-monitor/modules/naming/identifier-brand"
 	_ "github.com/DanacoGroup/danaco-standards-monitor/modules/naming/polish-member-filename"
 	_ "github.com/DanacoGroup/danaco-standards-monitor/modules/naming/polish-member-identifier"
 	_ "github.com/DanacoGroup/danaco-standards-monitor/modules/naming/technical-name-form"
@@ -46,5 +50,6 @@ import (
 	_ "github.com/DanacoGroup/danaco-standards-monitor/modules/variables/hardcoded-server-path"
 	_ "github.com/DanacoGroup/danaco-standards-monitor/modules/vcs/commit-attribution"
 	_ "github.com/DanacoGroup/danaco-standards-monitor/modules/vcs/commit-message-form"
+	_ "github.com/DanacoGroup/danaco-standards-monitor/modules/vcs/push-force"
 	_ "github.com/DanacoGroup/danaco-standards-monitor/modules/vcs/secret-in-commit"
 )
