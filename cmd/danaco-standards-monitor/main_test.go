@@ -48,6 +48,42 @@ func TestCheckExitCodes(t *testing.T) {
 	}
 }
 
+func TestModeOff(t *testing.T) {
+	t.Setenv("DANACO_STANDARDS_MONITOR_MANIFEST", "")
+	t.Setenv(EnvMode, "off")
+	bad := `{"schema":"dsm.event/1","action":"file.write","actor":{"account":"example-agent","role":"agent"},"object":{"kind":"file","path":"/etc/environment","content":"x"}}`
+	code, v := runCheck(t, bad)
+	if code != 0 {
+		t.Errorf("MODE=off powinien zawsze dawać kod 0, mamy %d", code)
+	}
+	if v.Decision != verdict.Allow {
+		t.Errorf("MODE=off: decision = %q, chcę %q", v.Decision, verdict.Allow)
+	}
+	if len(v.Findings) != 0 {
+		t.Errorf("MODE=off: findings powinny być puste, są: %v", v.Findings)
+	}
+}
+
+func TestModeObserve(t *testing.T) {
+	t.Setenv("DANACO_STANDARDS_MONITOR_MANIFEST", "")
+	t.Setenv(EnvMode, "observe")
+	bad := `{"schema":"dsm.event/1","action":"file.write","actor":{"account":"example-agent","role":"agent"},"object":{"kind":"file","path":"/etc/environment","content":"x"}}`
+	code, _ := runCheck(t, bad, "--enforce")
+	if code != 2 {
+		t.Errorf("MODE=observe wymusza --enforce=false; kod powinien być 2 (warn), mamy %d", code)
+	}
+}
+
+func TestModeEnforce(t *testing.T) {
+	t.Setenv("DANACO_STANDARDS_MONITOR_MANIFEST", "")
+	t.Setenv(EnvMode, "enforce")
+	clean := `{"schema":"dsm.event/1","action":"file.write","object":{"kind":"file","path":"/srv/example/projects/demo/notes.md","content":"x"}}`
+	code, _ := runCheck(t, clean)
+	if code != verdict.ExitError {
+		t.Errorf("MODE=enforce bez manifestu: kod %d, chcę %d", code, verdict.ExitError)
+	}
+}
+
 func TestManifestCommands(t *testing.T) {
 	var stdout, stderr bytes.Buffer
 	manifestPath, _ := filepath.Abs("../../examples/manifest.example.json")

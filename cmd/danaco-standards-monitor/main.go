@@ -10,6 +10,7 @@ import (
 	"fmt"
 	"io"
 	"os"
+	"strings"
 	"time"
 
 	"github.com/DanacoGroup/danaco-standards-monitor/internal/evaluation"
@@ -20,6 +21,8 @@ import (
 	"github.com/DanacoGroup/danaco-standards-monitor/internal/verdict"
 	_ "github.com/DanacoGroup/danaco-standards-monitor/modules/all"
 )
+
+const EnvMode = "DANACO_STANDARDS_MONITOR_MODE"
 
 // Set at build time with -ldflags -X.
 var (
@@ -69,6 +72,15 @@ func check(args []string, stdin io.Reader, stdout, stderr io.Writer) int {
 	if err := flags.Parse(args); err != nil || *eventPath == "" {
 		fmt.Fprint(stderr, usage)
 		return verdict.ExitError
+	}
+	switch strings.ToLower(strings.TrimSpace(os.Getenv(EnvMode))) {
+	case "off":
+		fmt.Fprintln(stdout, `{"schema":"dsm.verdict/1","decision":"allow","findings":[]}`)
+		return 0
+	case "observe":
+		*enforce = false
+	case "enforce":
+		*enforce = true
 	}
 	ev, err := readEvent(*eventPath, stdin)
 	if err != nil {
