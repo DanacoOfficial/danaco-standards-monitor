@@ -1,0 +1,6 @@
+{
+  "version": null,
+  "stages": [{"name": "canary"}],
+  "rollback_strategy": "snapshot",
+  "artifacts": []
+}

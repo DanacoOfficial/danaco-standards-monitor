@@ -3,6 +3,7 @@ package branchnameform
 
 import (
 	"regexp"
+	"strings"
 
 	"github.com/DanacoGroup/danaco-standards-monitor/internal/event"
 	"github.com/DanacoGroup/danaco-standards-monitor/internal/module"
@@ -10,19 +11,17 @@ import (
 	"github.com/DanacoGroup/danaco-standards-monitor/internal/verdict"
 )
 
-// branchArg wyłapuje nazwę nowej gałęzi tworzonej przez `git checkout -b`,
-// `git switch -c` albo `git branch <nazwa>`.
-var branchArg = regexp.MustCompile(`\bgit\s+(?:checkout\s+-b|switch\s+-c|branch)\s+([^\s]+)`)
-
-// allowedBranch pokrywa `main`, `master`, `trunk` oraz formy `typ/<slug>` z typem Conventional Commits.
-var allowedBranch = regexp.MustCompile(`^(?:main|master|trunk|HEAD)$|^(?:feat|fix|docs|chore|refactor|perf|test|ci|build|release|hotfix|revert)/[a-z0-9][a-z0-9._-]*$`)
+var (
+	gitCommand    = regexp.MustCompile(`(?:^|[\n;&|]\s*)git\s+((?:checkout|switch|branch)\b[^\n;&|]*)`)
+	allowedBranch = regexp.MustCompile(`^(?:main|master|trunk|HEAD)$|^(?:feat|fix|docs|chore|refactor|perf|test|ci|build|release|hotfix|revert)/[a-z0-9][a-z0-9._-]*$`)
+)
 
 type rule struct{}
 
 func (rule) Meta() module.Meta {
 	return module.Meta{
 		ID:          "vcs.branch-name-form",
-		Title:       "Nazwa gałęzi git ma postać typ/slug (feat/, fix/, release/, hotfix/, …) albo jest głównym pniem.",
+		Title:       "Nazwa nowej gałęzi git ma postać typ/slug (feat/, fix/, release/, hotfix/, …) albo jest głównym pniem.",
 		Standard:    "Konwencja Danaco: gałęzie krótkotrwałe żyją w formie `typ/<slug>` z typem Conventional Commits; `main` jest pniem.",
 		Severity:    verdict.Warning,
 		DefaultMode: verdict.Warn,
@@ -32,18 +31,83 @@ func (rule) Meta() module.Meta {
 
 func (rule) Check(ctx *module.Context) []module.Result {
 	command := ctx.Event.Object.Command
-	match := branchArg.FindStringSubmatch(command)
-	if match == nil {
-		return nil
+	var results []module.Result
+	for _, match := range gitCommand.FindAllStringSubmatch(command, -1) {
+		branch, ok := branchNameFromCommand(match[1])
+		if !ok {
+			continue
+		}
+		if allowedBranch.MatchString(branch) {
+			continue
+		}
+		results = append(results, module.Result{
+			Message: "Nazwa gałęzi git „" + branch + "” nie trzyma formy (typ/slug z typem Conventional Commits, albo main/master/trunk).",
+			Fix:     "Zapisz nazwę w formie `feat/<slug>`, `fix/<slug>`, `release/<slug>`, `hotfix/<slug>`; slug z liter ASCII, cyfr, kropek, podkreśleń i myślników.",
+		})
+		if len(results) == 3 {
+			break
+		}
 	}
-	name := match[1]
-	if allowedBranch.MatchString(name) {
-		return nil
+	return results
+}
+
+// branchNameFromCommand analizuje argumenty podpoleceń git tworzących gałąź:
+// `checkout -b|-B <nazwa>`, `switch -c|-C|--create|--force-create <nazwa>`, `branch -m <nazwa>`.
+func branchNameFromCommand(args string) (string, bool) {
+	fields := strings.Fields(args)
+	if len(fields) < 2 {
+		return "", false
 	}
-	return []module.Result{{
-		Message: "Nazwa gałęzi git „" + name + "” nie trzyma formy (typ/slug z typem Conventional Commits, albo main/master/trunk).",
-		Fix:     "Zapisz nazwę w formie `feat/<slug>`, `fix/<slug>`, `release/<slug>`, `hotfix/<slug>`; slug z liter ASCII, cyfr, kropek, podkreśleń i myślników.",
-	}}
+	sub := fields[0]
+	rest := fields[1:]
+	switch sub {
+	case "checkout":
+		return argAfter(rest, map[string]bool{"-b": true, "-B": true, "--track": false})
+	case "switch":
+		return argAfter(rest, map[string]bool{"-c": true, "-C": true, "--create": true, "--force-create": true})
+	case "branch":
+		return branchArg(rest)
+	}
+	return "", false
+}
+
+func argAfter(fields []string, flags map[string]bool) (string, bool) {
+	for i, token := range fields {
+		if flags[token] && i+1 < len(fields) {
+			return fields[i+1], true
+		}
+	}
+	return "", false
+}
+
+// branchArg obsługuje `git branch <nazwa>` i `git branch -m <nazwa>` (rename);
+// odfiltrowuje polecenia odczytowe (-a, -r, -v, -vv, --list, --show-current, --help, --merged, --no-merged).
+func branchArg(fields []string) (string, bool) {
+	readOnly := map[string]bool{
+		"-a": true, "-r": true, "-v": true, "-vv": true,
+		"--list": true, "--show-current": true, "--help": true,
+		"--merged": true, "--no-merged": true, "--contains": true,
+	}
+	for _, f := range fields {
+		if readOnly[f] {
+			return "", false
+		}
+	}
+	for i, token := range fields {
+		if token == "-m" || token == "-M" {
+			if i+1 < len(fields) {
+				return fields[i+1], true
+			}
+			return "", false
+		}
+		if token == "-d" || token == "-D" {
+			return "", false
+		}
+	}
+	if strings.HasPrefix(fields[0], "-") {
+		return "", false
+	}
+	return fields[0], true
 }
 
 func init() { registry.Register(rule{}) }

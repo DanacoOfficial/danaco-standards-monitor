@@ -4,21 +4,16 @@ package mixedindentation
 import (
 	"fmt"
 	"regexp"
+	"strings"
 
 	"github.com/DanacoGroup/danaco-standards-monitor/internal/classify"
 	"github.com/DanacoGroup/danaco-standards-monitor/internal/event"
 	"github.com/DanacoGroup/danaco-standards-monitor/internal/module"
 	"github.com/DanacoGroup/danaco-standards-monitor/internal/registry"
-	"github.com/DanacoGroup/danaco-standards-monitor/internal/textutil"
 	"github.com/DanacoGroup/danaco-standards-monitor/internal/verdict"
 )
 
-// mixedPrefix pasuje do wiersza, który zaczyna się od sekwencji białych znaków
-// zawierającej jednocześnie tabulator i spację.
-var (
-	mixedTabThenSpace = regexp.MustCompile(`(?m)^\t+ `)
-	mixedSpaceThenTab = regexp.MustCompile(`(?m)^ +\t`)
-)
+var mixedIndent = regexp.MustCompile(`^(?:\t+ | +\t)`)
 
 const maxFindings = 5
 
@@ -46,38 +41,41 @@ func (rule) Check(ctx *module.Context) []module.Result {
 	if text == "" {
 		return nil
 	}
-	previous := ""
+	previous := map[string]bool{}
 	if ctx.Event.Object.PreviousContent != nil {
-		previous = *ctx.Event.Object.PreviousContent
-	}
-	before := count(previous)
-	after := countIndex(text)
-	if len(after) <= before {
-		return nil
+		for _, line := range mixedLines(*ctx.Event.Object.PreviousContent) {
+			previous[line.content] = true
+		}
 	}
 	var results []module.Result
-	for i := before; i < len(after) && len(results) < maxFindings; i++ {
-		line := textutil.LineOf(text, after[i])
+	for _, item := range mixedLines(text) {
+		if previous[item.content] {
+			continue
+		}
 		results = append(results, module.Result{
-			Message: fmt.Sprintf("Wcięcie wiersza %d miesza tabulator ze spacją.", line),
+			Message: fmt.Sprintf("Wcięcie wiersza %d miesza tabulator ze spacją.", item.line),
 			Fix:     "Wybierz jeden rodzaj białych znaków do wcięcia (tabulator albo spacja) i trzymaj go spójnie w pliku; uruchom formater języka.",
-			Line:    line,
+			Line:    item.line,
 		})
+		if len(results) == maxFindings {
+			break
+		}
 	}
 	return results
 }
 
-func count(text string) int {
-	return len(mixedTabThenSpace.FindAllString(text, -1)) + len(mixedSpaceThenTab.FindAllString(text, -1))
+type mixedHit struct {
+	line    int
+	content string
 }
 
-func countIndex(text string) []int {
-	var out []int
-	for _, m := range mixedTabThenSpace.FindAllStringIndex(text, -1) {
-		out = append(out, m[0])
-	}
-	for _, m := range mixedSpaceThenTab.FindAllStringIndex(text, -1) {
-		out = append(out, m[0])
+func mixedLines(text string) []mixedHit {
+	lines := strings.Split(strings.ReplaceAll(text, "\r\n", "\n"), "\n")
+	var out []mixedHit
+	for i, line := range lines {
+		if mixedIndent.MatchString(line) {
+			out = append(out, mixedHit{line: i + 1, content: line})
+		}
 	}
 	return out
 }

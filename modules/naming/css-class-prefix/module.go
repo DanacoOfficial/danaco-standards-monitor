@@ -14,10 +14,13 @@ import (
 	"github.com/DanacoGroup/danaco-standards-monitor/internal/verdict"
 )
 
-// classReference odczytuje nazwę klasy po kropce: `.panel-shell > .btn-primary`.
-var classReference = regexp.MustCompile(`\.([A-Za-z_][A-Za-z0-9_-]*)`)
+var (
+	cssComment     = regexp.MustCompile(`(?s)/\*.*?\*/`)
+	cssString      = regexp.MustCompile(`"[^"\n]*"|'[^'\n]*'`)
+	cssURL         = regexp.MustCompile(`(?i)url\s*\([^)]*\)`)
+	classReference = regexp.MustCompile(`\.([A-Za-z_][A-Za-z0-9_-]*)`)
+)
 
-// allowedPrefixes to przedrostki komponentów interfejsu Danaco; każdy segment klasy przed pierwszym myślnikiem.
 var allowedPrefixes = map[string]bool{
 	"danaco": true,
 	"app":    true, "page": true, "shell": true, "panel": true, "view": true,
@@ -51,18 +54,19 @@ func (rule) Check(ctx *module.Context) []module.Result {
 	if text == "" {
 		return nil
 	}
+	scanned := redactNoise(text)
 	seen := map[string]bool{}
 	var results []module.Result
-	for _, match := range classReference.FindAllStringSubmatchIndex(text, -1) {
-		class := text[match[2]:match[3]]
+	for _, match := range classReference.FindAllStringSubmatchIndex(scanned, -1) {
+		class := scanned[match[2]:match[3]]
 		if seen[class] || isAllowed(class) {
 			continue
 		}
 		seen[class] = true
 		results = append(results, module.Result{
-			Message: fmt.Sprintf("Klasa CSS `.%s` nie ma przedrostka komponentu Danaco (w wierszu %d).", class, textutil.LineOf(text, match[0])),
+			Message: fmt.Sprintf("Klasa CSS `.%s` nie ma przedrostka komponentu Danaco (w wierszu %d).", class, textutil.LineOf(scanned, match[0])),
 			Fix:     "Nadaj klasie przedrostek komponentu, np. `panel-…`, `btn-…`, `form-…`, `card-…`, `danaco-…`; każdy panel ma własną grupę klas.",
-			Line:    textutil.LineOf(text, match[0]),
+			Line:    textutil.LineOf(scanned, match[0]),
 		})
 		if len(results) == maxFindings {
 			break
@@ -71,14 +75,33 @@ func (rule) Check(ctx *module.Context) []module.Result {
 	return results
 }
 
-func isAllowed(class string) bool {
-	prefix := class
-	if i := strings.IndexByte(class, '-'); i > 0 {
-		prefix = class[:i]
-	} else {
-		return false
+// redactNoise zastępuje komentarze, stringi i wartości url() znakami spacji,
+// zachowując długość tekstu, by numery wierszy pozostały zgodne.
+func redactNoise(text string) string {
+	replaceSpan := func(s string, span [2]int) string {
+		return s[:span[0]] + strings.Repeat(" ", span[1]-span[0]) + s[span[1]:]
 	}
-	return allowedPrefixes[strings.ToLower(prefix)]
+	for _, loc := range cssComment.FindAllStringIndex(text, -1) {
+		text = replaceSpan(text, [2]int{loc[0], loc[1]})
+	}
+	for _, loc := range cssString.FindAllStringIndex(text, -1) {
+		text = replaceSpan(text, [2]int{loc[0], loc[1]})
+	}
+	for _, loc := range cssURL.FindAllStringIndex(text, -1) {
+		text = replaceSpan(text, [2]int{loc[0], loc[1]})
+	}
+	return text
+}
+
+func isAllowed(class string) bool {
+	key := strings.ToLower(class)
+	if allowedPrefixes[key] {
+		return true
+	}
+	if i := strings.IndexByte(class, '-'); i > 0 {
+		return allowedPrefixes[strings.ToLower(class[:i])]
+	}
+	return false
 }
 
 func init() { registry.Register(rule{}) }

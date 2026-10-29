@@ -4,18 +4,16 @@ package codefencelanguage
 import (
 	"fmt"
 	"regexp"
+	"strings"
 
 	"github.com/DanacoGroup/danaco-standards-monitor/internal/classify"
 	"github.com/DanacoGroup/danaco-standards-monitor/internal/event"
 	"github.com/DanacoGroup/danaco-standards-monitor/internal/module"
 	"github.com/DanacoGroup/danaco-standards-monitor/internal/registry"
-	"github.com/DanacoGroup/danaco-standards-monitor/internal/textutil"
 	"github.com/DanacoGroup/danaco-standards-monitor/internal/verdict"
 )
 
-// fenceStart pasuje do otwierającego trzech-znakowego ogrodzenia bloku kodu
-// (CommonMark fenced code block) na początku wiersza; wyklucza zamykające ogrodzenie bez następującej linii.
-var fenceStart = regexp.MustCompile("(?m)^(?:[ ]{0,3})```([^\\n`]*)$")
+var fence = regexp.MustCompile("^(?:[ ]{0,3})(`{3,}|~{3,})(.*)$")
 
 const maxFindings = 5
 
@@ -40,24 +38,35 @@ func (rule) Check(ctx *module.Context) []module.Result {
 	if text == "" {
 		return nil
 	}
-	matches := fenceStart.FindAllStringSubmatchIndex(text, -1)
+	lines := strings.Split(strings.ReplaceAll(text, "\r\n", "\n"), "\n")
 	var results []module.Result
-	for i, m := range matches {
-		if i%2 == 1 {
-			continue // nieparzyste trafienie to zamykające ogrodzenie bloku
-		}
-		info := text[m[2]:m[3]]
-		if info != "" {
+	inside := false
+	fenceMarker := ""
+	for i, line := range lines {
+		match := fence.FindStringSubmatch(line)
+		if match == nil {
 			continue
 		}
-		line := textutil.LineOf(text, m[0])
-		results = append(results, module.Result{
-			Message: fmt.Sprintf("Blok kodu w wierszu %d nie ma podanego języka (``` bez identyfikatora).", line),
-			Fix:     "Podaj język po otwierającym ogrodzeniu bloku, np. ```go, ```bash, ```json; dla czystego tekstu zapisz ```text.",
-			Line:    line,
-		})
-		if len(results) == maxFindings {
-			break
+		marker := match[1]
+		info := strings.TrimSpace(match[2])
+		if inside {
+			if strings.HasPrefix(marker, string(fenceMarker[0])) && len(marker) >= len(fenceMarker) && info == "" {
+				inside = false
+				fenceMarker = ""
+			}
+			continue
+		}
+		inside = true
+		fenceMarker = marker
+		if info == "" {
+			results = append(results, module.Result{
+				Message: fmt.Sprintf("Blok kodu w wierszu %d nie ma podanego języka (``` bez identyfikatora).", i+1),
+				Fix:     "Podaj język po otwierającym ogrodzeniu bloku, np. ```go, ```bash, ```json; dla czystego tekstu zapisz ```text.",
+				Line:    i + 1,
+			})
+			if len(results) == maxFindings {
+				break
+			}
 		}
 	}
 	return results

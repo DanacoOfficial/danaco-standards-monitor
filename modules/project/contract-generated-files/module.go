@@ -2,7 +2,9 @@
 package contractgeneratedfiles
 
 import (
+	"path"
 	"regexp"
+	"strings"
 
 	"github.com/DanacoGroup/danaco-standards-monitor/internal/event"
 	"github.com/DanacoGroup/danaco-standards-monitor/internal/module"
@@ -10,7 +12,17 @@ import (
 	"github.com/DanacoGroup/danaco-standards-monitor/internal/verdict"
 )
 
-var generatedMarker = regexp.MustCompile(`(?i)(?:code\s+generated|generated\s+by|auto[-\s]?generated)[^\n]{0,200}do\s+not\s+edit`)
+var headerCommentPrefix = regexp.MustCompile(`^[ \t]*(//|#|/\*|\*|<!--|@|')`)
+
+var generatedPhrase = regexp.MustCompile(`(?i)(?:code\s+generated|generated\s+by|auto[-\s]?generated|@generated)`)
+
+var doNotEdit = regexp.MustCompile(`(?i)do\s+not\s+edit`)
+
+const headerBytes = 2048
+
+var documentExtensions = map[string]bool{
+	".md": true, ".rst": true, ".txt": true, ".adoc": true,
+}
 
 type rule struct{}
 
@@ -31,16 +43,47 @@ func (rule) Check(ctx *module.Context) []module.Result {
 		return nil
 	}
 	head := *prev
-	if len(head) > 2048 {
-		head = head[:2048]
+	if len(head) > headerBytes {
+		head = head[:headerBytes]
 	}
-	if !generatedMarker.MatchString(head) {
+	if !isGeneratedHeader(head, ctx.Event.Object.Path) {
 		return nil
 	}
 	return []module.Result{{
-		Message: "Plik " + ctx.Event.Object.Path + " niesie znacznik „DO NOT EDIT”; ręczna edycja albo kasacja łamie synchronizację Go↔TypeScript.",
-		Fix:     "Zmień źródło kontraktu (np. shared/contract.json), uruchom generator opisany w manifeście, przekaż wygenerowany plik.",
+		Message: "Plik " + ctx.Event.Object.Path + " zawiera znacznik „DO NOT EDIT”; ręczna edycja albo kasacja łamie synchronizację Go↔TypeScript.",
+		Fix:     "Zmień źródło kontraktu (np. shared/contract.json), uruchom generator opisany w manifeście i zapisz wygenerowany plik.",
 	}}
+}
+
+func isGeneratedHeader(head, filePath string) bool {
+	locPhrase := generatedPhrase.FindStringIndex(head)
+	if locPhrase == nil {
+		return false
+	}
+	locEdit := doNotEdit.FindStringIndex(head)
+	if locEdit == nil {
+		return false
+	}
+	if locEdit[0] <= locPhrase[1] {
+		return false
+	}
+	ext := strings.ToLower(path.Ext(filePath))
+	if documentExtensions[ext] {
+		return isInHeaderComment(head, locPhrase[0]) && isInHeaderComment(head, locEdit[0])
+	}
+	return true
+}
+
+func isInHeaderComment(text string, offset int) bool {
+	start := offset
+	for start > 0 && text[start-1] != '\n' {
+		start--
+	}
+	end := offset
+	for end < len(text) && text[end] != '\n' {
+		end++
+	}
+	return headerCommentPrefix.MatchString(text[start:end])
 }
 
 func init() { registry.Register(rule{}) }

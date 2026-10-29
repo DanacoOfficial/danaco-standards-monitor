@@ -13,7 +13,10 @@ import (
 	"github.com/DanacoGroup/danaco-standards-monitor/internal/verdict"
 )
 
-var validEnvLine = regexp.MustCompile(`^[A-Z][A-Z0-9_]*=`)
+var (
+	validEnvLine        = regexp.MustCompile(`^[A-Z][A-Z0-9_]*=`)
+	spaceAfterAssigment = regexp.MustCompile(`^[A-Z][A-Z0-9_]*=[ \t]`)
+)
 
 const maxFindings = 5
 
@@ -63,6 +66,12 @@ func (rule) Check(ctx *module.Context) []module.Result {
 			results = append(results, module.Result{
 				Message: fmt.Sprintf("Wiersz %d pliku .env nie trzyma formy NAME=VALUE z nazwą w UPPER_SNAKE_CASE.", i+1),
 				Fix:     "Zapisz nazwę zmiennej samymi wielkimi literami ASCII, cyframi i znakiem `_`; wartość oddziel znakiem `=` bez spacji.",
+				Line:    i + 1,
+			})
+		} else if spaceAfterAssigment.MatchString(line) {
+			results = append(results, module.Result{
+				Message: fmt.Sprintf("Wiersz %d pliku .env ma biały znak po `=`; forma to NAME=VALUE bez spacji ani tabulatora.", i+1),
+				Fix:     "Przykleź wartość bezpośrednio do `=`; wartości z białymi znakami zapisz w cudzysłowach.",
 				Line:    i + 1,
 			})
 		}

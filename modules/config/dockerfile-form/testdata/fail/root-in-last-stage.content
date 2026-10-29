@@ -1,0 +1,8 @@
+FROM alpine:3.19 AS builder
+USER danaco
+RUN build
+
+FROM alpine:3.19
+USER 0:1000
+HEALTHCHECK --interval=30s CMD /app/health
+ENTRYPOINT ["/app"]

@@ -6,14 +6,15 @@ import (
 	"strings"
 
 	"github.com/DanacoGroup/danaco-standards-monitor/internal/event"
-	commitmessage "github.com/DanacoGroup/danaco-standards-monitor/modules/vcs/commit-message-form"
-
 	"github.com/DanacoGroup/danaco-standards-monitor/internal/module"
 	"github.com/DanacoGroup/danaco-standards-monitor/internal/registry"
 	"github.com/DanacoGroup/danaco-standards-monitor/internal/verdict"
+	commitmessage "github.com/DanacoGroup/danaco-standards-monitor/modules/vcs/commit-message-form"
 )
 
-var wipMarker = regexp.MustCompile(`(?i)(?:^|[\s:(\[\]])(wip|work[-\s]in[-\s]progress|todo|fixme|xxx|placeholder|chwilowo|tymczas(?:owo|ow[yaei]))(?:$|[\s:)\]])`)
+var wipMarker = regexp.MustCompile(`(?i)(?:^|[\s:,.;!?()\[\]{}"'/])(wip|work[-\s]in[-\s]progress|todo|fixme|xxx|placeholder|chwilowo|tymczasow[yaeioąęł]*)(?:$|[\s:,.;!?()\[\]{}"'/])`)
+
+var scopeExtract = regexp.MustCompile(`^[a-zA-Z]+\(([^)]*)\)!?:`)
 
 type rule struct{}
 
@@ -34,13 +35,25 @@ func (rule) Check(ctx *module.Context) []module.Result {
 		return nil
 	}
 	subject := strings.SplitN(message, "\n", 2)[0]
-	if !wipMarker.MatchString(subject) {
+	scanned := redactScope(subject)
+	if !wipMarker.MatchString(scanned) {
 		return nil
 	}
 	return []module.Result{{
 		Message: "Pierwsza linia commitu zawiera znacznik pracy w toku: „" + subject + "”.",
 		Fix:     "Dokończ zmianę i zapisz commit z opisem końcowym; znaczniki WIP, TODO, FIXME i pokrewne wyłącz przed zapisaniem commitu.",
 	}}
+}
+
+// redactScope zastępuje zawartość nawiasu scope spacjami, by znaczniki pracy w toku
+// nie trafiały na nazwę modułu Conventional Commits (fix(todo):, feat(xxx):).
+func redactScope(subject string) string {
+	match := scopeExtract.FindStringSubmatchIndex(subject)
+	if match == nil {
+		return subject
+	}
+	start, end := match[2], match[3]
+	return subject[:start] + strings.Repeat(" ", end-start) + subject[end:]
 }
 
 func init() { registry.Register(rule{}) }

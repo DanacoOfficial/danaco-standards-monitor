@@ -2,6 +2,7 @@
 package releaseplanfields
 
 import (
+	"bytes"
 	"encoding/json"
 	"path"
 	"regexp"
@@ -16,7 +17,6 @@ import (
 
 var planPath = regexp.MustCompile(`/environments/[^/]+/plan\.json$`)
 
-// requiredFields definiuje pola planu wdrożenia Danaco.
 var requiredFields = []string{"version", "stages", "rollback_strategy", "artifacts"}
 
 type rule struct{}
@@ -40,19 +40,24 @@ func (rule) Check(ctx *module.Context) []module.Result {
 		return nil
 	}
 	text, _ := ctx.Content()
-	if strings.TrimSpace(text) == "" {
-		return nil
+	trimmed := strings.TrimSpace(text)
+	if trimmed == "" {
+		return []module.Result{{
+			Message: "Plan wdrożenia " + ctx.Event.Object.Path + " jest pusty.",
+			Fix:     "Zapisz plan jako obiekt JSON z polami version (wersja semantyczna), stages (lista etapów), rollback_strategy (nazwa strategii), artifacts (lista z SHA-256).",
+		}}
 	}
 	var decoded map[string]json.RawMessage
 	if err := json.Unmarshal([]byte(text), &decoded); err != nil {
 		return []module.Result{{
 			Message: "Plan wdrożenia " + ctx.Event.Object.Path + " nie jest poprawnym JSON (" + err.Error() + ").",
-			Fix:     "Zapisz plan jako obiekt JSON z polami version, stages, rollback_strategy, artifacts; dołącz schemę dsm.plan/1.",
+			Fix:     "Zapisz plan jako obiekt JSON z polami version, stages, rollback_strategy, artifacts; dołącz schemat dsm.plan/1.",
 		}}
 	}
 	var missing []string
 	for _, field := range requiredFields {
-		if _, ok := decoded[field]; !ok {
+		value, ok := decoded[field]
+		if !ok || isNullValue(value) {
 			missing = append(missing, field)
 		}
 	}
@@ -60,9 +65,20 @@ func (rule) Check(ctx *module.Context) []module.Result {
 		return nil
 	}
 	return []module.Result{{
-		Message: "Plan wdrożenia " + ctx.Event.Object.Path + " nie ma pól: " + strings.Join(missing, ", ") + ".",
-		Fix:     "Uzupełnij plan o wymagane pola: version (semwer), stages (lista obiektów), rollback_strategy (nazwa), artifacts (lista z SHA-256).",
+		Message: "Plan wdrożenia " + ctx.Event.Object.Path + " " + missingWording(missing) + ": " + strings.Join(missing, ", ") + ".",
+		Fix:     "Uzupełnij plan o wymagane pola: version (wersja semantyczna), stages (lista obiektów), rollback_strategy (nazwa strategii cofnięcia), artifacts (lista z SHA-256).",
 	}}
+}
+
+func missingWording(missing []string) string {
+	if len(missing) == 1 {
+		return "nie ma pola"
+	}
+	return "nie ma pól"
+}
+
+func isNullValue(raw json.RawMessage) bool {
+	return bytes.Equal(bytes.TrimSpace(raw), []byte("null"))
 }
 
 func init() { registry.Register(rule{}) }

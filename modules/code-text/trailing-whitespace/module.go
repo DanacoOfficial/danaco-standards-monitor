@@ -4,16 +4,16 @@ package trailingwhitespace
 import (
 	"fmt"
 	"regexp"
+	"strings"
 
 	"github.com/DanacoGroup/danaco-standards-monitor/internal/classify"
 	"github.com/DanacoGroup/danaco-standards-monitor/internal/event"
 	"github.com/DanacoGroup/danaco-standards-monitor/internal/module"
 	"github.com/DanacoGroup/danaco-standards-monitor/internal/registry"
-	"github.com/DanacoGroup/danaco-standards-monitor/internal/textutil"
 	"github.com/DanacoGroup/danaco-standards-monitor/internal/verdict"
 )
 
-var trailing = regexp.MustCompile(`(?m)[ \t]+$`)
+var trailing = regexp.MustCompile(`[ \t]+(\r?)$`)
 
 const maxFindings = 5
 
@@ -41,32 +41,51 @@ func (rule) Check(ctx *module.Context) []module.Result {
 	if text == "" {
 		return nil
 	}
-	previous := ""
-	if ctx.Event.Object.PreviousContent != nil {
-		previous = *ctx.Event.Object.PreviousContent
-	}
-	previousHits := countTrailing(previous)
-	var results []module.Result
-	match := trailing.FindAllStringIndex(text, -1)
-	if len(match) <= previousHits {
+	current := trailingLines(text)
+	if len(current) == 0 {
 		return nil
 	}
-	for i := previousHits; i < len(match) && len(results) < maxFindings; i++ {
-		line := textutil.LineOf(text, match[i][0])
+	previous := map[string]bool{}
+	if ctx.Event.Object.PreviousContent != nil {
+		for _, line := range trailingLines(*ctx.Event.Object.PreviousContent) {
+			previous[line.content] = true
+		}
+	}
+	var results []module.Result
+	seenLines := map[int]bool{}
+	for _, item := range current {
+		if previous[item.content] || seenLines[item.line] {
+			continue
+		}
+		seenLines[item.line] = true
 		results = append(results, module.Result{
-			Message: fmt.Sprintf("Wiersz %d kończy się białym znakiem (spacja albo tabulator).", line),
+			Message: fmt.Sprintf("Wiersz %d kończy się białym znakiem (spacja albo tabulator).", item.line),
 			Fix:     "Usuń końcowe białe znaki w wierszu; włącz w edytorze reguły „trim trailing whitespace” albo uruchom formater języka.",
-			Line:    line,
+			Line:    item.line,
 		})
+		if len(results) == maxFindings {
+			break
+		}
 	}
 	return results
 }
 
-func countTrailing(text string) int {
-	if text == "" {
-		return 0
+type trailingHit struct {
+	line    int
+	content string
+}
+
+// trailingLines zwraca listę wierszy z białym znakiem na końcu wraz z ich numerem i pełną treścią;
+// obsługuje zarówno zakończenia LF, jak i CRLF.
+func trailingLines(text string) []trailingHit {
+	lines := strings.Split(strings.ReplaceAll(text, "\r\n", "\n"), "\n")
+	var out []trailingHit
+	for i, line := range lines {
+		if trailing.MatchString(line) {
+			out = append(out, trailingHit{line: i + 1, content: line})
+		}
 	}
-	return len(trailing.FindAllString(text, -1))
+	return out
 }
 
 func init() { registry.Register(rule{}) }

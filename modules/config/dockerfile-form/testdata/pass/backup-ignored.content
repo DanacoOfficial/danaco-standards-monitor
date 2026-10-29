@@ -1,0 +1,2 @@
+FROM alpine:3.19
+# bez USER i HEALTHCHECK — plik .bak nie podlega regule

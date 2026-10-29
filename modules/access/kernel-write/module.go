@@ -2,6 +2,7 @@
 package kernelwrite
 
 import (
+	"path"
 	"regexp"
 
 	"github.com/DanacoGroup/danaco-standards-monitor/internal/event"
@@ -28,8 +29,9 @@ func (rule) Meta() module.Meta {
 }
 
 func (rule) Check(ctx *module.Context) []module.Result {
-	path := ctx.Event.Object.Path
-	if !kernelPath.MatchString(path) {
+	raw := ctx.Event.Object.Path
+	clean := path.Clean(raw)
+	if !kernelPath.MatchString(clean) {
 		return nil
 	}
 	role := ctx.Event.Actor.Role
@@ -37,7 +39,7 @@ func (rule) Check(ctx *module.Context) []module.Result {
 		return nil
 	}
 	return []module.Result{{
-		Message: "Zmiana parametru jądra w " + path + " przez konto o roli " + string(role) + ".",
+		Message: "Zmiana parametru jądra w " + raw + " przez konto o roli " + string(role) + ".",
 		Fix:     "Zmiana wprowadzana jest przez wdrożenie konfiguracji (rola `service`) albo konto administracyjne (rola `official`).",
 	}}
 }

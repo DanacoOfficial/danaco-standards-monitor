@@ -1,0 +1,1 @@
+{"action": "git.commit", "kind": "command", "command": "git commit -m \"fix(todo): naprawka modułu zarządzania zadaniami\""}
