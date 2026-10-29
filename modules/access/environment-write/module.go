@@ -2,6 +2,8 @@
 package environmentwrite
 
 import (
+	"path"
+
 	"github.com/DanacoGroup/danaco-standards-monitor/internal/event"
 	"github.com/DanacoGroup/danaco-standards-monitor/internal/module"
 	"github.com/DanacoGroup/danaco-standards-monitor/internal/registry"
@@ -27,7 +29,9 @@ func (rule) Meta() module.Meta {
 }
 
 func (rule) Check(ctx *module.Context) []module.Result {
-	if !protectedPaths[ctx.Event.Object.Path] {
+	raw := ctx.Event.Object.Path
+	clean := path.Clean(raw)
+	if !protectedPaths[clean] {
 		return nil
 	}
 	role := ctx.Event.Actor.Role
@@ -35,7 +39,7 @@ func (rule) Check(ctx *module.Context) []module.Result {
 		return nil
 	}
 	return []module.Result{{
-		Message: "Zmiana pliku systemowego " + ctx.Event.Object.Path + " przez konto o roli " + string(role) + ".",
+		Message: "Zmiana pliku systemowego " + raw + " przez konto o roli " + string(role) + ".",
 		Fix:     "Zmiana plików systemowych środowiska wprowadzana jest wyłącznie przez wdrożenie konfiguracji.",
 	}}
 }

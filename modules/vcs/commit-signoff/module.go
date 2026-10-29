@@ -3,12 +3,13 @@ package commitsignoff
 
 import (
 	"regexp"
+	"strings"
 
 	"github.com/DanacoGroup/danaco-standards-monitor/internal/event"
 	"github.com/DanacoGroup/danaco-standards-monitor/internal/module"
 	"github.com/DanacoGroup/danaco-standards-monitor/internal/registry"
 	"github.com/DanacoGroup/danaco-standards-monitor/internal/verdict"
-	vcs "github.com/DanacoGroup/danaco-standards-monitor/modules/vcs/commit-message-form"
+	commitmessage "github.com/DanacoGroup/danaco-standards-monitor/modules/vcs/commit-message-form"
 )
 
 var signoff = regexp.MustCompile(`(?m)^Signed-off-by:\s*.+<.+@.+>\s*$`)
@@ -27,14 +28,27 @@ func (rule) Meta() module.Meta {
 }
 
 func (rule) Check(ctx *module.Context) []module.Result {
-	message := vcs.ExtractMessage(ctx.Event.Object.Command)
-	if message == "" || signoff.MatchString(message) {
+	command := ctx.Event.Object.Command
+	if commandHasSignoffFlag(command) {
+		return nil
+	}
+	message := commitmessage.ExtractMessage(command)
+	if message != "" && signoff.MatchString(message) {
 		return nil
 	}
 	return []module.Result{{
 		Message: "Komunikat commita nie zawiera linii Signed-off-by.",
-		Fix:     "Dopisz linię Signed-off-by: Imię Nazwisko <adres@danaco-group.pl> (albo użyj git commit --signoff / -s).",
+		Fix:     "Dopisz linię Signed-off-by: Imię Nazwisko <adres@danaco-group.pl> albo uruchom `git commit --signoff` (`-s`).",
 	}}
+}
+
+func commandHasSignoffFlag(command string) bool {
+	for _, token := range strings.Fields(command) {
+		if token == "--signoff" || token == "-s" {
+			return true
+		}
+	}
+	return false
 }
 
 func init() { registry.Register(rule{}) }

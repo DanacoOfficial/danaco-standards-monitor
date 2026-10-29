@@ -3,7 +3,6 @@ package licenseheader
 
 import (
 	"regexp"
-	"strings"
 
 	"github.com/DanacoGroup/danaco-standards-monitor/internal/classify"
 	"github.com/DanacoGroup/danaco-standards-monitor/internal/event"
@@ -13,7 +12,7 @@ import (
 	"github.com/DanacoGroup/danaco-standards-monitor/internal/verdict"
 )
 
-var marker = regexp.MustCompile(`(?i)(SPDX-License-Identifier|©|\(c\)|Copyright|Danaco Holding Group)`)
+var marker = regexp.MustCompile(`(?i)(SPDX-License-Identifier|©|Copyright\s|\bDanaco Holding Group\b|\(c\)\s*[12][0-9]{3})`)
 
 const headerCharacters = 1024
 
@@ -45,7 +44,7 @@ func (rule) Check(ctx *module.Context) []module.Result {
 	if len(head) > headerCharacters {
 		head = head[:headerCharacters]
 	}
-	if hasMarker(ctx.Info.FileType, head) {
+	if hasMarkerInComments(ctx.Info.FileType, head) {
 		return nil
 	}
 	return []module.Result{{
@@ -55,12 +54,11 @@ func (rule) Check(ctx *module.Context) []module.Result {
 	}}
 }
 
-func hasMarker(ft classify.FileType, head string) bool {
-	if marker.MatchString(head) {
-		return true
-	}
+// hasMarkerInComments wymaga, by marker leżał w komentarzu — nie w zwykłym tekście
+// czy w nazwie zmiennej (`c`), co w regexie `\(c\)` dawało fałszywy pozytyw.
+func hasMarkerInComments(ft classify.FileType, head string) bool {
 	if !sourcetext.Supported(ft) {
-		return false
+		return marker.MatchString(head)
 	}
 	for _, c := range sourcetext.Comments(ft, head) {
 		if marker.MatchString(c.Text) {
@@ -69,7 +67,5 @@ func hasMarker(ft classify.FileType, head string) bool {
 	}
 	return false
 }
-
-var _ = strings.Contains
 
 func init() { registry.Register(rule{}) }

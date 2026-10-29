@@ -8,11 +8,10 @@ import (
 	"github.com/DanacoGroup/danaco-standards-monitor/internal/event"
 	"github.com/DanacoGroup/danaco-standards-monitor/internal/module"
 	"github.com/DanacoGroup/danaco-standards-monitor/internal/registry"
-	"github.com/DanacoGroup/danaco-standards-monitor/internal/textutil"
 	"github.com/DanacoGroup/danaco-standards-monitor/internal/verdict"
 )
 
-var sensitivePattern = regexp.MustCompile(`(?i)!.*(secret|password|haslo|token|private|key|credential|credentials)`)
+var sensitivePattern = regexp.MustCompile(`(?i)(secret|password|hasło|haslo|token|private|key|klucz|credential|credentials|tajne|poufne|prywatne)`)
 
 type rule struct{}
 
@@ -34,20 +33,26 @@ func (rule) Check(ctx *module.Context) []module.Result {
 	text, _ := ctx.Content()
 	var results []module.Result
 	for i, line := range strings.Split(text, "\n") {
-		if sensitivePattern.MatchString(line) {
-			results = append(results, module.Result{
-				Message: "Wiersz .gitignore wprowadza wyjątek dla pliku o nazwie wskazującej na sekret: " + strings.TrimSpace(line),
-				Fix:     "Usuń wyjątek; sekrety trzymaj poza drzewem git w katalogu sekretów serwera.",
-				Line:    i + 1,
-			})
-			if len(results) == 5 {
-				break
-			}
+		trimmed := strings.TrimSpace(line)
+		if trimmed == "" || strings.HasPrefix(trimmed, "#") {
+			continue
+		}
+		if !strings.HasPrefix(trimmed, "!") {
+			continue
+		}
+		if !sensitivePattern.MatchString(trimmed) {
+			continue
+		}
+		results = append(results, module.Result{
+			Message: "Wiersz .gitignore wprowadza wyjątek dla pliku o nazwie wskazującej na sekret: " + trimmed,
+			Fix:     "Usuń wyjątek; sekrety trzymaj poza drzewem git w katalogu sekretów serwera.",
+			Line:    i + 1,
+		})
+		if len(results) == 5 {
+			break
 		}
 	}
 	return results
 }
-
-var _ = textutil.LineOf
 
 func init() { registry.Register(rule{}) }
