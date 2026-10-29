@@ -41,8 +41,8 @@ func (rule) Check(ctx *module.Context) []module.Result {
 			continue
 		}
 		results = append(results, module.Result{
-			Message: "Nazwa gałęzi git „" + branch + "” nie trzyma formy (typ/slug z typem Conventional Commits, albo main/master/trunk).",
-			Fix:     "Zapisz nazwę w formie `feat/<slug>`, `fix/<slug>`, `release/<slug>`, `hotfix/<slug>`; slug z liter ASCII, cyfr, kropek, podkreśleń i myślników.",
+			Message: "Nazwa gałęzi git „" + branch + "” nie odpowiada formie typ/slug z typem Conventional Commits ani pniom main/master/trunk.",
+			Fix:     "Zapisz nazwę w formie `<typ>/<slug>` z typem Conventional Commits (feat, fix, docs, chore, refactor, perf, test, ci, build, release, hotfix, revert); slug zapisany małymi literami ASCII, cyframi i znakami `.`, `_`, `-`, zaczynający się od litery albo cyfry.",
 		})
 		if len(results) == 3 {
 			break

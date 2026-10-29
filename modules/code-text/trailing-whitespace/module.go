@@ -41,6 +41,9 @@ func (rule) Check(ctx *module.Context) []module.Result {
 	if text == "" {
 		return nil
 	}
+	if ctx.Event.Action == event.FileEdit && ctx.Event.Object.PreviousContent == nil {
+		return nil
+	}
 	current := trailingLines(text)
 	if len(current) == 0 {
 		return nil

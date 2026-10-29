@@ -12,7 +12,7 @@ import (
 	commitmessage "github.com/DanacoGroup/danaco-standards-monitor/modules/vcs/commit-message-form"
 )
 
-var wipMarker = regexp.MustCompile(`(?i)(?:^|[\s:,.;!?()\[\]{}"'/])(wip|work[-\s]in[-\s]progress|todo|fixme|xxx|placeholder|chwilowo|tymczasow[yaeioąęł]*)(?:$|[\s:,.;!?()\[\]{}"'/])`)
+var wipMarker = regexp.MustCompile(`(?i)(?:^|[\s:,.;!?()\[\]{}"'/_])(wip|work[-\s]in[-\s]progress|todo|fixme|xxx|placeholder|chwilowo|tymczasow[yaeioąęłą]*)(?:$|[\s:,.;!?()\[\]{}"'/_])`)
 
 var scopeExtract = regexp.MustCompile(`^[a-zA-Z]+\(([^)]*)\)!?:`)
 

@@ -55,9 +55,9 @@ func (rule) Check(ctx *module.Context) []module.Result {
 				Line:    i + 1,
 			})
 		}
-		if strings.HasPrefix(line, "export ") {
+		if strings.HasPrefix(trimmed, "export ") || strings.HasPrefix(trimmed, "export\t") {
 			results = append(results, module.Result{
-				Message: fmt.Sprintf("Wiersz %d pliku .env zaczyna się od `export `; plik .env jest obiektem konfiguracji, nie skryptem powłoki.", i+1),
+				Message: fmt.Sprintf("Wiersz %d pliku .env zaczyna się od `export`; plik .env jest obiektem konfiguracji, nie skryptem powłoki.", i+1),
 				Fix:     "Zapisz NAME=VALUE bez prefiksu `export`; narzędzia (dotenv, systemd) odczytują plik same.",
 				Line:    i + 1,
 			})

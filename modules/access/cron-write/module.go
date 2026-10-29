@@ -2,6 +2,7 @@
 package cronwrite
 
 import (
+	"path"
 	"regexp"
 
 	"github.com/DanacoGroup/danaco-standards-monitor/internal/event"
@@ -28,8 +29,9 @@ func (rule) Meta() module.Meta {
 }
 
 func (rule) Check(ctx *module.Context) []module.Result {
-	path := ctx.Event.Object.Path
-	if !cronPath.MatchString(path) {
+	raw := ctx.Event.Object.Path
+	clean := path.Clean(raw)
+	if !cronPath.MatchString(clean) {
 		return nil
 	}
 	role := ctx.Event.Actor.Role
@@ -37,7 +39,7 @@ func (rule) Check(ctx *module.Context) []module.Result {
 		return nil
 	}
 	return []module.Result{{
-		Message: "Zmiana harmonogramu cron w " + path + " przez konto o roli " + string(role) + ".",
+		Message: "Zmiana harmonogramu cron w " + raw + " przez konto o roli " + string(role) + ".",
 		Fix:     "Harmonogram cron wprowadza usługa wdrożeniowa (rola `service`) albo konto administracyjne (rola `official`); agent zgłasza potrzebę do wdrożenia.",
 	}}
 }

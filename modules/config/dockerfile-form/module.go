@@ -71,6 +71,10 @@ func isDockerfile(filePath string) bool {
 	if base == "Dockerfile" {
 		return true
 	}
+	lower := strings.ToLower(base)
+	if strings.HasSuffix(lower, ".dockerfile") && lower != ".dockerfile" {
+		return true
+	}
 	if !strings.HasPrefix(base, "Dockerfile.") {
 		return false
 	}
