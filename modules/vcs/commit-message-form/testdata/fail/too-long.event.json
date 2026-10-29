@@ -1,0 +1,1 @@
+{"action": "git.commit", "kind": "command", "command": "git commit -m \"feat(monitor): bardzo długi opis commitu, który przekracza siedemdziesiąt dwa znaki ustalonego limitu\""}

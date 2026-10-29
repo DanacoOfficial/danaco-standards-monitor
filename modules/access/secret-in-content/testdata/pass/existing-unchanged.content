@@ -1,0 +1,2 @@
+SECRET="test-token-abcdef123456"
+ENDPOINT="https://api.example.org"

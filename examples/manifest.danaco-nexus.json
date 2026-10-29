@@ -1,0 +1,70 @@
+{
+  "schema": "dsm.manifest/1",
+  "server": {
+    "name": "danaco-nexus",
+    "root": "/danaco-nexus",
+    "peers": ["danaco-server"],
+    "peer_roots": ["/danaco-server"],
+    "provides_programs": true
+  },
+  "paths": {
+    "config_repo": "/danaco-nexus/danaco-config",
+    "services": "/danaco-nexus/danaco-services",
+    "users": "/danaco-nexus/danaco-users",
+    "projects": "/danaco-nexus/danaco-projects",
+    "cache": "/danaco-nexus/danaco-cache",
+    "trash": "/danaco-nexus/danaco-trash",
+    "programs": "/danaco-nexus/danaco-programs",
+    "secrets": "/etc/danaco/secrets",
+    "sessions_pattern": "/danaco-nexus/danaco-users/*/*/sessions/*/*"
+  },
+  "write_zones": {
+    "project_roots": ["/danaco-nexus/danaco-projects"],
+    "session_work": "/danaco-nexus/danaco-users/*/*/sessions/*/*/work",
+    "temporary": ["/danaco-nexus/danaco-cache/accounts"]
+  },
+  "accounts": [
+    {"name": "danaco-official", "role": "official"},
+    {"name": "danaco-agent", "role": "agent"},
+    {"name": "danaco-nexus-agent", "role": "agent"},
+    {"name": "danaco-diagnostic-agent", "role": "agent"},
+    {"name": "danaco-too-agent", "role": "agent"},
+    {"name": "danaco-nexus-ziko-agent", "role": "agent"},
+    {"name": "danaco-api-gateway", "role": "service"},
+    {"name": "danaco-password-remote", "role": "service"},
+    {"name": "danaco-caddy", "role": "service"},
+    {"name": "danaco-vm-broker", "role": "service"}
+  ],
+  "groups": [
+    "danaco-official",
+    "danaco-server-users-access",
+    "danaco-auth-users-access",
+    "danaco-agents-users-access",
+    "danaco-publish-users-access",
+    "danaco-programs-users-access",
+    "danaco-code-cli-users-access",
+    "danaco-nexus",
+    "danaco-nexus-ziko",
+    "danaco-too",
+    "danaco-skrzynka"
+  ],
+  "code_cli": {"version": "2.1.312"},
+  "network": {
+    "gateway": "127.0.0.1:18480",
+    "github_organization": "DanacoGroup"
+  },
+  "rules": {
+    "agent-control.relative-path-in-reply": "observe",
+    "code-text.comment-length": "observe",
+    "code-text.comment-share": "observe",
+    "language.forbidden-terms-text": "observe",
+    "layout.copy-beside-original": "observe",
+    "layout.one-off-script": "observe",
+    "layout.self-made-backup": "observe",
+    "naming.forbidden-terms-name": "observe",
+    "naming.technical-name-form": "observe",
+    "variables.hardcoded-server-path": "observe"
+  },
+  "exceptions": [],
+  "register": {"path": "/danaco-nexus/danaco-cache/standards-monitor/violations.jsonl"}
+}

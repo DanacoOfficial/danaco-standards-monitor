@@ -1,0 +1,1 @@
+{"action": "file.edit", "path": "/srv/example/projects/demo/legacy.env", "previous_content": "SECRET=\"test-token-abcdef123456\"\n"}
