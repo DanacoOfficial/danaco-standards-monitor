@@ -1,0 +1,4 @@
+package demo
+
+const socket = "/var/run/docker.sock"
+var x = 1

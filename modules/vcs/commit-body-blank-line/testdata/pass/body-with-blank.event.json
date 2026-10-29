@@ -1,0 +1,1 @@
+{"action": "git.commit", "kind": "command", "command": "git commit -m \"feat(monitor): dociągnięcie modułów\" -m \"Opis zmiany.\""}

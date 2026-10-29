@@ -1,0 +1,10 @@
+# vcs.commit-body-blank-line
+
+## Reguła
+Komunikat commita, który ma więcej niż jedną niepustą linię, oddziela pierwszą linię od ciała linią pustą.
+
+## Źródło
+Standard komunikatów commitów Danaco (Chris Beams: „The seven rules of a great Git commit message”).
+
+## Działanie
+Wyzwalacz: `git.commit`. Waga: `warning`. Tryb domyślny: `warn`.
