@@ -4,7 +4,6 @@ package hardcodeddomain
 import (
 	"fmt"
 	"regexp"
-	"strings"
 
 	"github.com/DanacoGroup/danaco-standards-monitor/internal/classify"
 	"github.com/DanacoGroup/danaco-standards-monitor/internal/event"
@@ -14,7 +13,7 @@ import (
 	"github.com/DanacoGroup/danaco-standards-monitor/internal/verdict"
 )
 
-var domainPattern = regexp.MustCompile(`\b(?:danaco[a-z0-9-]*|e-kancelaria|lexarena|lex-instytucje|kancelaria)\.(?:pl|com|org|app|io|net|dev)\b`)
+var domainPattern = regexp.MustCompile(`(?i)\b(?:danaco[a-z0-9-]*|e-kancelaria|lexarena|lex-instytucje|kancelaria)\.(?:pl|com|org|app|io|net|dev|eu|cloud|ai|me|biz|info|co\.uk)\b`)
 
 const maxFindings = 5
 
@@ -43,24 +42,37 @@ func (rule) Check(ctx *module.Context) []module.Result {
 	if ctx.Event.Object.PreviousContent != nil {
 		previous = *ctx.Event.Object.PreviousContent
 	}
-	seen := map[string]bool{}
+	currentHits := countByDomain(text)
+	previousHits := countByDomain(previous)
 	var results []module.Result
-	for _, match := range domainPattern.FindAllStringIndex(text, -1) {
-		domain := text[match[0]:match[1]]
-		if seen[domain] || strings.Contains(previous, domain) {
+	for domain, count := range currentHits {
+		if count <= previousHits[domain] {
 			continue
 		}
-		seen[domain] = true
+		idx := domainPattern.FindStringIndex(text)
+		line := 0
+		if idx != nil {
+			line = textutil.LineOf(text, idx[0])
+		}
 		results = append(results, module.Result{
-			Message: fmt.Sprintf("Nazwa domeny %q wpisana na sztywno w wierszu %d.", domain, textutil.LineOf(text, match[0])),
+			Message: fmt.Sprintf("Nazwa domeny %q wpisana na sztywno (%d wystąpień, poprzednio %d).", domain, count, previousHits[domain]),
 			Fix:     "Odczytuj nazwę domeny ze zmiennej środowiska albo z konfiguracji usługi; manifest wskazuje adresy pod kluczem network.",
-			Line:    textutil.LineOf(text, match[0]),
+			Line:    line,
 		})
 		if len(results) == maxFindings {
 			break
 		}
 	}
 	return results
+}
+
+func countByDomain(text string) map[string]int {
+	out := map[string]int{}
+	for _, match := range domainPattern.FindAllString(text, -1) {
+		key := textutil.Fold(match)
+		out[key]++
+	}
+	return out
 }
 
 func init() { registry.Register(rule{}) }

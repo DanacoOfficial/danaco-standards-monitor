@@ -1,0 +1,1 @@
+{"action": "file.write", "path": "/srv/example/programs/bin/new-tool", "manifest": true, "actor_role": "official"}

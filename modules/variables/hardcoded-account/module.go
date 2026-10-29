@@ -4,7 +4,6 @@ package hardcodedaccount
 import (
 	"fmt"
 	"regexp"
-	"strings"
 
 	"github.com/DanacoGroup/danaco-standards-monitor/internal/classify"
 	"github.com/DanacoGroup/danaco-standards-monitor/internal/event"
@@ -36,54 +35,52 @@ func (rule) Meta() module.Meta {
 
 func (rule) Check(ctx *module.Context) []module.Result {
 	text, _ := ctx.Content()
+	textFold := textutil.Fold(text)
 	previous := ""
 	if ctx.Event.Object.PreviousContent != nil {
-		previous = *ctx.Event.Object.PreviousContent
+		previous = textutil.Fold(*ctx.Event.Object.PreviousContent)
 	}
+	seen := map[string]bool{}
 	var results []module.Result
 	for _, account := range ctx.Manifest.Accounts {
-		if account.Role == "official" {
+		if account.Role == "official" || seen[account.Name] {
 			continue
 		}
-		pattern := regexp.MustCompile(`["'\x60]` + regexp.QuoteMeta(account.Name) + `["'\x60]`)
-		current := pattern.FindAllStringIndex(text, -1)
-		if len(current) == 0 || len(current) <= len(pattern.FindAllStringIndex(previous, -1)) {
+		seen[account.Name] = true
+		nameFold := textutil.Fold(account.Name)
+		quoted := regexp.MustCompile(`["'\x60]` + regexp.QuoteMeta(nameFold) + `["'\x60]`)
+		currentQuoted := len(quoted.FindAllString(textFold, -1))
+		previousQuoted := len(quoted.FindAllString(previous, -1))
+		if currentQuoted > previousQuoted {
+			idx := firstMatchIndex(quoted, textFold)
+			results = append(results, module.Result{
+				Message: fmt.Sprintf("Kod zawiera literał nazwy konta %q (%d wystąpień, poprzednio %d).", account.Name, currentQuoted, previousQuoted),
+				Fix:     "Pobierz nazwę konta ze zmiennej środowiska albo z konfiguracji wskazanej w manifeście serwera.",
+				Line:    textutil.LineOf(text, idx),
+			})
 			continue
 		}
-		results = append(results, module.Result{
-			Message: fmt.Sprintf("Kod zawiera literał nazwy konta %q (%d wystąpień).", account.Name, len(current)),
-			Fix:     "Pobierz nazwę konta ze zmiennej środowiska albo z konfiguracji wskazanej w manifeście serwera.",
-			Line:    textutil.LineOf(text, current[0][0]),
-		})
-	}
-	// Podpowiedź dla zwykłych napisów bez cudzysłowów (np. w ścieżkach): jedno dopasowanie na nazwę konta.
-	for _, account := range ctx.Manifest.Accounts {
-		if account.Role == "official" {
-			continue
+		bare := regexp.MustCompile(`\b` + regexp.QuoteMeta(nameFold) + `\b`)
+		currentBare := len(bare.FindAllString(textFold, -1))
+		previousBare := len(bare.FindAllString(previous, -1))
+		if currentBare > previousBare {
+			idx := firstMatchIndex(bare, textFold)
+			results = append(results, module.Result{
+				Message: fmt.Sprintf("Nazwa konta %s pojawia się w pliku kodu (%d wystąpień, poprzednio %d).", account.Name, currentBare, previousBare),
+				Fix:     "Odczytuj nazwę konta ze zmiennej środowiska albo z manifestu serwera, nie wpisuj jej literału.",
+				Line:    textutil.LineOf(text, idx),
+			})
 		}
-		if !strings.Contains(text, account.Name) || strings.Contains(previous, account.Name) {
-			continue
-		}
-		if hasQuotedFinding(results, account.Name) {
-			continue
-		}
-		line := textutil.LineOf(text, strings.Index(text, account.Name))
-		results = append(results, module.Result{
-			Message: fmt.Sprintf("Nazwa konta %s pojawia się w pliku kodu w wierszu %d.", account.Name, line),
-			Fix:     "Odczytuj nazwę konta ze zmiennej środowiska albo z manifestu serwera, nie wpisuj jej literału.",
-			Line:    line,
-		})
 	}
 	return results
 }
 
-func hasQuotedFinding(results []module.Result, name string) bool {
-	for _, r := range results {
-		if strings.Contains(r.Message, `"`+name+`"`) {
-			return true
-		}
+func firstMatchIndex(re *regexp.Regexp, text string) int {
+	loc := re.FindStringIndex(text)
+	if loc == nil {
+		return 0
 	}
-	return false
+	return loc[0]
 }
 
 func init() { registry.Register(rule{}) }

@@ -14,7 +14,11 @@ import (
 	"github.com/DanacoGroup/danaco-standards-monitor/internal/verdict"
 )
 
-var endpoint = regexp.MustCompile(`\b((?:(?:[0-9]{1,3}\.){3}[0-9]{1,3})|(?:https?|ws|wss|tcp|unix):\/\/[^\s"'\x60]+):?([0-9]{1,5})?\b`)
+var (
+	urlEndpoint = regexp.MustCompile(`(?i)\b(?:https?|wss?|tcp|unix|grpc|amqp|smtp|ftp|sftp|postgres(?:ql)?|mysql|mariadb|mongodb(?:\+srv)?|redis|rediss|memcached|cassandra|clickhouse|kafka|nats):\/\/[^\s"'\x60]+`)
+	ipv4Address = regexp.MustCompile(`(?:^|[\s"'\x60=:(,])((?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?))\b`)
+	loopbackURL = regexp.MustCompile(`^(?i)\w+:\/\/(127\.|localhost\b|\[::1\])`)
+)
 
 const maxFindings = 5
 
@@ -44,24 +48,47 @@ func (rule) Check(ctx *module.Context) []module.Result {
 		previous = *ctx.Event.Object.PreviousContent
 	}
 	var results []module.Result
-	for _, match := range endpoint.FindAllStringIndex(text, -1) {
-		value := text[match[0]:match[1]]
-		if strings.HasPrefix(value, "127.") || strings.HasPrefix(value, "0.0.0") || strings.HasPrefix(value, "255.255") {
-			continue
-		}
-		if strings.Contains(previous, value) {
-			continue
-		}
+	addFinding := func(value string, idx int, kind string) {
 		results = append(results, module.Result{
-			Message: fmt.Sprintf("Adres usługi %q jest wpisany na sztywno (wiersz %d).", value, textutil.LineOf(text, match[0])),
+			Message: fmt.Sprintf("%s %q jest wpisany na sztywno (wiersz %d).", kind, value, textutil.LineOf(text, idx)),
 			Fix:     "Odczytuj adres ze zmiennej środowiska albo z konfiguracji wskazanej w manifeście serwera (sekcja network).",
-			Line:    textutil.LineOf(text, match[0]),
+			Line:    textutil.LineOf(text, idx),
 		})
+	}
+	for _, match := range urlEndpoint.FindAllStringIndex(text, -1) {
+		value := text[match[0]:match[1]]
+		if loopbackURL.MatchString(value) || strings.Contains(previous, value) {
+			continue
+		}
+		addFinding(value, match[0], "Adres usługi")
 		if len(results) == maxFindings {
-			break
+			return results
+		}
+	}
+	for _, match := range ipv4Address.FindAllStringSubmatchIndex(text, -1) {
+		value := text[match[2]:match[3]]
+		if isLoopbackIP(value) || isSemverTail(text, match[0]) || strings.Contains(previous, value) {
+			continue
+		}
+		addFinding(value, match[2], "Adres IPv4")
+		if len(results) == maxFindings {
+			return results
 		}
 	}
 	return results
+}
+
+func isLoopbackIP(value string) bool {
+	return strings.HasPrefix(value, "127.") || value == "0.0.0.0" || strings.HasPrefix(value, "255.255")
+}
+
+func isSemverTail(text string, offset int) bool {
+	start := offset - 32
+	if start < 0 {
+		start = 0
+	}
+	context := strings.ToLower(text[start:offset])
+	return strings.Contains(context, "version") || strings.Contains(context, "schema") || strings.Contains(context, "release")
 }
 
 func init() { registry.Register(rule{}) }

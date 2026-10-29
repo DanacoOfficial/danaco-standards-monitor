@@ -1,0 +1,1 @@
+{"action": "file.write", "path": "/etc/some.conf", "manifest": true, "actor_role": "official"}

@@ -28,10 +28,16 @@ func (rule) Meta() module.Meta {
 }
 
 func (rule) Check(ctx *module.Context) []module.Result {
-	if ctx.Event.Object.PreviousContent != nil {
+	if ctx.Event.Object.PreviousContent != nil && *ctx.Event.Object.PreviousContent != "" {
 		return nil
 	}
-	text, _ := ctx.Content()
+	text, err := ctx.Content()
+	if err != nil {
+		return nil
+	}
+	if text == "" {
+		return nil
+	}
 	if strings.HasPrefix(text, "#!") {
 		return nil
 	}
