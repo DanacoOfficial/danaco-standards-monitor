@@ -56,6 +56,7 @@ func TestManifestOverridesAndSelection(t *testing.T) {
 	m := moduletest.TestManifest(t)
 	m.Rules = map[string]verdict.Effect{
 		"layout.*": verdict.Observe, "code-text.*": verdict.Observe, "access.*": verdict.Observe,
+		"docs.*": verdict.Observe, "naming.*": verdict.Observe, "variables.*": verdict.Observe,
 	}
 	content := "ok = True\n"
 	v := evaluation.Run(fileEvent("/tmp/dsm-absent/aggregate.py", content), m, nil, evaluation.Options{})

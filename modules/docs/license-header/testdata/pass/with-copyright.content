@@ -1,0 +1,4 @@
+// © 2026 Danaco Holding Group.
+package demo
+
+func Add(a, b int) int { return a + b }
