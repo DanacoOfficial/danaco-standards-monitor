@@ -1,0 +1,4 @@
+[Service]
+User=danaco-example
+Group=danaco-example
+ExecStart=/usr/bin/example

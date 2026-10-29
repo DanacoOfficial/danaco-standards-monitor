@@ -1,0 +1,5 @@
+package demo
+
+import "os"
+
+var address = os.Getenv("APP_API_ADDRESS")

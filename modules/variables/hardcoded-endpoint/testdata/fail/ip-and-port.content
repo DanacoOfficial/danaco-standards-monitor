@@ -1,0 +1,3 @@
+package demo
+
+const address = "10.0.0.5:5432"

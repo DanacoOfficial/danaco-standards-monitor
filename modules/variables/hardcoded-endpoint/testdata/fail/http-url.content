@@ -1,0 +1,4 @@
+import urllib.request
+
+URL = "https://api.example.org/v1/items"
+urllib.request.urlopen(URL)

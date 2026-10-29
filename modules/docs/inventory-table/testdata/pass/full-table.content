@@ -1,0 +1,15 @@
+# demo
+
+## Cel
+Opis.
+
+## Kto korzysta
+Agent.
+
+## Wykaz
+| Plik/katalog | Rola | Kto tworzy | Trwały |
+|---|---|---|---|
+| `README.md` | ten opis | agent | tak |
+
+## Sprzątanie
+Bez automatycznego czyszczenia.
