@@ -1,0 +1,39 @@
+{
+  "schema": "dsm.manifest/1",
+  "server": {
+    "name": "example-server",
+    "root": "/srv/example",
+    "peers": ["example-peer"],
+    "peer_roots": ["/srv/peer"],
+    "provides_programs": true
+  },
+  "paths": {
+    "config_repo": "/srv/example/config",
+    "services": "/srv/example/services",
+    "users": "/srv/example/users",
+    "projects": "/srv/example/projects",
+    "cache": "/srv/example/cache",
+    "trash": "/srv/example/trash",
+    "programs": "/srv/example/programs",
+    "secrets": "/etc/example/secrets",
+    "sessions_pattern": "/srv/example/users/*/*/sessions/*/*"
+  },
+  "write_zones": {
+    "project_roots": ["/srv/example/projects"],
+    "session_work": "/srv/example/users/*/*/sessions/*/*/work",
+    "temporary": ["/tmp"]
+  },
+  "accounts": [
+    {"name": "example-official", "role": "official"},
+    {"name": "example-agent", "role": "agent"},
+    {"name": "example-gateway", "role": "service"}
+  ],
+  "groups": ["example-users"],
+  "code_cli": {"version": "1.0.0"},
+  "network": {"gateway": "127.0.0.1:1", "github_organization": "ExampleOrg"},
+  "rules": {"agent-control.*": "observe"},
+  "exceptions": [
+    {"rule": "naming.technical-name-form", "path_glob": "/srv/example/legacy/**", "reason": "pliki sprzed standardu nazw, porządkowane osobno", "until": "2026-12-31"}
+  ],
+  "register": {"path": "/srv/example/cache/standards-monitor/violations.jsonl"}
+}

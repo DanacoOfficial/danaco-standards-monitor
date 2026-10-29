@@ -1,0 +1,6 @@
+package demo
+
+// Ten komentarz opisuje szczegółowo kolejne kroki funkcji, warunki brzegowe, historię zmian i powody decyzji projektowych, powtarzając informacje widoczne w kodzie. Ten komentarz opisuje szczegółowo kolejne kroki funkcji, warunki brzegowe, historię zmian i powody decyzji projektowych, powtarzając informacje widoczne w kodzie. Ten komentarz opisuje szczegółowo kolejne kroki funkcji, warunki brzegowe, historię zmian i powody decyzji projektowych, powtarzając informacje widoczne w kodzie. 
+func Sum(values []int) int {
+	return len(values)
+}

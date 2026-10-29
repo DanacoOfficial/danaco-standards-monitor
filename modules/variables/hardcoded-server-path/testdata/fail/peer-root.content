@@ -1,0 +1,2 @@
+#!/bin/sh
+rsync -a data/ host:/srv/peer/config/

@@ -1,0 +1,87 @@
+package evaluation_test
+
+import (
+	"errors"
+	"testing"
+	"time"
+
+	"github.com/DanacoGroup/danaco-standards-monitor/internal/evaluation"
+	"github.com/DanacoGroup/danaco-standards-monitor/internal/event"
+	"github.com/DanacoGroup/danaco-standards-monitor/internal/manifest"
+	"github.com/DanacoGroup/danaco-standards-monitor/internal/moduletest"
+	"github.com/DanacoGroup/danaco-standards-monitor/internal/verdict"
+	_ "github.com/DanacoGroup/danaco-standards-monitor/modules/all"
+)
+
+func fileEvent(path, content string) *event.Event {
+	return &event.Event{
+		Schema: event.Schema, Action: event.FileWrite,
+		Actor:  event.Actor{Role: event.RoleAgent},
+		Object: event.Object{Kind: event.KindFile, Path: path, Content: &content},
+	}
+}
+
+func findingFor(v verdict.Verdict, rule string) *verdict.Finding {
+	for i := range v.Findings {
+		if v.Findings[i].Rule == rule {
+			return &v.Findings[i]
+		}
+	}
+	return nil
+}
+
+func TestGenericModeSkipsEnvironmentModules(t *testing.T) {
+	v := evaluation.Run(fileEvent("/tmp/dsm-absent/agg.py.bak", "print(1)\n"), nil, nil, evaluation.Options{})
+	if v.Decision != verdict.BlockDown || findingFor(v, "layout.copy-beside-original") == nil {
+		t.Fatalf("oczekiwano blokady za kopię: %+v", v)
+	}
+	v = evaluation.Run(fileEvent("/tmp/dsm-absent/aggregate.py", "print(1)\n"), nil, nil, evaluation.Options{})
+	skipped := false
+	for _, s := range v.Skipped {
+		skipped = skipped || s.Rule == "layout.one-off-script"
+	}
+	if v.Manifest.Loaded || len(v.Skipped) == 0 || !skipped {
+		t.Errorf("tryb ogólny powinien pominąć moduły środowiskowe: %+v", v.Skipped)
+	}
+}
+
+func TestEnforceWithoutManifestBlocks(t *testing.T) {
+	v := evaluation.Run(fileEvent("/srv/a/notes.md", "tekst\n"), nil, errors.New("brak pliku"), evaluation.Options{Enforce: true})
+	if v.Decision != verdict.BlockDown || findingFor(v, evaluation.ManifestRule) == nil {
+		t.Fatalf("brak manifestu w punkcie egzekucji musi blokować: %+v", v)
+	}
+}
+
+func TestManifestOverridesAndSelection(t *testing.T) {
+	m := moduletest.TestManifest(t)
+	m.Rules = map[string]verdict.Effect{"layout.*": verdict.Observe}
+	v := evaluation.Run(fileEvent("/tmp/dsm-absent/aggregate.py", "print(1)\n"), m, nil, evaluation.Options{})
+	f := findingFor(v, "layout.one-off-script")
+	if f == nil || f.Effect != verdict.Observe || v.Decision != verdict.Allow {
+		t.Fatalf("tryb obserwacji z manifestu nie może blokować: %+v", v)
+	}
+	m.Rules = map[string]verdict.Effect{"layout.one-off-script": verdict.Off}
+	v = evaluation.Run(fileEvent("/tmp/dsm-absent/aggregate.py", "print(1)\n"), m, nil, evaluation.Options{})
+	if findingFor(v, "layout.one-off-script") != nil {
+		t.Fatalf("reguła wyłączona w manifeście nie może dawać ustaleń: %+v", v)
+	}
+}
+
+func TestExceptionSuppressesFinding(t *testing.T) {
+	m := moduletest.TestManifest(t)
+	m.Exceptions = []manifest.Exception{{Rule: "naming.technical-name-form", PathGlob: "/srv/example/legacy/**", Reason: "dawne pliki", Until: "2026-12-31"}}
+	now := time.Date(2026, 11, 1, 0, 0, 0, 0, time.UTC)
+	v := evaluation.Run(fileEvent("/srv/example/legacy/Old Notes.md", "x\n"), m, nil, evaluation.Options{Now: now})
+	if findingFor(v, "naming.technical-name-form") != nil {
+		t.Fatalf("wyjątek nie zadziałał: %+v", v)
+	}
+}
+
+func TestSelectionByAction(t *testing.T) {
+	text := "Plik: `work/hooks/raport.md`.\n"
+	ev := &event.Event{Schema: event.Schema, Action: event.MessageReply, Object: event.Object{Kind: event.KindMessage, Content: &text}}
+	v := evaluation.Run(ev, nil, nil, evaluation.Options{})
+	if findingFor(v, "agent-control.relative-path-in-reply") == nil || findingFor(v, "code-text.comment-length") != nil {
+		t.Fatalf("niewłaściwy dobór modułów dla odpowiedzi: %+v", v)
+	}
+}

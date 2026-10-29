@@ -1,0 +1,114 @@
+package demo
+
+// Steps are weighted sums used by the report.
+func step1(values []int) int {
+	total := 0
+	for _, v := range values {
+		total += v * 1
+	}
+	return total
+}
+
+func step2(values []int) int {
+	total := 0
+	for _, v := range values {
+		total += v * 2
+	}
+	return total
+}
+
+func step3(values []int) int {
+	total := 0
+	for _, v := range values {
+		total += v * 3
+	}
+	return total
+}
+
+func step4(values []int) int {
+	total := 0
+	for _, v := range values {
+		total += v * 4
+	}
+	return total
+}
+
+func step5(values []int) int {
+	total := 0
+	for _, v := range values {
+		total += v * 5
+	}
+	return total
+}
+
+func step6(values []int) int {
+	total := 0
+	for _, v := range values {
+		total += v * 6
+	}
+	return total
+}
+
+func step7(values []int) int {
+	total := 0
+	for _, v := range values {
+		total += v * 7
+	}
+	return total
+}
+
+func step8(values []int) int {
+	total := 0
+	for _, v := range values {
+		total += v * 8
+	}
+	return total
+}
+
+func step9(values []int) int {
+	total := 0
+	for _, v := range values {
+		total += v * 9
+	}
+	return total
+}
+
+func step10(values []int) int {
+	total := 0
+	for _, v := range values {
+		total += v * 10
+	}
+	return total
+}
+
+func step11(values []int) int {
+	total := 0
+	for _, v := range values {
+		total += v * 11
+	}
+	return total
+}
+
+func step12(values []int) int {
+	total := 0
+	for _, v := range values {
+		total += v * 12
+	}
+	return total
+}
+
+func step13(values []int) int {
+	total := 0
+	for _, v := range values {
+		total += v * 13
+	}
+	return total
+}
+
+func step14(values []int) int {
+	total := 0
+	for _, v := range values {
+		total += v * 14
+	}
+	return total
+}

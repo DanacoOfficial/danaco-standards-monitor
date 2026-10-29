@@ -1,0 +1,15 @@
+// Package all links every module into the program; the layout test keeps this list complete.
+package all
+
+import (
+	_ "github.com/DanacoGroup/danaco-standards-monitor/modules/agent-control/relative-path-in-reply"
+	_ "github.com/DanacoGroup/danaco-standards-monitor/modules/code-text/comment-length"
+	_ "github.com/DanacoGroup/danaco-standards-monitor/modules/code-text/comment-share"
+	_ "github.com/DanacoGroup/danaco-standards-monitor/modules/language/forbidden-terms-text"
+	_ "github.com/DanacoGroup/danaco-standards-monitor/modules/layout/copy-beside-original"
+	_ "github.com/DanacoGroup/danaco-standards-monitor/modules/layout/one-off-script"
+	_ "github.com/DanacoGroup/danaco-standards-monitor/modules/layout/self-made-backup"
+	_ "github.com/DanacoGroup/danaco-standards-monitor/modules/naming/forbidden-terms-name"
+	_ "github.com/DanacoGroup/danaco-standards-monitor/modules/naming/technical-name-form"
+	_ "github.com/DanacoGroup/danaco-standards-monitor/modules/variables/hardcoded-server-path"
+)

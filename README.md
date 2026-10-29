@@ -1,0 +1,43 @@
+# danaco-standards-monitor — program kontroli standardów Danaco
+
+## Cel
+Jeden program kontroli standardów, jakości i zgodności pracy agentów i serwerów Danaco. Repozytorium zawiera moduły
+kontrolne (każdy sprawdza jedną regułę); kompilacja daje jeden przenośny, statyczny plik wykonywalny z osadzonymi
+modułami, regułami i danymi. Każda czynność agenta wywołuje ten plik, a program uruchamia tylko moduły pasujące do
+czynności i obiektu i zwraca werdykt: przepuść, ostrzeż albo zablokuj, z polskim komunikatem. Wszystko, co zależy od
+serwera, pochodzi z manifestu serwera. Program zastępuje dotychczasowe skrypty kontrolne, walidatory i kontrole dryfu.
+
+## Kto korzysta
+Hooki Code CLI (praca 2, prefiks `dcc_`), kontrola git, brama API, kontrola wydań, przebiegi cykliczne na serwerach
+danaco-nexus i danaco-server; Danaco Official (rejestr naruszeń, decyzje o trybach reguł).
+
+## Budowa i testy
+```
+GOTOOLCHAIN=local go vet ./...
+GOTOOLCHAIN=local go test -p 4 -count=1 ./...
+CGO_ENABLED=0 go build -trimpath -ldflags "-s -w -X main.Version=<wersja>" -o build/danaco-standards-monitor ./cmd/danaco-standards-monitor
+```
+
+## Wykaz
+| Plik/katalog | Rola |
+|---|---|
+| `cmd/danaco-standards-monitor/` | wiersz poleceń: `check`, `modules`, `manifest validate`, `manifest schema`, `version` |
+| `internal/event/` | zdarzenie `dsm.event/1` |
+| `internal/classify/` | rozpoznanie czynności i obiektu (typ pliku, skrypt, commit i push w poleceniu) |
+| `internal/registry/` | rejestr modułów i indeks wyzwalaczy |
+| `internal/module/` | interfejs i metadane modułu |
+| `internal/evaluation/` | przebieg oceny i werdykt |
+| `internal/manifest/` | manifest serwera `dsm.manifest/1` i jego schemat |
+| `internal/verdict/` | werdykt `dsm.verdict/1`, skutki, kody wyjścia |
+| `internal/register/` | rejestr naruszeń (JSON Lines) |
+| `internal/sourcetext/`, `internal/textutil/` | komentarze w kodzie, tekst polski |
+| `internal/moduletest/` | wspólny test przykładów modułów |
+| `modules/<grupa>/<moduł>/` | moduły kontrolne |
+| `modules/all/` | dołączenie modułów do programu i test układu modułów |
+| `data/` | dane reguł wspólne dla modułów |
+| `docs/` | architektura, kontrakt wywołania, manifest, standard modułu |
+| `examples/` | przykład manifestu z wartościami zastępczymi |
+| `build/` | wyniki budowy (poza git) |
+
+## Sprzątanie
+`build/` jest poza git. Zmiany przez commit; kopii plików obok oryginałów się nie przechowuje.

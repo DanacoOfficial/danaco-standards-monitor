@@ -1,0 +1,72 @@
+package demo
+
+/*
+Ten komentarz opisuje szczegółowo kolejne kroki funkcji, warunki brzegowe, historię zmian i powody decyzji projektowych, powtarzając informacje widoczne w kodzie. Ten komentarz opisuje szczegółowo kolejne kroki funkcji, warunki brzegowe, historię zmian i powody decyzji projektowych, powtarzając informacje widoczne w kodzie. Ten komentarz opisuje szczegółowo kolejne kroki funkcji, warunki brzegowe, historię zmian i powody decyzji projektowych, powtarzając informacje widoczne w kodzie. 
+Ten komentarz opisuje szczegółowo kolejne kroki funkcji, warunki brzegowe, historię zmian i powody decyzji projektowych, powtarzając informacje widoczne w kodzie. Ten komentarz opisuje szczegółowo kolejne kroki funkcji, warunki brzegowe, historię zmian i powody decyzji projektowych, powtarzając informacje widoczne w kodzie. Ten komentarz opisuje szczegółowo kolejne kroki funkcji, warunki brzegowe, historię zmian i powody decyzji projektowych, powtarzając informacje widoczne w kodzie. 
+*/
+func step1(values []int) int {
+	total := 0
+	for _, v := range values {
+		total += v * 1
+	}
+	return total
+}
+
+func step2(values []int) int {
+	total := 0
+	for _, v := range values {
+		total += v * 2
+	}
+	return total
+}
+
+func step3(values []int) int {
+	total := 0
+	for _, v := range values {
+		total += v * 3
+	}
+	return total
+}
+
+func step4(values []int) int {
+	total := 0
+	for _, v := range values {
+		total += v * 4
+	}
+	return total
+}
+
+func step5(values []int) int {
+	total := 0
+	for _, v := range values {
+		total += v * 5
+	}
+	return total
+}
+
+func step6(values []int) int {
+	total := 0
+	for _, v := range values {
+		total += v * 6
+	}
+	return total
+}
+
+func step7(values []int) int {
+	total := 0
+	for _, v := range values {
+		total += v * 7
+	}
+	return total
+}
+
+func step8(values []int) int {
+	total := 0
+	for _, v := range values {
+		total += v * 8
+	}
+	return total
+}
+
+func step9(values []int) int {
+	tota

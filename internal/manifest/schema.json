@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "dsm.manifest/1",
+  "title": "danaco-standards-monitor — manifest serwera",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "server", "paths", "write_zones", "accounts", "groups", "code_cli", "network", "rules", "exceptions", "register"],
+  "properties": {
+    "schema": {"const": "dsm.manifest/1"},
+    "server": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "root", "peers", "peer_roots", "provides_programs"],
+      "properties": {
+        "name": {"type": "string", "minLength": 1},
+        "root": {"type": "string", "pattern": "^/"},
+        "peers": {"type": "array", "items": {"type": "string"}},
+        "peer_roots": {"type": "array", "items": {"type": "string", "pattern": "^/"}},
+        "provides_programs": {"type": "boolean"}
+      }
+    },
+    "paths": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["config_repo", "services", "users", "projects", "cache", "trash", "secrets", "sessions_pattern"],
+      "properties": {
+        "config_repo": {"type": "string", "pattern": "^/"},
+        "services": {"type": "string", "pattern": "^/"},
+        "users": {"type": "string", "pattern": "^/"},
+        "projects": {"type": "string", "pattern": "^/"},
+        "cache": {"type": "string", "pattern": "^/"},
+        "trash": {"type": "string", "pattern": "^/"},
+        "programs": {"type": "string", "pattern": "^/"},
+        "secrets": {"type": "string", "pattern": "^/"},
+        "sessions_pattern": {"type": "string", "pattern": "^/"}
+      }
+    },
+    "write_zones": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["project_roots", "session_work", "temporary"],
+      "properties": {
+        "project_roots": {"type": "array", "items": {"type": "string", "pattern": "^/"}},
+        "session_work": {"type": "string", "pattern": "^/"},
+        "temporary": {"type": "array", "items": {"type": "string", "pattern": "^/"}}
+      }
+    },
+    "accounts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "role"],
+        "properties": {
+          "name": {"type": "string"},
+          "role": {"enum": ["official", "agent", "service", "program"]}
+        }
+      }
+    },
+    "groups": {"type": "array", "items": {"type": "string"}},
+    "code_cli": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["version"],
+      "properties": {"version": {"type": "string"}}
+    },
+    "network": {"type": "object", "additionalProperties": {"type": "string"}},
+    "rules": {"type": "object", "additionalProperties": {"enum": ["off", "observe", "warn", "block"]}},
+    "exceptions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["rule", "path_glob", "reason", "until"],
+        "properties": {
+          "rule": {"type": "string"},
+          "path_glob": {"type": "string"},
+          "reason": {"type": "string", "minLength": 1},
+          "until": {"type": "string", "format": "date"}
+        }
+      }
+    },
+    "register": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {"path": {"type": "string", "pattern": "^/"}}
+    }
+  }
+}
