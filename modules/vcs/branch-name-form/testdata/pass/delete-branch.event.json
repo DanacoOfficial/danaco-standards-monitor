@@ -1,1 +1,0 @@
-{"action": "shell.command", "kind": "command", "command": "git branch -d old-feature"}

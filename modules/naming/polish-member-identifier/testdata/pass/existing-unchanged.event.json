@@ -1,1 +1,0 @@
-{"action": "file.edit", "path": "/srv/example/projects/demo/legacy.py", "previous_content": "def raport_roczny():\n    return 1\n"}

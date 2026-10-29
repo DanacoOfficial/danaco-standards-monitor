@@ -1,2 +1,0 @@
-def raport_roczny(dane):
-    return dane

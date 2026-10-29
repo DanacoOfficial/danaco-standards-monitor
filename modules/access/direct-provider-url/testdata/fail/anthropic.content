@@ -1,3 +1,0 @@
-package demo
-
-const url = "https://api.anthropic.com/v1/messages"

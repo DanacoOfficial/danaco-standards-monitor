@@ -34,19 +34,26 @@ func findingFor(v verdict.Verdict, rule string) *verdict.Finding {
 }
 
 func TestGenericModeSkipsEnvironmentModules(t *testing.T) {
-	v := evaluation.Run(fileEvent("/tmp/dsm-absent/agg.py.bak", "print(1)\n"), nil, nil, evaluation.Options{})
-	if v.Decision != verdict.BlockDown || findingFor(v, "layout.copy-beside-original") == nil {
-		t.Fatalf("oczekiwano blokady za kopię: %+v", v)
+	ev := &event.Event{
+		Schema: event.Schema, Action: event.FileWrite,
+		Actor:  event.Actor{Role: event.RoleAgent},
+		Object: event.Object{Kind: event.KindFile, Path: "/etc/environment", Content: ptr("x")},
 	}
-	v = evaluation.Run(fileEvent("/tmp/dsm-absent/aggregate.py", "print(1)\n"), nil, nil, evaluation.Options{})
+	v := evaluation.Run(ev, nil, nil, evaluation.Options{})
+	if v.Decision != verdict.BlockDown || findingFor(v, "access.environment-write") == nil {
+		t.Fatalf("oczekiwano blokady za zapis /etc/environment: %+v", v)
+	}
+	v = evaluation.Run(fileEvent("/tmp/aggregate.py", "print(1)\n"), nil, nil, evaluation.Options{})
 	skipped := false
 	for _, s := range v.Skipped {
-		skipped = skipped || s.Rule == "layout.one-off-script"
+		skipped = skipped || s.Rule == "variables.hardcoded-account"
 	}
 	if v.Manifest.Loaded || len(v.Skipped) == 0 || !skipped {
-		t.Errorf("tryb ogólny powinien pominąć moduły środowiskowe: %+v", v.Skipped)
+		t.Errorf("tryb ogólny powinien pominąć moduły wymagające manifestu: %+v", v.Skipped)
 	}
 }
+
+func ptr(s string) *string { return &s }
 
 func TestEnforceWithoutManifestBlocks(t *testing.T) {
 	v := evaluation.Run(fileEvent("/srv/a/notes.md", "tekst\n"), nil, errors.New("brak pliku"), evaluation.Options{Enforce: true})
@@ -58,37 +65,37 @@ func TestEnforceWithoutManifestBlocks(t *testing.T) {
 func TestManifestOverridesAndSelection(t *testing.T) {
 	m := moduletest.TestManifest(t)
 	m.Rules = map[string]verdict.Effect{
-		"layout.*": verdict.Observe, "code-text.*": verdict.Observe, "access.*": verdict.Observe,
+		"code-text.*": verdict.Observe, "access.*": verdict.Observe,
 		"docs.*": verdict.Observe, "naming.*": verdict.Observe, "variables.*": verdict.Observe,
 	}
-	content := "ok = True\n"
-	v := evaluation.Run(fileEvent("/tmp/dsm-absent/aggregate.py", content), m, nil, evaluation.Options{})
-	f := findingFor(v, "layout.one-off-script")
+	content := "package demo\n"
+	v := evaluation.Run(fileEvent("/tmp/aggregate.go", content), m, nil, evaluation.Options{})
+	f := findingFor(v, "docs.license-header")
 	if f == nil || f.Effect != verdict.Observe || v.Decision != verdict.Allow {
 		t.Fatalf("tryb obserwacji z manifestu nie może blokować: %+v", v)
 	}
-	m.Rules = map[string]verdict.Effect{"layout.one-off-script": verdict.Off, "code-text.*": verdict.Observe, "access.*": verdict.Observe}
-	v = evaluation.Run(fileEvent("/tmp/dsm-absent/aggregate.py", content), m, nil, evaluation.Options{})
-	if findingFor(v, "layout.one-off-script") != nil {
+	m.Rules = map[string]verdict.Effect{"docs.license-header": verdict.Off, "code-text.*": verdict.Observe, "access.*": verdict.Observe}
+	v = evaluation.Run(fileEvent("/tmp/aggregate.go", content), m, nil, evaluation.Options{})
+	if findingFor(v, "docs.license-header") != nil {
 		t.Fatalf("reguła wyłączona w manifeście nie może dawać ustaleń: %+v", v)
 	}
 }
 
 func TestExceptionSuppressesFinding(t *testing.T) {
 	m := moduletest.TestManifest(t)
-	m.Exceptions = []manifest.Exception{{Rule: "naming.technical-name-form", PathGlob: "/srv/example/legacy/**", Reason: "dawne pliki", Until: "2026-12-31"}}
+	m.Exceptions = []manifest.Exception{{Rule: "docs.license-header", PathGlob: "/srv/example/legacy/**", Reason: "dawne pliki", Until: "2026-12-31"}}
 	now := time.Date(2026, 11, 1, 0, 0, 0, 0, time.UTC)
-	v := evaluation.Run(fileEvent("/srv/example/legacy/Old Notes.md", "x\n"), m, nil, evaluation.Options{Now: now})
-	if findingFor(v, "naming.technical-name-form") != nil {
+	v := evaluation.Run(fileEvent("/srv/example/legacy/old.go", "package legacy\n"), m, nil, evaluation.Options{Now: now})
+	if findingFor(v, "docs.license-header") != nil {
 		t.Fatalf("wyjątek nie zadziałał: %+v", v)
 	}
 }
 
 func TestSelectionByAction(t *testing.T) {
-	text := "Plik: `work/hooks/raport.md`.\n"
-	ev := &event.Event{Schema: event.Schema, Action: event.MessageReply, Object: event.Object{Kind: event.KindMessage, Content: &text}}
+	command := "git commit -m \"zły komunikat bez konwencji\""
+	ev := &event.Event{Schema: event.Schema, Action: event.GitCommit, Object: event.Object{Kind: event.KindCommand, Command: command}}
 	v := evaluation.Run(ev, nil, nil, evaluation.Options{})
-	if findingFor(v, "agent-control.relative-path-in-reply") == nil || findingFor(v, "code-text.comment-length") != nil {
-		t.Fatalf("niewłaściwy dobór modułów dla odpowiedzi: %+v", v)
+	if findingFor(v, "vcs.commit-message-form") == nil || findingFor(v, "code-text.file-length") != nil {
+		t.Fatalf("niewłaściwy dobór modułów dla git.commit: %+v", v)
 	}
 }

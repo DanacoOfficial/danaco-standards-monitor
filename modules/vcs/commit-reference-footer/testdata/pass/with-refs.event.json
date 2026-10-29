@@ -1,1 +1,0 @@
-{"action": "git.commit", "kind": "command", "command": "git commit -m \"feat(monitor): nowy moduł\" -m \"Opis zmiany.\nRefs: DNC-123\""}

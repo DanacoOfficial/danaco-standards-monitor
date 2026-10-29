@@ -1,3 +1,0 @@
-package demo
-
-func Search(q string) string { return q }

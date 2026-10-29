@@ -1,1 +1,0 @@
-{"action": "git.commit", "kind": "command", "command": "git commit -m \"feat(monitor): dodanie reguły commit-no-wip\" -m \"Blokuje commit z WIP w ciele; w nagłówku wyszukuje znaczniki.\""}

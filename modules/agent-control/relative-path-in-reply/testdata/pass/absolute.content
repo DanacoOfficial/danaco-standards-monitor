@@ -1,4 +1,0 @@
-Raport: `/srv/example/users/agent/work/hooks/inventory.md`. Polecenie `git log`. Gałąź `origin/main`. Adres `https://github.com/ExampleOrg/demo`.
-```
-cd work/hooks && ls
-```

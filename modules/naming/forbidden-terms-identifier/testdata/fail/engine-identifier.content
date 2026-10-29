@@ -1,3 +1,0 @@
-package demo
-
-func EngineStart() int { return 0 }

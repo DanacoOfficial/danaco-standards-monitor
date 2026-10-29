@@ -1,2 +1,0 @@
-def bridge_loader():
-    return 1

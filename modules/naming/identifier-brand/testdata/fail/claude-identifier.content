@@ -1,3 +1,0 @@
-package demo
-
-func BuildClaudePrompt(input string) string { return input }

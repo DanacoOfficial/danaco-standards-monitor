@@ -1,3 +1,0 @@
-package demo
-
-func EngineeringCycle() int { return 0 }

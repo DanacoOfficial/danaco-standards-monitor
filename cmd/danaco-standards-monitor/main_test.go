@@ -32,9 +32,9 @@ func TestCheckExitCodes(t *testing.T) {
 	if code, v := runCheck(t, clean); code != 0 || v.Decision != verdict.Allow || v.Schema != verdict.Schema {
 		t.Errorf("czysty plik: kod %d, %+v", code, v)
 	}
-	copyFile := `{"schema":"dsm.event/1","action":"file.write","object":{"kind":"file","path":"/srv/example/projects/demo/notes.md.bak","content":"x"}}`
-	if code, v := runCheck(t, copyFile); code != 2 || v.Decision != verdict.BlockDown {
-		t.Errorf("kopia .bak: kod %d, %+v", code, v)
+	protectedWrite := `{"schema":"dsm.event/1","action":"file.write","actor":{"account":"example-agent","role":"agent"},"object":{"kind":"file","path":"/etc/environment","content":"x"}}`
+	if code, v := runCheck(t, protectedWrite); code != 2 || v.Decision != verdict.BlockDown {
+		t.Errorf("zapis /etc/environment przez agenta: kod %d, %+v", code, v)
 	}
 	if code, _ := runCheck(t, `{"schema":"dsm.event/9"}`); code != verdict.ExitError {
 		t.Errorf("niepoprawne zdarzenie: kod %d", code)

@@ -1,7 +1,0 @@
-/* zobacz klasę .foo-bar w dokumentacji */
-.panel-log {
-  background-image: url("/assets/icon.png");
-}
-.btn {
-  padding: 0.5rem;
-}

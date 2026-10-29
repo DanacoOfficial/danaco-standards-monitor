@@ -1,4 +1,0 @@
-[Unit]
-Description=Example
-[Service]
-ExecStart=/usr/bin/example

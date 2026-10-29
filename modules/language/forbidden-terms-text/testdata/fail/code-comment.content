@@ -1,4 +1,0 @@
-package demo
-
-// Wtyczka ładuje dane z katalogu.
-func Load() {}

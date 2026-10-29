@@ -1,5 +1,0 @@
-[Unit]
-Description=Example
-OnFailure=danaco-notify@%n.service
-[Service]
-ExecStart=/usr/bin/example
