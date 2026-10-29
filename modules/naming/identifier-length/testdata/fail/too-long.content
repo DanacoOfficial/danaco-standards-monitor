@@ -1,0 +1,5 @@
+package demo
+
+func ThisIsAnExtremelyLongIdentifierNameThatExceedsFortyEightCharacters(input string) string {
+	return input
+}

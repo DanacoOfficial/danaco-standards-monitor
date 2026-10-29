@@ -1,0 +1,5 @@
+package demo
+
+import "os"
+
+var baseURL = os.Getenv("DANACO_SITE_BASE_URL")

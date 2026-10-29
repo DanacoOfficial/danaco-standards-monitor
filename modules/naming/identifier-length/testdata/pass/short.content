@@ -1,0 +1,3 @@
+package demo
+
+func BuildReport(input string) string { return input }
