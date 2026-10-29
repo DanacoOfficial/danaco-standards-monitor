@@ -1,0 +1,1 @@
+{"action": "file.write", "path": "/etc/sysctl.d/99-danaco-net.conf"}

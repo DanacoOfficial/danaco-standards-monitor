@@ -1,0 +1,45 @@
+// Package kernelwrite implements access.kernel-write.
+package kernelwrite
+
+import (
+	"regexp"
+
+	"github.com/DanacoGroup/danaco-standards-monitor/internal/event"
+	"github.com/DanacoGroup/danaco-standards-monitor/internal/module"
+	"github.com/DanacoGroup/danaco-standards-monitor/internal/registry"
+	"github.com/DanacoGroup/danaco-standards-monitor/internal/verdict"
+)
+
+// kernelPath pokrywa pliki parametrów jądra: /proc/sys, /sys/kernel, /sys/fs/*,
+// a także deklaracje sysctl: /etc/sysctl.conf, /etc/sysctl.d.
+var kernelPath = regexp.MustCompile(`^(?:/proc/sys(?:/|$)|/sys/kernel(?:/|$)|/sys/fs(?:/|$)|/etc/sysctl\.conf(?:/|$)|/etc/sysctl\.d(?:/|$))`)
+
+type rule struct{}
+
+func (rule) Meta() module.Meta {
+	return module.Meta{
+		ID:          "access.kernel-write",
+		Title:       "Zapis parametrów jądra (sysctl, /proc/sys, /sys/kernel) jest zarezerwowany dla konta administracyjnego i usługi.",
+		Standard:    "Zasada uprawnień Danaco: parametry jądra wprowadza wyłącznie wdrożenie konfiguracji; agent nie modyfikuje jądra samodzielnie.",
+		Severity:    verdict.Error,
+		DefaultMode: verdict.Block,
+		Triggers:    []module.Trigger{{Actions: []event.Action{event.FileWrite, event.FileEdit, event.FileDelete}}},
+	}
+}
+
+func (rule) Check(ctx *module.Context) []module.Result {
+	path := ctx.Event.Object.Path
+	if !kernelPath.MatchString(path) {
+		return nil
+	}
+	role := ctx.Event.Actor.Role
+	if role == event.RoleOfficial || role == event.RoleService {
+		return nil
+	}
+	return []module.Result{{
+		Message: "Zmiana parametru jądra w " + path + " przez konto o roli " + string(role) + ".",
+		Fix:     "Zmiana wprowadzana jest przez wdrożenie konfiguracji (rola `service`) albo konto administracyjne (rola `official`).",
+	}}
+}
+
+func init() { registry.Register(rule{}) }

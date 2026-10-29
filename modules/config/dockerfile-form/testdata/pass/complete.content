@@ -1,0 +1,6 @@
+FROM alpine:3.19
+RUN adduser -D danaco
+USER danaco
+COPY ./app /app
+HEALTHCHECK --interval=30s CMD /app/health
+ENTRYPOINT ["/app"]

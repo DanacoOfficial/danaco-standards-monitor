@@ -1,0 +1,6 @@
+{
+  "version": "0.1.17-dev",
+  "stages": [{"name": "canary", "weight": 10}, {"name": "full", "weight": 100}],
+  "rollback_strategy": "snapshot",
+  "artifacts": [{"name": "monitor", "sha256": "ebd014d94167827b8211191af3edc578185325cc18c17c4d61ac6d3b21f031b8"}]
+}

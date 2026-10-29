@@ -1,0 +1,4 @@
+# Konfiguracja usługi demo.
+DANACO_SERVICE_NAME=demo
+DANACO_SERVICE_PORT=8080
+DANACO_LOG_LEVEL=info

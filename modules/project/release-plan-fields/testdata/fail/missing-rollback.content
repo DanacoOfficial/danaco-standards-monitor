@@ -1,0 +1,5 @@
+{
+  "version": "0.1.17-dev",
+  "stages": [{"name": "canary"}],
+  "artifacts": []
+}
