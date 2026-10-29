@@ -1,0 +1,4 @@
+# def old_handler(request):
+#     return handle(request)
+def handler(request):
+    return request

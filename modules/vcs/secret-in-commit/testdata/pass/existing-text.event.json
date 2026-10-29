@@ -1,0 +1,1 @@
+{"action": "git.commit", "kind": "command", "command": "git commit -m \"docs: wyjaśnienie formatu tokenów (prefiksy ghp_, gho_, github_pat_)\""}

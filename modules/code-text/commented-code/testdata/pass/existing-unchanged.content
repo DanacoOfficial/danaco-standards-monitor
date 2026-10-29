@@ -1,0 +1,4 @@
+package demo
+
+// old := 1
+func X() int { return 2 }
