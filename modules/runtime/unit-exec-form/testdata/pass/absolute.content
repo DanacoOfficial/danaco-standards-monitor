@@ -1,0 +1,4 @@
+[Service]
+ExecStart=/usr/bin/example
+ExecStop=-/usr/bin/example-stop
+Type=oneshot

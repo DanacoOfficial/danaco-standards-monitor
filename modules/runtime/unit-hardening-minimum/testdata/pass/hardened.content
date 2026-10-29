@@ -1,0 +1,5 @@
+[Service]
+ExecStart=/usr/bin/example
+ProtectSystem=strict
+PrivateTmp=true
+NoNewPrivileges=true
