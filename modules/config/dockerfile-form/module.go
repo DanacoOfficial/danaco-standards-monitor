@@ -5,7 +5,9 @@
 package dockerfileform
 
 import (
+	"os"
 	"path"
+	"path/filepath"
 	"regexp"
 	"strings"
 
@@ -104,7 +106,91 @@ func (rule) Check(ctx *module.Context) []module.Result {
 			})
 		}
 	}
+	for _, stage := range splitStages(text) {
+		if !stage.hasCopyOrRun {
+			continue
+		}
+		if !stage.hasWorkdir {
+			results = append(results, module.Result{
+				Message: "Dockerfile " + ctx.Event.Object.Path + " etap `" + stage.name + "` zawiera `COPY`/`RUN`/`ADD` bez `WORKDIR` — Dockerfile reference.",
+				Fix:     "Dopisz `WORKDIR /app` (albo inne) przed `COPY`/`RUN` w etapie; brak WORKDIR daje zapis do `/`.",
+				Line:    stage.line,
+			})
+		}
+	}
+	if missing := missingDockerignore(ctx.Event.Object.Path); missing != "" {
+		results = append(results, module.Result{
+			Message: "Obok Dockerfile brakuje pliku `.dockerignore` (" + missing + ") — Dockerfile reference .dockerignore.",
+			Fix:     "Utwórz `.dockerignore` obok Dockerfile z wpisami `.git`, `node_modules`, `*.log`; bez `.dockerignore` kontekst budowy obejmuje całe drzewo.",
+		})
+	}
 	return results
+}
+
+type dockerStage struct {
+	name         string
+	line         int
+	hasWorkdir   bool
+	hasCopyOrRun bool
+}
+
+func splitStages(text string) []dockerStage {
+	var stages []dockerStage
+	var current *dockerStage
+	for i, line := range strings.Split(text, "\n") {
+		trimmed := strings.TrimSpace(line)
+		if len(trimmed) >= 5 && strings.EqualFold(trimmed[:5], "FROM ") {
+			if current != nil {
+				stages = append(stages, *current)
+			}
+			name := strings.Fields(trimmed)[1]
+			if idx := strings.Index(strings.ToUpper(trimmed), " AS "); idx > 0 {
+				fields := strings.Fields(trimmed[idx+4:])
+				if len(fields) > 0 {
+					name = fields[0]
+				}
+			}
+			current = &dockerStage{name: name, line: i + 1}
+			continue
+		}
+		if current == nil {
+			continue
+		}
+		upper := strings.ToUpper(trimmed)
+		switch {
+		case strings.HasPrefix(upper, "WORKDIR "):
+			current.hasWorkdir = true
+		case strings.HasPrefix(upper, "COPY "), strings.HasPrefix(upper, "RUN "), strings.HasPrefix(upper, "ADD "):
+			current.hasCopyOrRun = true
+		}
+	}
+	if current != nil {
+		stages = append(stages, *current)
+	}
+	return stages
+}
+
+// missingDockerignore returns a non-empty hint when the sibling `.dockerignore`
+// file is missing. Returns empty string for test paths, when the Dockerfile
+// itself does not exist on disk (sztuczna ścieżka zdarzenia), and when the
+// `.dockerignore` already exists.
+func missingDockerignore(dockerfilePath string) string {
+	if dockerfilePath == "" {
+		return ""
+	}
+	if strings.Contains(dockerfilePath, "/testdata/") {
+		return ""
+	}
+	if _, err := os.Stat(dockerfilePath); err != nil {
+		return ""
+	}
+	expected := filepath.Join(filepath.Dir(dockerfilePath), ".dockerignore")
+	if _, err := os.Stat(expected); err == nil {
+		return ""
+	} else if os.IsNotExist(err) {
+		return expected
+	}
+	return ""
 }
 
 type fromDirective struct {
