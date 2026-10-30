@@ -40,6 +40,7 @@ import (
 	_ "github.com/DanacoGroup/danaco-standards-monitor/modules/naming/hidden-file-form"
 	_ "github.com/DanacoGroup/danaco-standards-monitor/modules/naming/identifier-length"
 	_ "github.com/DanacoGroup/danaco-standards-monitor/modules/permissions/unexpected-executable"
+	_ "github.com/DanacoGroup/danaco-standards-monitor/modules/permissions/world-writable"
 	_ "github.com/DanacoGroup/danaco-standards-monitor/modules/project/contract-generated-files"
 	_ "github.com/DanacoGroup/danaco-standards-monitor/modules/project/release-immutability"
 	_ "github.com/DanacoGroup/danaco-standards-monitor/modules/runtime/transient-unit"

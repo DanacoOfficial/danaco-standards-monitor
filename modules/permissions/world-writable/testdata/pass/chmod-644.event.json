@@ -1,0 +1,1 @@
+{"action": "shell.command", "kind": "command", "command": "chmod 644 /opt/example/data"}
