@@ -27,7 +27,7 @@ type rule struct{}
 
 func (rule) Meta() module.Meta {
 	return module.Meta{
-		ID:    "runtime.unit-environment-check",
+		ID:    "runtime.unit-environment",
 		Title: "Jednostka systemd nie wpisuje sekretów w Environment= i ma EnvironmentFile= ścieżką bezwzględną.",
 		Standard: "systemd.exec(5) sekcje Environment= i EnvironmentFile=; systemd.unit(5) Variable expansion. " +
 			"Pliki sekretów w /etc/danaco/secrets/<projekt>/ (standard Danaco §6 commita 4a7706e).",
