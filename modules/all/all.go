@@ -40,6 +40,7 @@ import (
 	_ "github.com/DanacoGroup/danaco-standards-monitor/modules/naming/hidden-file-form"
 	_ "github.com/DanacoGroup/danaco-standards-monitor/modules/naming/identifier-length"
 	_ "github.com/DanacoGroup/danaco-standards-monitor/modules/project/contract-generated-files"
+	_ "github.com/DanacoGroup/danaco-standards-monitor/modules/runtime/transient-unit"
 	_ "github.com/DanacoGroup/danaco-standards-monitor/modules/runtime/unit-environment"
 	_ "github.com/DanacoGroup/danaco-standards-monitor/modules/runtime/unit-exec-form"
 	_ "github.com/DanacoGroup/danaco-standards-monitor/modules/runtime/unit-hardening-minimum"
