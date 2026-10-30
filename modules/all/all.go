@@ -33,6 +33,7 @@ import (
 	_ "github.com/DanacoGroup/danaco-standards-monitor/modules/config/yaml-tab-indent"
 	_ "github.com/DanacoGroup/danaco-standards-monitor/modules/docs/changelog-form"
 	_ "github.com/DanacoGroup/danaco-standards-monitor/modules/docs/code-fence-language"
+	_ "github.com/DanacoGroup/danaco-standards-monitor/modules/docs/glossary-consistency"
 	_ "github.com/DanacoGroup/danaco-standards-monitor/modules/docs/license-header"
 	_ "github.com/DanacoGroup/danaco-standards-monitor/modules/naming/config-key-form"
 	_ "github.com/DanacoGroup/danaco-standards-monitor/modules/naming/filename-ascii"

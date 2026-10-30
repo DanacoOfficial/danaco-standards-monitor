@@ -1,0 +1,10 @@
+# Słownik pojęć
+
+## agent
+Program działający w imieniu konta.
+
+## monitor
+Program okresowy zgłaszający alert.
+
+## guard
+Program blokujący operację sprzeczną z regułą.
