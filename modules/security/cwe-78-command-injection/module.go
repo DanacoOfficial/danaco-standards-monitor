@@ -16,8 +16,8 @@ import (
 )
 
 var patterns = []*regexp.Regexp{
-	// Go: exec.Command with string concatenation / Sprintf
-	regexp.MustCompile(`exec\.Command\(\s*[^",)]*(\+|fmt\.Sprintf)`),
+	// Go: exec.Command with string concatenation / Sprintf wewnątrz argumentów
+	regexp.MustCompile(`exec\.Command\([^)]*(\+\s*\w|fmt\.Sprintf|strings\.Join)`),
 	// Python: os.system / subprocess with shell=True
 	regexp.MustCompile(`(?:os\.system|subprocess\.(?:call|run|Popen))\(\s*[^"'(,)]*(?:\+|%|f["'])`),
 	regexp.MustCompile(`subprocess\.(?:call|run|Popen)\([^)]*shell\s*=\s*True`),
