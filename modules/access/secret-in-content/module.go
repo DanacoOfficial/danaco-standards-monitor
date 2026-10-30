@@ -54,6 +54,36 @@ var patterns = []pattern{
 		message: "Przypisanie hasła albo sekretu literałem w kodzie.",
 		fix:     "Usuń wartość z pliku i wczytaj ją ze zmiennej środowiska wskazanej w manifeście serwera.",
 	},
+	{
+		id:      "url-with-credentials",
+		match:   regexp.MustCompile(`\b(?:https?|postgres(?:ql)?|mysql|mongodb(?:\+srv)?|redis|amqp|ftp|sftp)://[^\s:/@]+:[^\s@/]{3,}@[^\s/]+`),
+		message: "URL z poświadczeniami wpisanymi wprost (user:password@host).",
+		fix:     "Usuń hasło z URL. Trzymaj dane połączenia w sekretach serwera; w URL podaj wyłącznie host i nazwę zasobu.",
+	},
+	{
+		id:      "env-file-literal",
+		match:   regexp.MustCompile(`(?m)^(?:[A-Z][A-Z0-9_]*(?:PASSWORD|TOKEN|SECRET|API_KEY|PRIVATE_KEY|DB_URL)[A-Z0-9_]*)=([^\s$"'{\n][^\s"'{\n]{7,})\s*$`),
+		message: "Plik .env zawiera literał sekretu w zmiennej PASSWORD/TOKEN/SECRET/API_KEY/PRIVATE_KEY/DB_URL.",
+		fix:     "Dopuszczony jest wyłącznie `.env.example` ze schematem `KLUCZ=<opis>`. Wartości sekretów trzymaj w /etc/danaco/secrets/<projekt>/env.",
+	},
+	{
+		id:      "google-api-key",
+		match:   regexp.MustCompile(`\bAIza[0-9A-Za-z_\-]{35}\b`),
+		message: "Klucz API Google (prefiks AIza) w zapisywanej treści.",
+		fix:     "Usuń klucz i wczytaj go z sekretu serwera.",
+	},
+	{
+		id:      "openai-api-key",
+		match:   regexp.MustCompile(`\bsk-(?:proj-)?[A-Za-z0-9_\-]{20,}\b`),
+		message: "Klucz API OpenAI (prefiks sk- lub sk-proj-) w zapisywanej treści.",
+		fix:     "Usuń klucz i wczytaj go z sekretu serwera.",
+	},
+	{
+		id:      "anthropic-api-key",
+		match:   regexp.MustCompile(`\bsk-ant-[A-Za-z0-9_\-]{20,}\b`),
+		message: "Klucz API Anthropic (prefiks sk-ant-) w zapisywanej treści.",
+		fix:     "Usuń klucz i wczytaj go z sekretu serwera.",
+	},
 }
 
 type rule struct{}

@@ -1,0 +1,3 @@
+package config
+
+const Key = "sk-ant-apikey123456789abcdefghijkl"
