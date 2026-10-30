@@ -1,0 +1,5 @@
+const jwt = require("jsonwebtoken");
+
+function sign(payload) {
+    return jwt.sign(payload, "", { algorithm: "none" });
+}

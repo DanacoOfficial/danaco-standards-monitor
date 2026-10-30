@@ -1,0 +1,2 @@
+<?php
+move_uploaded_file($_FILES['upload']['tmp_name'], '/var/www/uploads/' . $_FILES['upload']['name']);

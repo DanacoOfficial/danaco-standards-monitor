@@ -47,6 +47,8 @@ import (
 	_ "github.com/DanacoGroup/danaco-standards-monitor/modules/runtime/orphan-process"
 	_ "github.com/DanacoGroup/danaco-standards-monitor/modules/security/cwe-200-sensitive-exposure"
 	_ "github.com/DanacoGroup/danaco-standards-monitor/modules/security/cwe-22-path-traversal"
+	_ "github.com/DanacoGroup/danaco-standards-monitor/modules/security/cwe-287-weak-authentication"
+	_ "github.com/DanacoGroup/danaco-standards-monitor/modules/security/cwe-434-unrestricted-upload"
 	_ "github.com/DanacoGroup/danaco-standards-monitor/modules/security/cwe-502-deserialization"
 	_ "github.com/DanacoGroup/danaco-standards-monitor/modules/security/cwe-611-xxe"
 	_ "github.com/DanacoGroup/danaco-standards-monitor/modules/security/cwe-78-command-injection"
