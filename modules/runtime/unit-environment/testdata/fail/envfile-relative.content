@@ -1,0 +1,9 @@
+[Unit]
+Description=Bad2
+
+[Service]
+EnvironmentFile=./env
+ExecStart=/usr/local/bin/example
+
+[Install]
+WantedBy=multi-user.target
