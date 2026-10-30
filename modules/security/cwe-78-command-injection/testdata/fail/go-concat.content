@@ -1,0 +1,7 @@
+package main
+
+import "os/exec"
+
+func run(user string) ([]byte, error) {
+	return exec.Command("sh", "-c", "ls "+user).Output()
+}

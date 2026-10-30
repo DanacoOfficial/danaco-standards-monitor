@@ -1,0 +1,7 @@
+package main
+
+import "os/exec"
+
+func run(name, arg string) ([]byte, error) {
+	return exec.Command(name, arg).Output()
+}

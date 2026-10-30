@@ -1,0 +1,4 @@
+import subprocess
+
+def run(user: str) -> None:
+    subprocess.run("ls " + user, shell=True)
