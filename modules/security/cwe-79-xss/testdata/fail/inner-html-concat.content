@@ -1,0 +1,3 @@
+export function render(target: HTMLElement, user: string): void {
+    target.innerHTML = "<h1>" + user + "</h1>";
+}

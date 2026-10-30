@@ -1,0 +1,7 @@
+package main
+
+import "database/sql"
+
+func lookup(db *sql.DB, id int) *sql.Row {
+	return db.QueryRow("SELECT name FROM users WHERE id = ?", id)
+}

@@ -1,0 +1,2 @@
+def lookup(cursor, user: str):
+    cursor.execute(f"SELECT * FROM users WHERE name = '{user}'")

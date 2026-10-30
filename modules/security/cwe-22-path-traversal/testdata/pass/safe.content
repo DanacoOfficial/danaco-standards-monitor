@@ -1,0 +1,9 @@
+package main
+
+import "os"
+
+const root = "/srv/example/data"
+
+func read(name string) ([]byte, error) {
+	return os.ReadFile(root + "/" + name)
+}

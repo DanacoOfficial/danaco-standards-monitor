@@ -1,0 +1,7 @@
+package main
+
+import "database/sql"
+
+func lookup(db *sql.DB, user string) *sql.Row {
+	return db.QueryRow("SELECT * FROM users WHERE name = '" + user + "'")
+}
