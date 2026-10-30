@@ -49,6 +49,7 @@ import (
 	_ "github.com/DanacoGroup/danaco-standards-monitor/modules/runtime/unit-exec-form"
 	_ "github.com/DanacoGroup/danaco-standards-monitor/modules/runtime/unit-hardening-minimum"
 	_ "github.com/DanacoGroup/danaco-standards-monitor/modules/variables/hardcoded-account"
+	_ "github.com/DanacoGroup/danaco-standards-monitor/modules/variables/provider-variable-direct-set"
 	_ "github.com/DanacoGroup/danaco-standards-monitor/modules/variables/hardcoded-domain"
 	_ "github.com/DanacoGroup/danaco-standards-monitor/modules/variables/hardcoded-endpoint"
 	_ "github.com/DanacoGroup/danaco-standards-monitor/modules/variables/hardcoded-group"

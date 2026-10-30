@@ -1,0 +1,1 @@
+{"action": "shell.command", "kind": "command", "command": "export CLAUDE_API_KEY=sk-abc123xyz"}
