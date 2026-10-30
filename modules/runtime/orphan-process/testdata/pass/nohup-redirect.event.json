@@ -1,0 +1,1 @@
+{"action": "shell.command", "kind": "command", "command": "nohup ./server >/var/log/server.log 2>&1 &"}

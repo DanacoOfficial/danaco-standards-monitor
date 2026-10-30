@@ -43,6 +43,7 @@ import (
 	_ "github.com/DanacoGroup/danaco-standards-monitor/modules/permissions/world-writable"
 	_ "github.com/DanacoGroup/danaco-standards-monitor/modules/project/contract-generated-files"
 	_ "github.com/DanacoGroup/danaco-standards-monitor/modules/project/release-immutability"
+	_ "github.com/DanacoGroup/danaco-standards-monitor/modules/runtime/orphan-process"
 	_ "github.com/DanacoGroup/danaco-standards-monitor/modules/runtime/transient-unit"
 	_ "github.com/DanacoGroup/danaco-standards-monitor/modules/runtime/unit-environment"
 	_ "github.com/DanacoGroup/danaco-standards-monitor/modules/runtime/unit-exec-form"
