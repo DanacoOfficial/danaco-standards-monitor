@@ -1,0 +1,4 @@
+from defusedxml.ElementTree import parse
+
+def read(path: str):
+    return parse(path).getroot()

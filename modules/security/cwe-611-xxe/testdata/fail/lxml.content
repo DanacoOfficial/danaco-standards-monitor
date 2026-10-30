@@ -1,0 +1,4 @@
+import lxml.etree
+
+def read(path: str):
+    return lxml.etree.parse(path).getroot()

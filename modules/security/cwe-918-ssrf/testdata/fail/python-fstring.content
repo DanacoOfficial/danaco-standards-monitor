@@ -1,0 +1,4 @@
+import requests
+
+def fetch(host: str):
+    return requests.get(f"https://{host}/data")
