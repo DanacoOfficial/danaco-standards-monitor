@@ -1,0 +1,1 @@
+{"action": "file.edit", "kind": "file", "path": "/srv/example/src/foo.go", "content": "zmiana", "previous_content": "stare"}
