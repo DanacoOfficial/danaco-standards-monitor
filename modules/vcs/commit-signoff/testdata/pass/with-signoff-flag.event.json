@@ -1,0 +1,1 @@
+{"action": "git.commit", "kind": "command", "command": "git commit -s -m \"feat(monitor): nowy moduł\""}
