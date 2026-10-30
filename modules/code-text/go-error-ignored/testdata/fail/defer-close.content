@@ -1,0 +1,8 @@
+package main
+
+import "os"
+
+func read() {
+	f, _ := os.Open("/tmp/x")
+	defer f.Close()
+}
