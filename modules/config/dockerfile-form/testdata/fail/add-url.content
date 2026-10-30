@@ -1,0 +1,7 @@
+FROM alpine:3.19
+RUN adduser -D danaco
+ADD https://example.com/app.tar.gz /opt/app.tar.gz
+USER danaco
+COPY ./app /app
+HEALTHCHECK --interval=30s CMD /app/health
+ENTRYPOINT ["/app"]

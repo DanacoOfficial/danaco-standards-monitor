@@ -16,12 +16,14 @@ import (
 )
 
 var (
-	stageSeparator = regexp.MustCompile(`(?mi)^\s*FROM\s+\S+`)
+	stageSeparator = regexp.MustCompile(`(?mi)^\s*FROM\s+(\S+)`)
 	userDirective  = regexp.MustCompile(`(?mi)^\s*USER\s+(\S+)`)
 	healthDirecti  = regexp.MustCompile(`(?mi)^\s*HEALTHCHECK\s+(\S.*)$`)
+	aptUpdateAlone = regexp.MustCompile(`(?mi)^\s*RUN\s+apt-get\s+update\s*$`)
+	addURLLine     = regexp.MustCompile(`(?mi)^\s*ADD\s+https?://\S+`)
+	secretArg      = regexp.MustCompile(`(?mi)^\s*(ARG|ENV)\s+(\S*(?:PASSWORD|TOKEN|SECRET|API_KEY|PRIVATE_KEY)\S*)\s*=\s*([^\s$].*)$`)
 )
 
-// recognizedSuffixes to rozszerzenia Dockerfile uznawane za warianty, które moduł sprawdza.
 var recognizedSuffixes = map[string]bool{
 	"dev":        true,
 	"prod":       true,
@@ -38,9 +40,11 @@ type rule struct{}
 
 func (rule) Meta() module.Meta {
 	return module.Meta{
-		ID:          "config.dockerfile-form",
-		Title:       "Dockerfile ustawia konto nie-root instrukcją USER w ostatnim etapie i deklaruje HEALTHCHECK.",
-		Standard:    "Standard konteneryzacji Danaco: obraz uruchamia proces jako konto nie-root; obraz wystawiający usługi zgłasza stan przez HEALTHCHECK (nie NONE).",
+		ID:    "config.dockerfile-form",
+		Title: "Dockerfile zgodny z Dockerfile reference i CIS Docker Benchmark 4.x.",
+		Standard: "Dockerfile reference (https://docs.docker.com/reference/dockerfile/); " +
+			"CIS Docker Benchmark 1.7.0 sekcja 4 Container Images and Build File " +
+			"(https://www.cisecurity.org/benchmark/docker); OCI Image Format 1.1.0.",
 		Severity:    verdict.Warning,
 		DefaultMode: verdict.Warn,
 		Triggers:    []module.Trigger{{Actions: []event.Action{event.FileWrite, event.FileEdit}}},
@@ -54,19 +58,83 @@ func (rule) Check(ctx *module.Context) []module.Result {
 	text, _ := ctx.Content()
 	finalStage := lastStage(text)
 	var results []module.Result
+
 	if effective := effectiveUser(finalStage); isRootUser(effective) {
 		results = append(results, module.Result{
-			Message: "Dockerfile " + ctx.Event.Object.Path + " uruchamia ostatni etap jako konto root (USER " + effective + ").",
-			Fix:     "Dodaj przed `ENTRYPOINT`/`CMD` ostatniego etapu instrukcję `USER <nazwa>` wskazującą konto nie-root założone wcześniej, np. `USER danaco`.",
+			Message: "Dockerfile " + ctx.Event.Object.Path + " uruchamia ostatni etap jako konto root (USER " + effective + ") — CIS Docker Benchmark 4.1.",
+			Fix:     "Dodaj przed `ENTRYPOINT`/`CMD` ostatniego etapu `USER <nazwa>` wskazującą konto nie-root założone wcześniej.",
 		})
 	}
 	if !hasHealthcheck(finalStage) {
 		results = append(results, module.Result{
-			Message: "Dockerfile " + ctx.Event.Object.Path + " nie zawiera instrukcji `HEALTHCHECK` albo wyłącza ją wartością NONE.",
-			Fix:     "Dodaj `HEALTHCHECK CMD <polecenie>` zgłaszający stan usługi; obraz niezgłaszający stanu nie podlega automatycznemu rozpoznaniu niedostępności.",
+			Message: "Dockerfile " + ctx.Event.Object.Path + " nie zawiera `HEALTHCHECK` albo wyłącza go wartością NONE — CIS Docker Benchmark 4.6.",
+			Fix:     "Dodaj `HEALTHCHECK CMD <polecenie>` zgłaszający stan usługi.",
 		})
 	}
+	if hasAptUpdateAlone(text) {
+		results = append(results, module.Result{
+			Message: "Dockerfile " + ctx.Event.Object.Path + " zawiera samodzielny `RUN apt-get update` — CIS Docker Benchmark 4.7.",
+			Fix:     "Połącz z `apt-get install` w jednej instrukcji RUN: `RUN apt-get update && apt-get install -y <pakiety> && rm -rf /var/lib/apt/lists/*`.",
+		})
+	}
+	for i, line := range strings.Split(text, "\n") {
+		if addURLLine.MatchString(line) {
+			results = append(results, module.Result{
+				Message: "Dockerfile " + ctx.Event.Object.Path + " używa `ADD` z URL — CIS Docker Benchmark 4.9.",
+				Fix:     "Zamiast `ADD <URL>` użyj `RUN curl -fsSL <URL> -o <plik>` z weryfikacją sum albo `COPY` dla plików lokalnych.",
+				Line:    i + 1,
+			})
+		}
+	}
+	for i, line := range strings.Split(text, "\n") {
+		if m := secretArg.FindStringSubmatch(line); m != nil {
+			results = append(results, module.Result{
+				Message: "Dockerfile " + ctx.Event.Object.Path + " zawiera sekret w `" + m[1] + " " + m[2] + "` — CIS Docker Benchmark 4.10.",
+				Fix:     "Nie wpisuj wartości sekretów w `ARG`/`ENV`; użyj Docker BuildKit secret mount, zmiennej środowiska z systemu albo pliku sekretów.",
+				Line:    i + 1,
+			})
+		}
+	}
+	for i, from := range findFromDirectives(text) {
+		if from.tag == "latest" || from.tag == "" {
+			results = append(results, module.Result{
+				Message: "Dockerfile " + ctx.Event.Object.Path + " używa `FROM " + from.raw + "` bez pinowania wersji — Dockerfile reference.",
+				Fix:     "Pinuj wersję obrazu bazowego: `FROM <image>:<tag>` z konkretnym tagiem albo `FROM <image>@sha256:<digest>`.",
+				Line:    from.line + i*0,
+			})
+		}
+	}
 	return results
+}
+
+type fromDirective struct {
+	raw  string
+	tag  string
+	line int
+}
+
+func findFromDirectives(text string) []fromDirective {
+	var out []fromDirective
+	for i, line := range strings.Split(text, "\n") {
+		trimmed := strings.TrimSpace(line)
+		if len(trimmed) < 5 || !strings.EqualFold(trimmed[:5], "FROM ") {
+			continue
+		}
+		fields := strings.Fields(trimmed)
+		if len(fields) < 2 {
+			continue
+		}
+		image := fields[1]
+		tag := ""
+		if atIdx := strings.LastIndex(image, "@"); atIdx >= 0 {
+			continue
+		}
+		if colonIdx := strings.LastIndex(image, ":"); colonIdx >= 0 && !strings.Contains(image[colonIdx:], "/") {
+			tag = image[colonIdx+1:]
+		}
+		out = append(out, fromDirective{raw: image, tag: tag, line: i + 1})
+	}
+	return out
 }
 
 func isDockerfile(filePath string) bool {
@@ -121,6 +189,10 @@ func hasHealthcheck(text string) bool {
 		return true
 	}
 	return false
+}
+
+func hasAptUpdateAlone(text string) bool {
+	return aptUpdateAlone.MatchString(text)
 }
 
 func init() { registry.Register(rule{}) }
