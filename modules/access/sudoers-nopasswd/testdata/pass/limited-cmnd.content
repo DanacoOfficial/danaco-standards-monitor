@@ -1,0 +1,1 @@
+danaco-deploy ALL=(root) /usr/local/bin/danaco-deploy-apply, /usr/local/bin/danaco-deploy-rollback
