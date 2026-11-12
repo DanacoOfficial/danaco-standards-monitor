@@ -1,6 +1,6 @@
 # Człony polskie w nazwach plików, katalogów i identyfikatorów (reguła polish-member walidatorów nazw, waga blokująca).
 # Człon zapisany bez znaków diakrytycznych, małymi literami (porównanie po zwinięciu do ASCII). Kolumna 2 podpowiada człon angielski;
-# nazwę nadaje się według funkcji (rules/glossary.md, rozdz. 10), nie dosłownym tłumaczeniem. Mapa zmian: rules/rename-map.tsv.
+# nazwę nadaje się według funkcji (rules/glossary.md, sekcja „Zasady tworzenia terminów”), nie dosłownym tłumaczeniem. Mapa zmian: rules/rename-map.tsv.
 # member	hint
 adaptery	adapters
 admina	danaco-official
