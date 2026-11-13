@@ -31,9 +31,9 @@
   "groups": ["example-users"],
   "code_cli": {"version": "1.0.0"},
   "network": {"gateway": "127.0.0.1:1", "github_organization": "ExampleOrg"},
-  "rules": {"agent-control.*": "observe"},
+  "rules": {"naming.*": "observe"},
   "exceptions": [
-    {"rule": "naming.technical-name-form", "path_glob": "/srv/example/legacy/**", "reason": "pliki sprzed standardu nazw, porządkowane osobno", "until": "2026-12-31"}
+    {"rule": "naming.filename-ascii", "path_glob": "/srv/example/legacy/**", "reason": "pliki sprzed standardu nazw, porządkowane osobno", "until": "2026-12-31"}
   ],
   "register": {"path": "/srv/example/cache/standards-monitor/violations.jsonl"}
 }

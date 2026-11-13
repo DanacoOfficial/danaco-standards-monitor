@@ -6,27 +6,27 @@
 # term	replacement	scope	note
 most	proxy	text	nazwa metaforyczna (most, most HTTP, most MCP)
 bridge	proxy albo serwer MCP, według funkcji	any	metafora (dosłowne tłumaczenie)
-silnik	Code CLI albo nazwa funkcji (search-service, analysis-service)	any	słownik: indeks zakazanych określeń; plan: zakazane określenia
-engine	Code CLI albo nazwa funkcji (search-service, analysis-service)	name	słownik: indeks zakazanych określeń; plan: zakazane określenia
-wtyczka	plugin	any	słownik: indeks zakazanych określeń; plan: zakazane określenia
-piaskownica	sandbox	any	słownik: indeks zakazanych określeń; plan: zakazane określenia
+silnik	Code CLI albo nazwa funkcji (search-service, analysis-service)	any	słownik: indeks zakazanych określeń; plan 8.6
+engine	Code CLI albo nazwa funkcji (search-service, analysis-service)	name	słownik: indeks zakazanych określeń; plan 8.6
+wtyczka	plugin	any	słownik: indeks zakazanych określeń; plan 8.6
+piaskownica	sandbox	any	słownik: indeks zakazanych określeń; plan 8.6
 straz	guard	any	słownik: indeks zakazanych określeń (program odrzucający)
 straznik	guard, validator albo monitor, według funkcji	any	słownik: indeks zakazanych określeń
-przedsionek	staging	any	słownik: indeks zakazanych określeń; plan: zakazane określenia
-produkcja	production	name	plan: zakazane określenia (w nazwach technicznych)
+przedsionek	staging	any	słownik: indeks zakazanych określeń; plan 8.6
+produkcja	production	name	plan 8.6 (w nazwach technicznych)
 punkt przywracania	rollback	text	słownik: indeks zakazanych określeń
 punkt powrotu	rollback	text	słownik: indeks zakazanych określeń
-atrapa	mock; token zastępczy: placeholder token	any	słownik: indeks zakazanych określeń; plan: zakazane określenia
+atrapa	mock; token zastępczy: placeholder token	any	słownik: indeks zakazanych określeń; plan 8.6
 uprzaz	test runner	any	słownik: indeks zakazanych określeń
 harness	test runner	name	słownik: indeks zakazanych określeń
-nakladka	wrapper (program) albo overlay (plik ustawień)	any	słownik: indeks zakazanych określeń; plan: zakazane określenia
-uruchamiacz	launcher	any	słownik: indeks zakazanych określeń; plan: zakazane określenia
+nakladka	wrapper (program) albo overlay (plik ustawień)	any	słownik: indeks zakazanych określeń; plan 8.6
+uruchamiacz	launcher	any	słownik: indeks zakazanych określeń; plan 8.6
 magazyn wersji	version store	text	słownik: indeks zakazanych określeń
 posrednik	broker albo proxy, według funkcji	any	słownik: indeks zakazanych określeń
 strefa srodowisk	vm-pool	text	słownik: indeks zakazanych określeń
-zone	vm-pool (pula maszyn) albo boundary (granica strefy dostępu)	text	słownik: indeks zakazanych określeń; plan: zakazane określenia; w nazwach dozwolone: kontrola zone-paths (plan: zakazane określenia) i strefa DNS
-perymetr	boundary (kontrola perimeter-paths -> zone-paths)	any	plan: zakazane określenia
-perimeter	boundary (kontrola perimeter-paths -> zone-paths)	name	plan: zakazane określenia
+zone	vm-pool (pula maszyn) albo boundary (granica strefy dostępu)	text	słownik: indeks zakazanych określeń; plan 8.6; w nazwach dozwolone: kontrola zone-paths (plan 8.6) i strefa DNS
+perymetr	boundary (kontrola perimeter-paths -> zone-paths)	any	plan 8.6
+perimeter	boundary (kontrola perimeter-paths -> zone-paths)	name	plan 8.6
 pracownia graficzna	studio projektowe (design-studio)	text	słownik: indeks zakazanych określeń
 piaskownica projektowa	studio projektowe (design-studio)	text	słownik: indeks zakazanych określeń
 dzial	category	name	słownik: indeks zakazanych określeń (katalog programów)
@@ -42,18 +42,18 @@ czysc	cleanup	name	słownik: indeks zakazanych określeń (w nazwach technicznyc
 porzadek	directory-check	name	słownik: indeks zakazanych określeń (w nazwach technicznych)
 lustro	mirror	any	słownik: indeks zakazanych określeń (repozytorium zdalne)
 watchdog	monitor	any	słownik: indeks zakazanych określeń
-wlasciciel	brak terminu; w zdaniach o prawach POSIX: konto i grupa pliku	any	plan: zakazane określenia; zakaz konstruktu przypisania do osoby
-owner	brak terminu; w zdaniach o prawach POSIX: konto i grupa pliku	any	plan: zakazane określenia; zakaz konstruktu przypisania do osoby
-punkt koncowy	bez określenia (zakaz wzmianki o połączeniu wychodzącym w tekstach dla modelu)	text	plan: zakazane określenia
-instrukcja systemowa	konfiguracja systemowa	text	plan: zakazane określenia
-instrukcje systemowe	konfiguracja systemowa	text	plan: zakazane określenia
-instrukcja	system-prompt (konfiguracja systemowa)	name	plan: zakazane określenia (w nazwach technicznych)
-miejsce code cli	profil (profile)	text	słownik: sekcja Code CLI, profile i sesje; plan: zakazane określenia
-miejsce	profile	name	słownik: sekcja Code CLI, profile i sesje; plan: zakazane określenia (w nazwach technicznych)
-wstrzyknięcie zmiennych	konfiguracja zmiennych	text	plan: zakazane określenia
-wstrzykniecie zmiennych	konfiguracja zmiennych	text	plan: zakazane określenia
-gaszenie zmiennych	konfiguracja zmiennych	text	plan: zakazane określenia
-podmiana zmiennych	konfiguracja zmiennych	text	plan: zakazane określenia
+wlasciciel	brak terminu; w zdaniach o prawach POSIX: konto i grupa pliku	any	plan 8.6; zakaz konstruktu przypisania do osoby
+owner	brak terminu; w zdaniach o prawach POSIX: konto i grupa pliku	any	plan 8.6; zakaz konstruktu przypisania do osoby
+punkt koncowy	bez określenia (zakaz wzmianki o połączeniu wychodzącym w tekstach dla modelu)	text	plan 8.6
+instrukcja systemowa	konfiguracja systemowa	text	plan 8.6
+instrukcje systemowe	konfiguracja systemowa	text	plan 8.6
+instrukcja	system-prompt (konfiguracja systemowa)	name	plan 8.6 (w nazwach technicznych)
+miejsce code cli	profil (profile)	text	słownik: sekcja Code CLI, profile i sesje; plan 8.6
+miejsce	profile	name	słownik: sekcja Code CLI, profile i sesje; plan 8.6 (w nazwach technicznych)
+wstrzyknięcie zmiennych	konfiguracja zmiennych	text	plan 8.6
+wstrzykniecie zmiennych	konfiguracja zmiennych	text	plan 8.6
+gaszenie zmiennych	konfiguracja zmiennych	text	plan 8.6
+podmiana zmiennych	konfiguracja zmiennych	text	plan 8.6
 pomocnik	danaco-password (program hasła), usługa hasła (usługa danaco-password-socket), podagent (agent uruchomiony przez agenta głównego), program (inny program)	any	decyzja Danaco Official 2026-10-26 (wszystkie odmiany)
 pomocnicy	podagenci (inaczej: programy)	any	decyzja Danaco Official 2026-10-26 (liczba mnoga rzeczownika pomocnik)
 przekaznik	session_relay (moduł), relay sesji, relay z doprecyzowaniem (relay zdarzeń, relay sieci)	any	decyzja Danaco Official 2026-10-26 (wszystkie odmiany)

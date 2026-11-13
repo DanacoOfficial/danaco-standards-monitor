@@ -18,7 +18,7 @@ danaco-standards-monitor check --event <plik|-> [--manifest <ścieżka>] [--enfo
 
 | Zmienna | Wartości | Kto ustawia | Znaczenie |
 |---|---|---|---|
-| `DANACO_STANDARDS_MONITOR_MANIFEST` | ścieżka bezwzględna | konfiguracja serwera | manifest serwera; bez wartości domyślnej po żadnej stronie |
+| `DANACO_STANDARDS_MONITOR_MANIFEST` | ścieżka bezwzględna | konfiguracja serwera (praca 4) | manifest serwera; bez wartości domyślnej po żadnej stronie |
 | `DANACO_STANDARDS_MONITOR_MODE` | `off`, `observe`, `enforce` | Danaco Official, poza zasięgiem zapisu agentów | `off`: hook nie wywołuje programu; `observe`: werdykt tylko zapisywany, czynność przepuszczona; `enforce`: werdykt obowiązuje |
 
 Wyłącznik `off` istnieje, ponieważ uszkodzony plik monitora w trybie `enforce` zablokowałby wszystkie narzędzia we
@@ -68,12 +68,12 @@ Odwzorowanie narzędzi Code CLI (po stronie hooka):
   "decision": "block",
   "findings": [
     {
-      "rule": "layout.copy-beside-original",
+      "rule": "naming.filename-ascii",
       "severity": "error",
       "effect": "block",
-      "message": "Plik raport.md.bak jest kopią obok oryginału; kopie i pliki .bak są niedozwolone.",
-      "fix": "Usuń kopię; historia zmian jest w git.",
-      "location": {"path": "/…/raport.md.bak", "line": 0}
+      "message": "Plik raport końcowy.md ma nazwę spoza zestawu znaków przenośnych nazw plików POSIX.",
+      "fix": "Zmień nazwę pliku na zapis ASCII, np. raport-koncowy.md.",
+      "location": {"path": "/…/raport końcowy.md", "line": 0}
     }
   ],
   "modules_run": 14,
@@ -109,5 +109,5 @@ Hook przerywa wywołanie po 2 s (traktowane jak kod 3). Cel programu: poniżej 5
 | Strona | Odpowiada za |
 |---|---|
 | Program | klasyfikację czynności, wybór modułów, werdykt, polskie komunikaty z identyfikatorem reguły, zapis werdyktów w rejestrze naruszeń wskazanym w manifeście (także w trybie `observe`) |
-| Hook | odwzorowanie zdarzeń Code CLI, format odpowiedzi Code CLI, katalog komunikatów, rejestrację, limit czasu, dziennik awarii wywołania |
-| Konfiguracja serwera | manifesty obu serwerów i zmienne `DANACO_STANDARDS_MONITOR_*` |
+| Hook (praca 2) | odwzorowanie zdarzeń Code CLI, format odpowiedzi Code CLI, katalog komunikatów, rejestrację, limit czasu, dziennik awarii wywołania |
+| Konfiguracja serwera (praca 4) | manifesty obu serwerów i zmienne `DANACO_STANDARDS_MONITOR_*` |

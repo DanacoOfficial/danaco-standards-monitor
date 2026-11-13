@@ -51,15 +51,10 @@
     "github_organization": "DanacoGroup"
   },
   "rules": {
-    "agent-control.relative-path-in-reply": "observe",
-    "code-text.comment-length": "observe",
-    "code-text.comment-share": "observe",
-    "language.forbidden-terms-text": "observe",
-    "layout.copy-beside-original": "observe",
-    "layout.one-off-script": "observe",
-    "layout.self-made-backup": "observe",
-    "naming.forbidden-terms-name": "observe",
-    "naming.technical-name-form": "observe",
+    "code-text.commented-code": "observe",
+    "code-text.file-length": "observe",
+    "docs.glossary-consistency": "observe",
+    "naming.filename-ascii": "observe",
     "variables.hardcoded-server-path": "observe"
   },
   "exceptions": [],

@@ -8,7 +8,7 @@ moduł leżą w katalogu tego modułu.
 | Plik | Rola | Pochodzenie | Moduły |
 |---|---|---|---|
 | `data.go` | odczyt danych | — | — |
-| `forbidden-terms.tsv` | określenia zakazane: fraza bez diakrytyków, termin obowiązujący, zasięg (`name`, `text`, `any`), uwaga | `DanacoGroup/danaco-config`, `danaco-server-config/rules/forbidden-terms.tsv`, commit `593b78c0` (26.10.2026), przejęte 29.10.2026 | `language.forbidden-terms-text`, `naming.forbidden-terms-name` |
+| `forbidden-terms.tsv` | określenia zakazane: fraza bez diakrytyków, termin obowiązujący, zasięg (`name`, `text`, `any`), uwaga | `DanacoGroup/danaco-config`, `danaco-server-config/rules/forbidden-terms.tsv`, commit `593b78c0` (26.10.2026), przejęte 29.10.2026 | — (moduły `language.forbidden-terms-text` i `naming.forbidden-terms-name` skasowano w 4a7706e; żaden moduł nie czyta pliku) |
 
 ## Sprzątanie
 Zmiana danych idzie przez commit w tym repozytorium; po przejęciu reguł przez monitor źródłem prawdy jest ten katalog.
