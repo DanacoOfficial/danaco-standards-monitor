@@ -30,13 +30,11 @@
     {"name": "danaco-too-agent", "role": "agent"},
     {"name": "danaco-nexus-ziko-agent", "role": "agent"},
     {"name": "danaco-api-gateway", "role": "service"},
-    {"name": "danaco-password-remote", "role": "service"},
-    {"name": "danaco-caddy", "role": "service"},
-    {"name": "danaco-vm-broker", "role": "service"}
+    {"name": "caddy", "role": "service"},
+    {"name": "danaco-vm-api", "role": "service"}
   ],
   "groups": [
     "danaco-official",
-    "danaco-server-users-access",
     "danaco-auth-users-access",
     "danaco-agents-users-access",
     "danaco-publish-users-access",
@@ -44,8 +42,7 @@
     "danaco-code-cli-users-access",
     "danaco-nexus",
     "danaco-nexus-ziko",
-    "danaco-too",
-    "danaco-skrzynka"
+    "danaco-too"
   ],
   "code_cli": {"version": "2.1.312"},
   "network": {
