@@ -9,7 +9,7 @@ serwera, pochodzi z manifestu serwera. Program zastępuje dotychczasowe skrypty 
 
 ## Kto korzysta
 Hooki Code CLI (praca 2, prefiks `dcc_`), kontrola git, brama API, kontrola wydań, przebiegi cykliczne na serwerach
-danaco-nexus i danaco-server; Danaco Official (rejestr naruszeń, decyzje o trybach reguł).
+danaco-nexus i danaco-kvm-gra2; Danaco Official (rejestr naruszeń, decyzje o trybach reguł).
 
 ## Budowa i testy
 ```

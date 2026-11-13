@@ -30,7 +30,7 @@ wszystkich sesjach, w tym w sesji, która ma go naprawić.
 {
   "schema": "dsm.event/1",
   "action": "file.edit",
-  "actor": {"account": "danaco-agent", "role": "agent", "session": "a1aad1ea-…"},
+  "actor": {"account": "danaco-official", "role": "official", "session": "a1aad1ea-…"},
   "object": {
     "kind": "file",
     "path": "/bezwzględna/ścieżka/plik.py",

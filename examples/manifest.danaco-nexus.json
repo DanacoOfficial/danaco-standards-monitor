@@ -3,8 +3,8 @@
   "server": {
     "name": "danaco-nexus",
     "root": "/danaco-nexus",
-    "peers": ["danaco-server"],
-    "peer_roots": ["/danaco-server"],
+    "peers": ["danaco-kvm-gra2"],
+    "peer_roots": [],
     "provides_programs": true
   },
   "paths": {
@@ -25,7 +25,6 @@
   },
   "accounts": [
     {"name": "danaco-official", "role": "official"},
-    {"name": "danaco-agent", "role": "agent"},
     {"name": "danaco-nexus-agent", "role": "agent"},
     {"name": "danaco-diagnostic-agent", "role": "agent"},
     {"name": "danaco-too-agent", "role": "agent"},
