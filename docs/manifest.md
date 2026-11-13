@@ -3,7 +3,7 @@
 ## 1. Rola
 
 Manifest opisuje wszystko, co w pracy programu zależy od serwera. Program nie zawiera żadnej z tych wartości.
-Manifest każdego serwera jest wersjonowany w repozytorium `danaco-config`, w części serwerowej (prowadzi go praca 4).
+Manifest każdego serwera jest wersjonowany w repozytorium `danaco-config`, w części serwerowej (prowadzi go konfiguracja serwera).
 W tym repozytorium są wyłącznie schemat (`internal/manifest/schema.json`, osadzony w pliku wykonywalnym) i przykład
 z wartościami zastępczymi (`examples/manifest.example.json`).
 

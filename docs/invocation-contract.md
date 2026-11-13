@@ -1,6 +1,6 @@
 # danaco-standards-monitor — kontrakt wywołania
 
-Uzgodniony 29.10.2026 między pracą 3 (monitor) a pracą 2 (hooki `dcc_`). Wersja schematów: `dsm.event/1`, `dsm.verdict/1`.
+Uzgodniony 29.10.2026 między monitorem a hookami `dcc_`. Wersja schematów: `dsm.event/1`, `dsm.verdict/1`.
 
 ## 1. Polecenie
 
@@ -18,7 +18,7 @@ danaco-standards-monitor check --event <plik|-> [--manifest <ścieżka>] [--enfo
 
 | Zmienna | Wartości | Kto ustawia | Znaczenie |
 |---|---|---|---|
-| `DANACO_STANDARDS_MONITOR_MANIFEST` | ścieżka bezwzględna | konfiguracja serwera (praca 4) | manifest serwera; bez wartości domyślnej po żadnej stronie |
+| `DANACO_STANDARDS_MONITOR_MANIFEST` | ścieżka bezwzględna | konfiguracja serwera | manifest serwera; bez wartości domyślnej po żadnej stronie |
 | `DANACO_STANDARDS_MONITOR_MODE` | `off`, `observe`, `enforce` | Danaco Official, poza zasięgiem zapisu agentów | `off`: hook nie wywołuje programu; `observe`: werdykt tylko zapisywany, czynność przepuszczona; `enforce`: werdykt obowiązuje |
 
 Wyłącznik `off` istnieje, ponieważ uszkodzony plik monitora w trybie `enforce` zablokowałby wszystkie narzędzia we
@@ -109,5 +109,5 @@ Hook przerywa wywołanie po 2 s (traktowane jak kod 3). Cel programu: poniżej 5
 | Strona | Odpowiada za |
 |---|---|
 | Program | klasyfikację czynności, wybór modułów, werdykt, polskie komunikaty z identyfikatorem reguły, zapis werdyktów w rejestrze naruszeń wskazanym w manifeście (także w trybie `observe`) |
-| Hook (praca 2) | odwzorowanie zdarzeń Code CLI, format odpowiedzi Code CLI, katalog komunikatów, rejestrację, limit czasu, dziennik awarii wywołania |
-| Konfiguracja serwera (praca 4) | manifesty obu serwerów i zmienne `DANACO_STANDARDS_MONITOR_*` |
+| Hook | odwzorowanie zdarzeń Code CLI, format odpowiedzi Code CLI, katalog komunikatów, rejestrację, limit czasu, dziennik awarii wywołania |
+| Konfiguracja serwera | manifesty obu serwerów i zmienne `DANACO_STANDARDS_MONITOR_*` |

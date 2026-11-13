@@ -8,7 +8,7 @@ czynności i obiektu i zwraca werdykt: przepuść, ostrzeż albo zablokuj, z pol
 serwera, pochodzi z manifestu serwera. Program zastępuje dotychczasowe skrypty kontrolne, walidatory i kontrole dryfu.
 
 ## Kto korzysta
-Hooki Code CLI (praca 2, prefiks `dcc_`), kontrola git, brama API, kontrola wydań, przebiegi cykliczne na serwerach
+Hooki Code CLI (prefiks `dcc_`), kontrola git, brama API, kontrola wydań, przebiegi cykliczne na serwerach
 danaco-nexus i danaco-server; Danaco Official (rejestr naruszeń, decyzje o trybach reguł).
 
 ## Budowa i testy
