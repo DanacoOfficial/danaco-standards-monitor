@@ -5,6 +5,8 @@
 </picture>
 </p>
 
+> **About.** Danaco Standards Monitor: one program checking standards, quality and compliance of Danaco agents and servers. Part of [Danaco Official](https://github.com/DanacoOfficial), owned by Danaco Holding Group sp. z o.o. The documentation below is written in Polish.
+
 # danaco-standards-monitor — program kontroli standardów Danaco
 
 ## Cel
