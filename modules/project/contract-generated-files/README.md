@@ -1,3 +1,6 @@
+<!-- Copyright (c) 2026 Danaco Official | Danaco Holding Group Sp. z o.o. All rights reserved. -->
+<!-- Use is subject to license terms: see the LICENSE file or https://www.danaco-group.pl -->
+<!-- https://github.com/DanacoOfficial | support@danaco-group.pl -->
 # project.contract-generated-files
 
 Blokuje ręczną edycję i kasowanie plików z nagłówkiem „DO NOT EDIT”. Standard Danaco: kontrakt klient↔rdzeń (`shared/contract.json` → `shared/contract.go`, `client/src/contract.ts`) odnawia wyłącznie generator; dotknięcie pliku ręcznie rozstraja warstwy.
