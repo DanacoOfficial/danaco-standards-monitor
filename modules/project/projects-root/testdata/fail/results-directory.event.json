@@ -1,0 +1,13 @@
+{
+  "action": "scan.path",
+  "kind": "path",
+  "manifest": true,
+  "root": "",
+  "files": {
+    "README.md": "x",
+    "results/out.txt": "x"
+  },
+  "dirs": [
+    ""
+  ]
+}

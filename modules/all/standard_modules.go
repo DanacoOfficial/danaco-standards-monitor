@@ -8,6 +8,7 @@ import (
 	_ "github.com/DanacoGroup/danaco-standards-monitor/modules/lifecycle/stale-temporary-files"
 	_ "github.com/DanacoGroup/danaco-standards-monitor/modules/project/environment-pointers"
 	_ "github.com/DanacoGroup/danaco-standards-monitor/modules/project/layer1-copy"
+	_ "github.com/DanacoGroup/danaco-standards-monitor/modules/project/projects-root"
 	_ "github.com/DanacoGroup/danaco-standards-monitor/modules/project/release-layout"
 	_ "github.com/DanacoGroup/danaco-standards-monitor/modules/project/release-retention"
 	_ "github.com/DanacoGroup/danaco-standards-monitor/modules/project/repository-state"
