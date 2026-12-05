@@ -1,0 +1,14 @@
+{
+  "action": "scan.path",
+  "kind": "path",
+  "manifest": true,
+  "root": "",
+  "files": {
+    "README.md": "x",
+    "demo/repository/.git/HEAD": "x",
+    "other/repositories/a/.git/HEAD": "x"
+  },
+  "dirs": [
+    ""
+  ]
+}
