@@ -71,6 +71,14 @@ type Register struct {
 	Path string `json:"path"`
 }
 
+// ProjectStandard holds the server values of the project standard modules; absent fields mean the module default.
+type ProjectStandard struct {
+	// Layer1Reference is the directory with the reference copy of tools/standard (layer 1 checks of repositories).
+	Layer1Reference string `json:"layer1_reference,omitempty"`
+	// TemporaryMaxAgeHours is the age above which an unused file in a temporary zone is reported.
+	TemporaryMaxAgeHours int `json:"temporary_max_age_hours,omitempty"`
+}
+
 type Manifest struct {
 	Schema     string                    `json:"schema"`
 	Server     Server                    `json:"server"`
@@ -83,6 +91,8 @@ type Manifest struct {
 	Rules      map[string]verdict.Effect `json:"rules"`
 	Exceptions []Exception               `json:"exceptions"`
 	Register   Register                  `json:"register"`
+	// ProjectStandard is optional.
+	ProjectStandard ProjectStandard `json:"project_standard"`
 }
 
 // Load reads and validates a manifest file.
@@ -142,6 +152,12 @@ func (m *Manifest) Validate() error {
 	}
 	if m.Paths.Programs != "" && !filepath.IsAbs(m.Paths.Programs) {
 		return fmt.Errorf("manifest: pole paths.programs musi być ścieżką bezwzględną")
+	}
+	if m.ProjectStandard.Layer1Reference != "" && !filepath.IsAbs(m.ProjectStandard.Layer1Reference) {
+		return fmt.Errorf("manifest: pole project_standard.layer1_reference musi być ścieżką bezwzględną")
+	}
+	if m.ProjectStandard.TemporaryMaxAgeHours < 0 {
+		return fmt.Errorf("manifest: pole project_standard.temporary_max_age_hours nie może być ujemne")
 	}
 	if m.Register.Path != "" && !filepath.IsAbs(m.Register.Path) {
 		return fmt.Errorf("manifest: pole register.path musi być ścieżką bezwzględną")

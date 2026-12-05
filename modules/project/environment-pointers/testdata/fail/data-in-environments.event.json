@@ -1,0 +1,12 @@
+{
+  "action": "scan.path",
+  "kind": "path",
+  "manifest": true,
+  "root": "demo",
+  "files": {
+    "demo/environments/production/server/data/db": "x"
+  },
+  "dirs": [
+    "demo"
+  ]
+}

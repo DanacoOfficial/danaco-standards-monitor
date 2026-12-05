@@ -1,0 +1,22 @@
+{
+  "action": "scan.remote",
+  "kind": "path",
+  "manifest": true,
+  "root": "demo",
+  "dirs": [
+    "demo/repository",
+    "demo"
+  ],
+  "probe": {
+    "git": {
+      "remote get-url origin": "git@github.com:Example/demo.git\n"
+    },
+    "github": {
+      "repos/Example/demo/rules/branches/main": [
+        {
+          "type": "pull_request"
+        }
+      ]
+    }
+  }
+}

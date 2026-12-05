@@ -1,0 +1,13 @@
+{
+  "action": "scan.path",
+  "kind": "path",
+  "manifest": true,
+  "root": "demo",
+  "files": {
+    "demo/releases/server/20261201-101010-abcdef1/.release/commit": "abcdef1",
+    "demo/releases/server/20261201-101010-abcdef1/app": "x"
+  },
+  "dirs": [
+    "demo"
+  ]
+}

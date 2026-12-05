@@ -1,0 +1,22 @@
+{
+  "action": "scan.remote",
+  "kind": "path",
+  "manifest": true,
+  "root": "demo",
+  "dirs": [
+    "demo/repository",
+    "demo"
+  ],
+  "probe": {
+    "git": {
+      "remote get-url origin": "git@github.com:Example/demo.git\n"
+    },
+    "github": {
+      "repos/Example/demo/dependabot/alerts?state=open&per_page=100": [
+        {
+          "number": 1
+        }
+      ]
+    }
+  }
+}

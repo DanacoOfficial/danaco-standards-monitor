@@ -1,0 +1,12 @@
+{
+  "action": "scan.path",
+  "kind": "path",
+  "manifest": true,
+  "root": "demo",
+  "files": {
+    "demo/releases/server/latest/.release/commit": "x"
+  },
+  "dirs": [
+    "demo"
+  ]
+}

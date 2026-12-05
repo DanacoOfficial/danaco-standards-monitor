@@ -33,12 +33,13 @@ const (
 	PackageInstall Action = "package.install"
 	UnitChange     Action = "unit.change"
 	ScanPath       Action = "scan.path"
+	ScanRemote     Action = "scan.remote"
 )
 
 // Actions lists every supported action in a stable order.
 var Actions = []Action{
 	FileWrite, FileEdit, FileDelete, ShellCommand, GitCommit, GitPush,
-	MessageReply, PromptSubmit, ConfigChange, PackageInstall, UnitChange, ScanPath,
+	MessageReply, PromptSubmit, ConfigChange, PackageInstall, UnitChange, ScanPath, ScanRemote,
 }
 
 // Kind identifies the type of the checked object.

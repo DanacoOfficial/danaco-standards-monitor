@@ -1,0 +1,16 @@
+{
+  "action": "scan.path",
+  "kind": "path",
+  "manifest": true,
+  "root": "demo",
+  "files": {
+    "demo/README.md": "x",
+    "demo/repository/.git/HEAD": "ref",
+    "demo/danaco-official/note.md": "x"
+  },
+  "dirs": [
+    "demo/worktrees",
+    "demo/releases",
+    "demo"
+  ]
+}

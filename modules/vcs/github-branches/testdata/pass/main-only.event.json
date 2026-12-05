@@ -1,0 +1,25 @@
+{
+  "action": "scan.remote",
+  "kind": "path",
+  "manifest": true,
+  "root": "demo",
+  "dirs": [
+    "demo/repository",
+    "demo"
+  ],
+  "probe": {
+    "git": {
+      "remote get-url origin": "git@github.com:Example/demo.git\n"
+    },
+    "github": {
+      "repos/Example/demo/branches?per_page=100": [
+        {
+          "name": "main"
+        },
+        {
+          "name": "fix/x"
+        }
+      ]
+    }
+  }
+}

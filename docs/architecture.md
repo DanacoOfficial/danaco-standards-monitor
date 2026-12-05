@@ -32,6 +32,7 @@ reguł, a nie kodu programu.
 | Składnik | Pakiet | Odpowiedzialność |
 |---|---|---|
 | Wiersz poleceń | `cmd/danaco-standards-monitor` | polecenia `check`, `scan`, `modules`, `manifest validate`, `version`; kody wyjścia |
+| Źródło danych | `internal/probe` | git, GitHub i procesy dla modułów skanowania; moduł nie uruchamia programów sam |
 | Zdarzenie | `internal/event` | model zdarzenia `dsm.event/1`, odczyt i walidacja wejścia |
 | Klasyfikacja | `internal/classify` | rozpoznanie rodzajów obiektu: typ pliku z rozszerzenia i nazwy, rola pliku, język treści, czynność |
 | Rejestr | `internal/registry` | rejestracja modułów, indeks wyzwalaczy, wybór modułów dla zdarzenia |
@@ -85,6 +86,15 @@ Kody grup wynikają z inwentaryzacji z 29.10.2026 (19 grup, szacunek 1230–1910
 | `settings` | ustawienia Code CLI |
 | `catalog-nexus` | katalog programów, skille, maszyny wirtualne |
 | `quality` | jakość pracy: pliki niezamówione, pozorne działanie, dowody |
+
+## 5a. Skanowanie serwera
+
+Polecenie `scan <project|temporary|remote> <ścieżka> --manifest <ścieżka>` buduje zdarzenie `scan.path` (project, temporary) albo
+`scan.remote` (remote) dla katalogu i ocenia je ze źródłem danych `probe.System` (git, `gh api`, `/proc`). Moduły skanowania mają w metadanych
+`NeedsProbe`; w poleceniu `check` bez źródła danych są pomijane z jawnym statusem. Moduły grupy `project` kontrolują katalog projektu
+(`<projects>/<projekt>`: korzeń, repozytorium, drzewa robocze, gałęzie, wydania, wskaźniki, retencja, kopia warstwy 1 repozytorium),
+grupy `lifecycle` katalog tmp konta (`<temporary>/<konto>/tmp`), grupy `vcs` repozytorium na GitHub (`scan.remote`: gałęzie, zasady main,
+właściwości, alerty Dependabot, przebiegi main). Wynik `scan` w postaci `--format text` ma jedno ustalenie w wierszu.
 
 ## 6. Punkty wywołania
 

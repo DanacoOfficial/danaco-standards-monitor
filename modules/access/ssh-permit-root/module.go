@@ -16,10 +16,10 @@ import (
 )
 
 var (
-	permitRootYes      = regexp.MustCompile(`(?i)^\s*PermitRootLogin\s+(yes|without-password)\b`)
-	passwordAuthYes    = regexp.MustCompile(`(?i)^\s*PasswordAuthentication\s+yes\b`)
-	emptyPasswordsYes  = regexp.MustCompile(`(?i)^\s*PermitEmptyPasswords\s+yes\b`)
-	protocolOne        = regexp.MustCompile(`(?i)^\s*Protocol\s+1\b`)
+	permitRootYes     = regexp.MustCompile(`(?i)^\s*PermitRootLogin\s+(yes|without-password)\b`)
+	passwordAuthYes   = regexp.MustCompile(`(?i)^\s*PasswordAuthentication\s+yes\b`)
+	emptyPasswordsYes = regexp.MustCompile(`(?i)^\s*PermitEmptyPasswords\s+yes\b`)
+	protocolOne       = regexp.MustCompile(`(?i)^\s*Protocol\s+1\b`)
 )
 
 type rule struct{}

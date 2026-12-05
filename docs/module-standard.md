@@ -16,7 +16,7 @@ Każdy moduł jest osobnym pakietem Go w katalogu `modules/<grupa>/<moduł>/`:
 | `README.md` | reguła, uzasadnienie, źródło w standardzie, przykłady, tryb domyślny |
 | `data/` | dane reguły (wykazy, wzorce), jeżeli moduł ich używa |
 
-Przykład w `testdata/` to plik obiektu; opcjonalny plik `<nazwa>.event.json` obok podaje czynność i ścieżkę, pod
+Przykład modułu skanowania opisuje w pliku `<nazwa>.event.json` drzewo katalogów (pola `files`, `dirs`, `links`, `age_hours`, `root`) i dane próbne źródła danych (pole `probe`: `git`, `github`, `open`, `now`; `{{ROOT}}` oznacza katalog obiektu). Przykład w `testdata/` to plik obiektu; opcjonalny plik `<nazwa>.event.json` obok podaje czynność i ścieżkę, pod
 którą obiekt ma być oceniany (np. ścieżka ze słowem `.bak`).
 
 ## 2. Metadane
@@ -35,7 +35,7 @@ którą obiekt ma być oceniany (np. ścieżka ze słowem `.bak`).
 
 - Moduł sprawdza jedną regułę. Dwie różne reguły to dwa moduły.
 - Moduł nie zawiera wartości zależnych od serwera; pobiera je z kontekstu (manifest).
-- Moduł nie uruchamia programów zewnętrznych i nie korzysta z sieci.
+- Moduł nie uruchamia programów zewnętrznych i nie korzysta z sieci; dane z git, GitHub i procesów pobiera przez `ctx.Probe` (`NeedsProbe: true`), a pliki czyta bezpośrednio.
 - Moduł nie zmienia obiektu ani systemu; tylko czyta.
 - Komunikat ustalenia jest po polsku, zaczyna się od obiektu, opisuje naruszenie i ma osobne pole z poprawką.
 - Czas działania modułu dla jednego obiektu poniżej 5 ms przy treści do 2 MB.

@@ -1,0 +1,6 @@
+{
+  "action": "file.write",
+  "kind": "file",
+  "manifest": true,
+  "path": "/srv/example/users/a/b/sessions/c/d/work/n.md"
+}

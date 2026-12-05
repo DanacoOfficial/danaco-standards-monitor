@@ -1,0 +1,26 @@
+{
+  "action": "scan.remote",
+  "kind": "path",
+  "manifest": true,
+  "root": "demo",
+  "dirs": [
+    "demo/repository",
+    "demo"
+  ],
+  "probe": {
+    "git": {
+      "remote get-url origin": "git@github.com:Example/demo.git\n"
+    },
+    "github": {
+      "repos/Example/demo/actions/runs?branch=main&status=completed&per_page=5": {
+        "total_count": 1,
+        "workflow_runs": [
+          {
+            "name": "CI",
+            "conclusion": "success"
+          }
+        ]
+      }
+    }
+  }
+}

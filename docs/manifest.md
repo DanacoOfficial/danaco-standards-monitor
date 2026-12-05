@@ -32,6 +32,8 @@ polem albo ze ścieżką względną.
 | `rules` | nadpisania trybu reguł: klucz to identyfikator reguły albo `<grupa>.*`, wartość `off`, `observe`, `warn`, `block` |
 | `exceptions` | wyjątki: reguła, wzorzec ścieżki, uzasadnienie, data końca obowiązywania |
 | `register.path` | plik rejestru naruszeń (JSON Lines), do którego program dopisuje werdykty |
+| `project_standard.layer1_reference` | katalog z kopią wzorcową `tools/standard` (kontrola `project.layer1-copy`); pole opcjonalne |
+| `project_standard.temporary_max_age_hours` | wiek, po którym nieużywany wpis katalogu tmp konta jest zgłaszany (domyślnie 24); pole opcjonalne |
 
 ## 3. Tryb ogólny
 

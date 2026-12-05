@@ -12,6 +12,7 @@ import (
 	"github.com/DanacoGroup/danaco-standards-monitor/internal/event"
 	"github.com/DanacoGroup/danaco-standards-monitor/internal/manifest"
 	"github.com/DanacoGroup/danaco-standards-monitor/internal/module"
+	"github.com/DanacoGroup/danaco-standards-monitor/internal/probe"
 	"github.com/DanacoGroup/danaco-standards-monitor/internal/registry"
 	"github.com/DanacoGroup/danaco-standards-monitor/internal/verdict"
 )
@@ -19,6 +20,8 @@ import (
 type Options struct {
 	Enforce bool
 	Now     time.Time
+	// Probe supplies git, GitHub and process data to modules that need it.
+	Probe probe.Probe
 }
 
 // ManifestRule identifies findings about the manifest itself.
@@ -47,10 +50,15 @@ func Run(ev *event.Event, man *manifest.Manifest, manifestErr error, opts Option
 	}
 	info := classify.Of(ev)
 	ctx := module.NewContext(ev, info, man)
+	ctx.Probe = opts.Probe
 	for _, m := range registry.Select(info) {
 		meta := m.Meta()
 		if meta.NeedsManifest && man == nil {
 			out.Skipped = append(out.Skipped, verdict.Skipped{Rule: meta.ID, Reason: "moduł wymaga manifestu serwera"})
+			continue
+		}
+		if meta.NeedsProbe && opts.Probe == nil {
+			out.Skipped = append(out.Skipped, verdict.Skipped{Rule: meta.ID, Reason: "moduł wymaga źródła danych (git, GitHub, procesy); użyj polecenia scan"})
 			continue
 		}
 		effect := meta.DefaultMode

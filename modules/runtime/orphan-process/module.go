@@ -15,10 +15,10 @@ import (
 )
 
 var (
-	backgroundAmp    = regexp.MustCompile(`(?m)[^&]&\s*(?:$|[^&])`)
-	nohupInvocation  = regexp.MustCompile(`\bnohup\s+[^\n]+`)
-	redirectPresent  = regexp.MustCompile(`(?:>\s*\S|&>\s*\S|2>&1|>>\s*\S)`)
-	waitPresent      = regexp.MustCompile(`\bwait\b|\bdisown\b`)
+	backgroundAmp   = regexp.MustCompile(`(?m)[^&]&\s*(?:$|[^&])`)
+	nohupInvocation = regexp.MustCompile(`\bnohup\s+[^\n]+`)
+	redirectPresent = regexp.MustCompile(`(?:>\s*\S|&>\s*\S|2>&1|>>\s*\S)`)
+	waitPresent     = regexp.MustCompile(`\bwait\b|\bdisown\b`)
 )
 
 type rule struct{}

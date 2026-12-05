@@ -1,0 +1,12 @@
+{
+  "action": "scan.path",
+  "kind": "path",
+  "manifest": true,
+  "root": "account/tmp",
+  "files": {
+    "account/tmp/new.txt": "x"
+  },
+  "dirs": [
+    "account/tmp"
+  ]
+}

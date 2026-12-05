@@ -15,10 +15,10 @@ import (
 )
 
 var (
-	chmodCall       = regexp.MustCompile(`\bchmod(?:\s+-\S+)*\s+(\S+)\s+([^;&|<>]+)`)
-	numericMode     = regexp.MustCompile(`^0?([0-7]{3,4})$`)
-	symbolicOtherW  = regexp.MustCompile(`[oa]\+w|=\S*w`)
-	tmpDirPrefix    = regexp.MustCompile(`^/(?:tmp|var/tmp)(?:/|$)`)
+	chmodCall      = regexp.MustCompile(`\bchmod(?:\s+-\S+)*\s+(\S+)\s+([^;&|<>]+)`)
+	numericMode    = regexp.MustCompile(`^0?([0-7]{3,4})$`)
+	symbolicOtherW = regexp.MustCompile(`[oa]\+w|=\S*w`)
+	tmpDirPrefix   = regexp.MustCompile(`^/(?:tmp|var/tmp)(?:/|$)`)
 )
 
 type rule struct{}
