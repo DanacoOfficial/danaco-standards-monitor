@@ -1,0 +1,6 @@
+{
+  "action": "file.edit",
+  "kind": "file",
+  "manifest": true,
+  "path": "/home/agent/script.py"
+}

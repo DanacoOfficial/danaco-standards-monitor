@@ -1,0 +1,18 @@
+{
+  "action": "scan.path",
+  "kind": "path",
+  "manifest": true,
+  "root": "demo",
+  "files": {
+    "demo/releases/server/20261201-101010-abcdef1/.release/c": "x",
+    "demo/releases/server/20261130-101010-abcdef2/.release/c": "x"
+  },
+  "links": {
+    "demo/environments/production/server/current": "../../../releases/server/20261201-101010-abcdef1",
+    "demo/environments/production/server/previous": "../../../releases/server/20261130-101010-abcdef2",
+    "demo/environments/staging/server/current": "../../../releases/server/20261201-101010-abcdef1"
+  },
+  "dirs": [
+    "demo"
+  ]
+}

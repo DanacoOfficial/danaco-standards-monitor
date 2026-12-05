@@ -1,0 +1,16 @@
+{
+  "action": "scan.path",
+  "kind": "path",
+  "manifest": true,
+  "root": "demo",
+  "dirs": [
+    "demo/repository",
+    "demo"
+  ],
+  "probe": {
+    "git": {
+      "rev-parse --abbrev-ref HEAD": "main\n",
+      "status --porcelain=v1 --untracked-files=normal": "?? notes.md\n M README.md\n"
+    }
+  }
+}

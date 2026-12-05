@@ -1,0 +1,6 @@
+{
+  "action": "file.write",
+  "kind": "file",
+  "manifest": true,
+  "path": "/srv/example/projects/demo/repository/a.md"
+}

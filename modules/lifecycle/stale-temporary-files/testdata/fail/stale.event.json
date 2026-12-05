@@ -1,0 +1,15 @@
+{
+  "action": "scan.path",
+  "kind": "path",
+  "manifest": true,
+  "root": "account/tmp",
+  "files": {
+    "account/tmp/old.txt": "x"
+  },
+  "age_hours": {
+    "account/tmp/old.txt": 100
+  },
+  "dirs": [
+    "account/tmp"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "action": "scan.path",
+  "kind": "path",
+  "manifest": true,
+  "root": "demo",
+  "files": {
+    "demo/releases/server/20200101-000000-abcdef1/.release/c": "x",
+    "demo/releases/server/20200102-000000-abcdef2/.release/c": "x",
+    "demo/releases/server/20200103-000000-abcdef3/.release/c": "x"
+  },
+  "dirs": [
+    "demo"
+  ]
+}

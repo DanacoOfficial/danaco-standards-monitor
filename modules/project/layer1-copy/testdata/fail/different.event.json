@@ -1,0 +1,16 @@
+{
+  "action": "scan.path",
+  "kind": "path",
+  "manifest": true,
+  "root": "demo",
+  "files": {
+    "reference/check-project-standard.py": "a",
+    "reference/polish-members.txt": "b",
+    "demo/repository/tools/standard/check-project-standard.py": "CHANGED",
+    "demo/repository/tools/standard/polish-members.txt": "b",
+    "demo/repository/.github/project-standard.json": "{}"
+  },
+  "dirs": [
+    "demo"
+  ]
+}

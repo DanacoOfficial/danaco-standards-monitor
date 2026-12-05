@@ -1,0 +1,16 @@
+{
+  "action": "scan.path",
+  "kind": "path",
+  "manifest": true,
+  "root": "demo",
+  "dirs": [
+    "demo/repository",
+    "demo"
+  ],
+  "probe": {
+    "git": {
+      "for-each-ref --format=%(refname:short) refs/heads": "main\nchore/x\n",
+      "for-each-ref --format=%(refname:short) refs/remotes/origin": "origin\norigin/HEAD\norigin/main\n"
+    }
+  }
+}

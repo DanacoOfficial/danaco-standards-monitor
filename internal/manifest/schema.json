@@ -84,6 +84,14 @@
       "type": "object",
       "additionalProperties": false,
       "properties": {"path": {"type": "string", "pattern": "^/"}}
+    },
+    "project_standard": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "layer1_reference": {"type": "string", "pattern": "^/"},
+        "temporary_max_age_hours": {"type": "integer", "minimum": 0}
+      }
     }
   }
 }

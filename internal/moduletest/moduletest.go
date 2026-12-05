@@ -11,11 +11,13 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/DanacoGroup/danaco-standards-monitor/internal/classify"
 	"github.com/DanacoGroup/danaco-standards-monitor/internal/event"
 	"github.com/DanacoGroup/danaco-standards-monitor/internal/manifest"
 	"github.com/DanacoGroup/danaco-standards-monitor/internal/module"
+	"github.com/DanacoGroup/danaco-standards-monitor/internal/probe"
 )
 
 //go:embed manifest.json
@@ -31,6 +33,55 @@ type Example struct {
 	PreviousContent *string      `json:"previous_content"`
 	ActorRole       event.Role   `json:"actor_role"`
 	ActorAccount    string       `json:"actor_account"`
+	// Tree describes a directory built in a temporary directory: files, empty directories, symbolic links and file ages in hours.
+	// When used, the event path is <temporary directory>/<Root> and the manifest zones point to the temporary directory.
+	Files    map[string]string `json:"files"`
+	Dirs     []string          `json:"dirs"`
+	Links    map[string]string `json:"links"`
+	AgeHours map[string]int    `json:"age_hours"`
+	Root     string            `json:"root"`
+	// Probe supplies answers of git, GitHub and process queries.
+	Probe *probe.Fake `json:"probe"`
+}
+
+func (e Example) hasTree() bool {
+	return len(e.Files) > 0 || len(e.Dirs) > 0 || len(e.Links) > 0
+}
+
+// buildTree creates the example tree and returns the temporary directory.
+func buildTree(t *testing.T, ex Example) string {
+	t.Helper()
+	base := t.TempDir()
+	for _, dir := range ex.Dirs {
+		if err := os.MkdirAll(filepath.Join(base, dir), 0o755); err != nil {
+			t.Fatal(err)
+		}
+	}
+	for name, text := range ex.Files {
+		full := filepath.Join(base, name)
+		if err := os.MkdirAll(filepath.Dir(full), 0o755); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(full, []byte(text), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	for name, target := range ex.Links {
+		full := filepath.Join(base, name)
+		if err := os.MkdirAll(filepath.Dir(full), 0o755); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.Symlink(target, full); err != nil {
+			t.Fatal(err)
+		}
+	}
+	for name, hours := range ex.AgeHours {
+		stamp := time.Now().Add(-time.Duration(hours) * time.Hour)
+		if err := os.Chtimes(filepath.Join(base, name), stamp, stamp); err != nil {
+			t.Fatal(err)
+		}
+	}
+	return base
 }
 
 func TestManifest(t *testing.T) *manifest.Manifest {
@@ -89,6 +140,11 @@ func check(t *testing.T, m module.Module, file string) []module.Result {
 	if ex.ActorAccount != "" {
 		account = ex.ActorAccount
 	}
+	base := ""
+	if ex.hasTree() {
+		base = buildTree(t, ex)
+		ex.Path = filepath.Join(base, ex.Root)
+	}
 	ev := &event.Event{
 		Schema: event.Schema, Action: ex.Action,
 		Actor:  event.Actor{Account: account, Role: role, Session: "example"},
@@ -108,6 +164,23 @@ func check(t *testing.T, m module.Module, file string) []module.Result {
 	if ex.Manifest {
 		man = TestManifest(t)
 	}
+	if man != nil && base != "" {
+		man.Paths.Projects = base
+		man.WriteZones.Temporary = []string{base}
+		man.ProjectStandard.Layer1Reference = filepath.Join(base, "reference")
+	}
 	ctx := module.NewContext(ev, classify.Of(ev), man)
+	if ex.Probe == nil && m.Meta().NeedsProbe {
+		ex.Probe = &probe.Fake{}
+	}
+	if ex.Probe != nil {
+		for key, value := range ex.Probe.GitOutputs {
+			ex.Probe.GitOutputs[key] = strings.ReplaceAll(value, "{{ROOT}}", ex.Path)
+		}
+		for index, value := range ex.Probe.Open {
+			ex.Probe.Open[index] = strings.ReplaceAll(value, "{{ROOT}}", ex.Path)
+		}
+		ctx.Probe = ex.Probe
+	}
 	return m.Check(ctx)
 }

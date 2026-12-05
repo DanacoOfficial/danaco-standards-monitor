@@ -1,0 +1,19 @@
+{
+  "action": "scan.path",
+  "kind": "path",
+  "manifest": true,
+  "root": "demo",
+  "files": {
+    "demo/worktrees/notes.md": "x"
+  },
+  "dirs": [
+    "demo/repository",
+    "demo/worktrees",
+    "demo"
+  ],
+  "probe": {
+    "git": {
+      "worktree list --porcelain": "worktree {{ROOT}}/repository\n"
+    }
+  }
+}

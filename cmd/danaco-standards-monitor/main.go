@@ -33,6 +33,7 @@ var (
 
 const usage = `Użycie:
   danaco-standards-monitor check --event <plik|-> [--manifest <ścieżka>] [--enforce]
+  danaco-standards-monitor scan <project|temporary|remote> <ścieżka> --manifest <ścieżka> [--format json|text]
   danaco-standards-monitor modules [--json]
   danaco-standards-monitor manifest validate <ścieżka>
   danaco-standards-monitor manifest schema
@@ -51,6 +52,8 @@ func run(args []string, stdin io.Reader, stdout, stderr io.Writer) int {
 	switch args[0] {
 	case "check":
 		return check(args[1:], stdin, stdout, stderr)
+	case "scan":
+		return scan(args[1:], stdout, stderr)
 	case "modules":
 		return listModules(args[1:], stdout, stderr)
 	case "manifest":

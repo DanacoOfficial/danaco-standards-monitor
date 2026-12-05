@@ -12,6 +12,7 @@ import (
 	"github.com/DanacoGroup/danaco-standards-monitor/internal/classify"
 	"github.com/DanacoGroup/danaco-standards-monitor/internal/event"
 	"github.com/DanacoGroup/danaco-standards-monitor/internal/manifest"
+	"github.com/DanacoGroup/danaco-standards-monitor/internal/probe"
 	"github.com/DanacoGroup/danaco-standards-monitor/internal/verdict"
 )
 
@@ -29,6 +30,8 @@ type Meta struct {
 	DefaultMode   verdict.Effect
 	Triggers      []Trigger
 	NeedsManifest bool
+	// NeedsProbe is true for modules that read git, GitHub or process data through Context.Probe.
+	NeedsProbe bool
 }
 
 // Result is a violation reported by a module before effect resolution.
@@ -43,8 +46,10 @@ type Context struct {
 	Event    *event.Event
 	Info     classify.Info
 	Manifest *manifest.Manifest
-	content  *string
-	err      error
+	// Probe is nil when the caller supplies no data source; modules with NeedsProbe are then skipped.
+	Probe   probe.Probe
+	content *string
+	err     error
 }
 
 type Module interface {

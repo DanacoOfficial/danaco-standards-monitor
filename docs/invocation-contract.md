@@ -17,6 +17,15 @@ danaco-standards-monitor check --event <plik|-> [--manifest <ścieżka>] [--enfo
 | `--manifest` | ścieżka manifestu serwera; bez parametru program czyta zmienną `DANACO_STANDARDS_MONITOR_MANIFEST`; program nie ma ścieżki domyślnej |
 | `--enforce` | wywołanie z punktu egzekucji: brak albo błąd manifestu kończy się decyzją `block` |
 
+### Polecenie `scan`
+
+```
+danaco-standards-monitor scan <project|temporary|remote> <ścieżka-bezwzględna> --manifest <ścieżka> [--format json|text]
+```
+
+Program sam buduje zdarzenie (`scan.path` dla `project` i `temporary`, `scan.remote` dla `remote`) i ocenia je ze źródłem danych (git, `gh api`, `/proc`).
+Wymaga manifestu. Kody wyjścia jak w poleceniu `check`; werdykt jest dopisywany do rejestru z manifestu. `scan remote` używa sieci i logowania `gh`.
+
 ## 2. Zmienne środowiska po stronie punktu wywołania
 
 | Zmienna | Wartości | Kto ustawia | Znaczenie |
@@ -47,7 +56,7 @@ wszystkich sesjach, w tym w sesji, która ma go naprawić.
 
 | Pole | Wartości |
 |---|---|
-| `action` | `file.write`, `file.edit`, `file.delete`, `shell.command`, `git.commit`, `git.push`, `message.reply`, `prompt.submit`, `config.change`, `package.install`, `unit.change`, `scan.path` |
+| `action` | `file.write`, `file.edit`, `file.delete`, `shell.command`, `git.commit`, `git.push`, `message.reply`, `prompt.submit`, `config.change`, `package.install`, `unit.change`, `scan.path`, `scan.remote` |
 | `actor.role` | `official`, `agent`, `subagent` (podagent i agent w tle), `service` |
 | `object.kind` | `file`, `command`, `message`, `commit`, `path` |
 | `object.path` | zawsze ścieżka bezwzględna |

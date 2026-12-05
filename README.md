@@ -33,7 +33,7 @@ CGO_ENABLED=0 go build -trimpath -ldflags "-s -w -X main.Version=<wersja>" -o bu
 ## Wykaz
 | Plik/katalog | Rola |
 |---|---|
-| `cmd/danaco-standards-monitor/` | wiersz poleceń: `check`, `modules`, `manifest validate`, `manifest schema`, `version` |
+| `cmd/danaco-standards-monitor/` | wiersz poleceń: `check`, `scan`, `modules`, `manifest validate`, `manifest schema`, `version` |
 | `internal/event/` | zdarzenie `dsm.event/1` |
 | `internal/classify/` | rozpoznanie czynności i obiektu (typ pliku, skrypt, commit i push w poleceniu) |
 | `internal/registry/` | rejestr modułów i indeks wyzwalaczy |
@@ -43,7 +43,9 @@ CGO_ENABLED=0 go build -trimpath -ldflags "-s -w -X main.Version=<wersja>" -o bu
 | `internal/verdict/` | werdykt `dsm.verdict/1`, skutki, kody wyjścia |
 | `internal/register/` | rejestr naruszeń (JSON Lines) |
 | `internal/sourcetext/`, `internal/textutil/` | komentarze w kodzie, tekst polski |
-| `internal/moduletest/` | wspólny test przykładów modułów |
+| `internal/moduletest/` | wspólny test przykładów modułów (przykład może opisać drzewo katalogów i dane próbne) |
+| `internal/probe/` | źródło danych modułów: git, GitHub (`gh api`), otwarte pliki procesów; w testach `probe.Fake` |
+| `internal/projectscan/` | wspólne funkcje modułów kontroli katalogu projektu i repozytorium |
 | `modules/<grupa>/<moduł>/` | moduły kontrolne |
 | `modules/all/` | dołączenie modułów do programu i test układu modułów |
 | `data/` | dane reguł wspólne dla modułów |

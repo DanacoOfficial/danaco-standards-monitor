@@ -57,5 +57,9 @@
     "variables.hardcoded-server-path": "observe"
   },
   "exceptions": [],
-  "register": {"path": "/danaco-nexus/danaco-cache/standards-monitor/violations.jsonl"}
+  "register": {"path": "/danaco-nexus/danaco-cache/standards-monitor/violations.jsonl"},
+  "project_standard": {
+    "layer1_reference": "/danaco-nexus/danaco-programs/agents/danaco-code-mcp/git/danaco_git/templates/repository/tools/standard",
+    "temporary_max_age_hours": 24
+  }
 }

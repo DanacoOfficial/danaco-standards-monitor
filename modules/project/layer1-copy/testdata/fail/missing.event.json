@@ -1,0 +1,14 @@
+{
+  "action": "scan.path",
+  "kind": "path",
+  "manifest": true,
+  "root": "demo",
+  "files": {
+    "reference/check-project-standard.py": "a",
+    "reference/polish-members.txt": "b",
+    "demo/repository/README.md": "x"
+  },
+  "dirs": [
+    "demo"
+  ]
+}

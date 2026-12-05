@@ -1,0 +1,12 @@
+{
+  "action": "scan.path",
+  "kind": "path",
+  "manifest": true,
+  "root": "demo",
+  "links": {
+    "demo/environments/staging/server/current": "../../../releases/server/20200101-000000-abcdef1"
+  },
+  "dirs": [
+    "demo"
+  ]
+}
