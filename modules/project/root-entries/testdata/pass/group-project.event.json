@@ -1,0 +1,15 @@
+{
+  "action": "scan.path",
+  "kind": "path",
+  "manifest": true,
+  "root": "grp/a",
+  "files": {
+    "grp/a/README.md": "x",
+    "grp/a/repository/.git/HEAD": "ref",
+    "grp/a/reference/x.md": "x",
+    "grp/b/repository/.git/HEAD": "ref"
+  },
+  "dirs": [
+    "grp/a"
+  ]
+}

@@ -6,6 +6,7 @@ package evaluation
 
 import (
 	"fmt"
+	"strings"
 	"time"
 
 	"github.com/DanacoGroup/danaco-standards-monitor/internal/classify"
@@ -13,6 +14,7 @@ import (
 	"github.com/DanacoGroup/danaco-standards-monitor/internal/manifest"
 	"github.com/DanacoGroup/danaco-standards-monitor/internal/module"
 	"github.com/DanacoGroup/danaco-standards-monitor/internal/probe"
+	"github.com/DanacoGroup/danaco-standards-monitor/internal/projectscan"
 	"github.com/DanacoGroup/danaco-standards-monitor/internal/registry"
 	"github.com/DanacoGroup/danaco-standards-monitor/internal/verdict"
 )
@@ -84,6 +86,10 @@ func Run(ev *event.Event, man *manifest.Manifest, manifestErr error, opts Option
 			path := r.Path
 			if path == "" {
 				path = ev.Object.Path
+			}
+			if man != nil && !strings.HasPrefix(meta.ID, "project.") && projectscan.InReference(man.Paths.Projects, path) {
+				out.Skipped = append(out.Skipped, verdict.Skipped{Rule: meta.ID, Reason: "katalog reference/ jest lokalnym materiałem porównawczym poza regułami: " + path})
+				continue
 			}
 			if man.Excepted(meta.ID, path, opts.Now) {
 				out.Skipped = append(out.Skipped, verdict.Skipped{Rule: meta.ID, Reason: "wyjątek w manifeście dla " + path})

@@ -1,0 +1,14 @@
+{
+  "action": "scan.path",
+  "kind": "path",
+  "manifest": true,
+  "root": "",
+  "files": {
+    "README.md": "x",
+    "grp/README.md": "x",
+    "grp/danaco-official/note.md": "x",
+    "grp/a/repository/.git/HEAD": "x",
+    "grp/b/repository/.git/HEAD": "x"
+  },
+  "dirs": []
+}

@@ -11,6 +11,7 @@ import (
 
 	"github.com/DanacoGroup/danaco-standards-monitor/internal/event"
 	"github.com/DanacoGroup/danaco-standards-monitor/internal/module"
+	"github.com/DanacoGroup/danaco-standards-monitor/internal/projectscan"
 	"github.com/DanacoGroup/danaco-standards-monitor/internal/registry"
 	"github.com/DanacoGroup/danaco-standards-monitor/internal/verdict"
 )
@@ -29,7 +30,7 @@ func (rule) Meta() module.Meta {
 	}
 }
 
-var allowedAreas = map[string]bool{"repository": true, "repositories": true, "worktrees": true, "danaco-official": true}
+var allowedAreas = map[string]bool{"repository": true, "repositories": true, "worktrees": true, "danaco-official": true, "reference": true}
 
 func (rule) Check(ctx *module.Context) []module.Result {
 	if ctx.Event.Actor.Role != event.RoleAgent && ctx.Event.Actor.Role != event.RoleSubagent {
@@ -42,10 +43,17 @@ func (rule) Check(ctx *module.Context) []module.Result {
 			continue
 		}
 		parts := strings.Split(rel, string(filepath.Separator))
-		if len(parts) < 2 || allowedAreas[parts[1]] {
+		area := 1
+		if len(parts) >= 2 && projectscan.IsGroup(filepath.Join(root, parts[0])) {
+			if parts[1] == "README.md" || parts[1] == projectscan.AccountDirectory {
+				return nil
+			}
+			area = 2
+		}
+		if len(parts) <= area || allowedAreas[parts[area]] {
 			return nil
 		}
-		return []module.Result{{Message: fmt.Sprintf("Plik %s leży w katalogu projektu %s poza repository/ i worktrees/.", path, parts[0]),
+		return []module.Result{{Message: fmt.Sprintf("Plik %s leży w katalogu projektu %s poza repository/ i worktrees/.", path, strings.Join(parts[:area], "/")),
 			Fix: "Kod i dokumenty zapisuj w repository/ (na gałęzi w worktrees/); wyniki pracy i pliki tymczasowe nie należą do katalogu projektu."}}
 	}
 	return nil

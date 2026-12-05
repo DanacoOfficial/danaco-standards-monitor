@@ -1,0 +1,12 @@
+{
+  "action": "scan.path",
+  "kind": "path",
+  "manifest": true,
+  "root": "",
+  "files": {
+    "README.md": "x",
+    "grp/a/repository/.git/HEAD": "x",
+    "grp/results/out.txt": "x"
+  },
+  "dirs": []
+}

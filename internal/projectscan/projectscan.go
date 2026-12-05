@@ -19,16 +19,62 @@ import (
 // ReleaseID matches <RRRRMMDD-GGMMSS>-<commit> (standard 2.2).
 var ReleaseID = regexp.MustCompile(`^(\d{8})-(\d{6})-[0-9a-f]{7,40}$`)
 
-// Project returns the project directory when the event path is a direct child of the projects root of the manifest.
+// AccountDirectory is the name of the directory of the account danaco-official inside a project or a group of projects.
+const AccountDirectory = "danaco-official"
+
+// ReferenceDirectory is the name of the local comparison material of a project: untracked, without a remote, outside the naming and header rules.
+const ReferenceDirectory = "reference"
+
+// IsProject reports whether the directory is a project: it holds repository/ or repositories/.
+func IsProject(dir string) bool {
+	return isDir(filepath.Join(dir, "repository")) || isDir(filepath.Join(dir, "repositories"))
+}
+
+// IsGroup reports whether the directory is a group of projects: it is not a project itself and holds at least one project directory.
+func IsGroup(dir string) bool {
+	if IsProject(dir) {
+		return false
+	}
+	for _, entry := range Entries(dir) {
+		if entry.IsDir() && entry.Name() != AccountDirectory && IsProject(filepath.Join(dir, entry.Name())) {
+			return true
+		}
+	}
+	return false
+}
+
+// Project returns the project directory when the event path is a direct child of the projects root of the manifest or a project inside a group of
+// projects (<root>/<group>/<project>); a group directory itself is not a project.
 func Project(ctx *module.Context) (string, bool) {
 	if ctx.Manifest == nil || ctx.Event.Object.Path == "" {
 		return "", false
 	}
 	path := filepath.Clean(ctx.Event.Object.Path)
-	if filepath.Dir(path) != filepath.Clean(ctx.Manifest.Paths.Projects) {
-		return "", false
+	root := filepath.Clean(ctx.Manifest.Paths.Projects)
+	parent := filepath.Dir(path)
+	if parent == root {
+		return path, !IsGroup(path)
 	}
-	return path, true
+	if filepath.Dir(parent) == root && IsGroup(parent) && filepath.Base(path) != AccountDirectory {
+		return path, true
+	}
+	return "", false
+}
+
+// InReference reports whether the path lies in the directory reference/ of a project or of a project of a group.
+func InReference(projects, path string) bool {
+	rel, err := filepath.Rel(filepath.Clean(projects), filepath.Clean(path))
+	if err != nil || strings.HasPrefix(rel, "..") {
+		return false
+	}
+	parts := strings.Split(rel, string(filepath.Separator))
+	if len(parts) < 2 {
+		return false
+	}
+	if IsGroup(filepath.Join(projects, parts[0])) {
+		return len(parts) >= 3 && parts[2] == ReferenceDirectory
+	}
+	return parts[1] == ReferenceDirectory
 }
 
 // Repositories returns the repository directories of a project: repository/ or repositories/<name>/.

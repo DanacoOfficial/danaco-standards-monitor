@@ -99,3 +99,16 @@ func TestSelectionByAction(t *testing.T) {
 		t.Fatalf("niewłaściwy dobór modułów dla git.commit: %+v", v)
 	}
 }
+
+func TestReferenceDirectoryIsOutsideFileRules(t *testing.T) {
+	m := moduletest.TestManifest(t)
+	content := "package demo\n"
+	inside := evaluation.Run(fileEvent(m.Paths.Projects+"/demo/repository/x.go", content), m, nil, evaluation.Options{})
+	if findingFor(inside, "docs.license-header") == nil {
+		t.Fatalf("plik w repository/ bez nagłówka musi dawać ustalenie: %+v", inside)
+	}
+	outside := evaluation.Run(fileEvent(m.Paths.Projects+"/demo/reference/x.go", content), m, nil, evaluation.Options{})
+	if findingFor(outside, "docs.license-header") != nil {
+		t.Fatalf("katalog reference/ jest poza regułami nagłówków i nazw: %+v", outside)
+	}
+}

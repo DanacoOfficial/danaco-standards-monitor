@@ -32,7 +32,7 @@ func (rule) Meta() module.Meta {
 // allowed lists the root entries of a project directory (standard 2.2).
 var allowed = map[string]bool{
 	"README.md": true, "repository": true, "repositories": true, "worktrees": true, "releases": true, "environments": true,
-	"data": true, "logs": true, "requests": true, "danaco-official": true, ".deployments.lock": true,
+	"data": true, "logs": true, "requests": true, "danaco-official": true, "reference": true, ".deployments.lock": true,
 }
 
 func (rule) Check(ctx *module.Context) []module.Result {
