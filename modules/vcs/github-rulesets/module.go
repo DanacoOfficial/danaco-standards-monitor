@@ -80,7 +80,7 @@ func (rule) Check(ctx *module.Context) []module.Result {
 	}
 	if len(missing) > 0 {
 		return []module.Result{{Path: repositoryPath, Message: fmt.Sprintf("Repozytorium %s: na gałąź main nie działają zasady %s.", name, strings.Join(missing, ", ")),
-			Fix: "Zastosuj zestawy reguł „Ochrona main i wydań” oraz „Kolejka scalania”; repozytorium z szablonu dostaje je od GitRepositoryCreate."}}
+			Fix: "Zastosuj zestawy reguł „Ochrona main i wydań” oraz „Kolejka scalania”; repozytorium z szablonu dostaje je od GitRepository."}}
 	}
 	return nil
 }

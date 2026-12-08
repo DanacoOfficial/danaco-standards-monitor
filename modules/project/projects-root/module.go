@@ -56,7 +56,7 @@ func (rule) Check(ctx *module.Context) []module.Result {
 		}
 		if !hasRepository(path) {
 			results = append(results, module.Result{Path: path, Message: fmt.Sprintf("Katalog %s nie jest projektem: brak repository/ albo repositories/.", entry.Name()),
-				Fix: "Usuń katalog wyników pracy albo załóż projekt narzędziem GitRepositoryCreate; wyniki prac leżą w katalogu projektu, nie obok niego."})
+				Fix: "Usuń katalog wyników pracy albo załóż projekt narzędziem GitRepository; wyniki prac leżą w katalogu projektu, nie obok niego."})
 		}
 	}
 	return results
@@ -71,7 +71,7 @@ func checkGroup(group string) []module.Result {
 			continue
 		}
 		results = append(results, module.Result{Path: path, Message: fmt.Sprintf("Wpis %s w grupie projektów %s nie jest projektem: brak repository/ albo repositories/.", entry.Name(), filepath.Base(group)),
-			Fix: "Grupa projektów zawiera README.md, katalog danaco-official i katalogi projektów z repository/; usuń wpis albo załóż projekt narzędziem GitRepositoryCreate."})
+			Fix: "Grupa projektów zawiera README.md, katalog danaco-official i katalogi projektów z repository/; usuń wpis albo załóż projekt narzędziem GitRepository."})
 	}
 	return results
 }
